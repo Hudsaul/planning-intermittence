@@ -49,8 +49,8 @@ header.top .date::first-letter{text-transform:uppercase}
 
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
   padding:6px max(16px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-nav.tabs button{background:none;border:0;border-radius:10px;padding:10px 4px;font-size:13px;font-weight:500;color:var(--muted)}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+nav.tabs button{background:none;border:0;border-radius:10px;padding:10px 2px;font-size:13px;font-weight:500;color:var(--muted)}
 nav.tabs button[aria-current="page"]{background:var(--accent-soft);color:var(--fg);font-weight:600}
 
 .fab{position:fixed;z-index:19;bottom:calc(66px + env(safe-area-inset-bottom,0px));right:max(16px,calc((100vw - 760px)/2 + 16px));
@@ -81,19 +81,22 @@ nav.tabs button[aria-current="page"]{background:var(--accent-soft);color:var(--f
 
 .mh{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:var(--font-b);font-weight:600;margin:22px 2px 8px}
 .list{display:flex;flex-direction:column;gap:8px}
-.ev{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;
+.ev{display:grid;grid-template-columns:58px minmax(90px,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;
   background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .dd{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;padding:6px 0;
   background:color-mix(in srgb,var(--c,var(--muted)) 18%,var(--surface));min-height:52px}
 .dd b{font-family:var(--font-d);font-size:20px;line-height:1}
-.dd.rg{background:color-mix(in srgb,var(--c,var(--muted)) 28%,var(--surface))}
 .dd.rg i{color:var(--fg);font-weight:600;margin-top:2px;white-space:nowrap;text-transform:none;letter-spacing:0;font-size:10.5px}
 .dd{overflow:hidden}
 .dd i{font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .eb{min-width:0;display:flex;flex-direction:column;gap:2px}
 .et{font-weight:600;overflow-wrap:anywhere}
 .em{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.es{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.es{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ev{position:relative}
+.ev:has(.eh){grid-template-columns:58px minmax(0,1fr)}
+.ev .eh{position:absolute;top:13px;right:52px}
+.ev:has(.eh) .eb{padding-right:44px}
 .chip{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--surface2);color:var(--fg);white-space:nowrap}
 .chip.np{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
 .chip.opt{background:color-mix(in srgb,var(--warn) 20%,var(--surface))}
@@ -116,14 +119,20 @@ nav.tabs button[aria-current="page"]{background:var(--accent-soft);color:var(--f
 .cell.sel{background:var(--accent-soft)}
 .dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
-.dots i.np{background:transparent;border:1.5px dashed var(--c);box-sizing:border-box;width:8px;height:8px}
-.dots i.tr{background:transparent;border:1.5px solid var(--c);width:7px;height:7px;box-sizing:border-box}
+.dots i.np{background:transparent;border:1.5px solid var(--c);box-sizing:border-box;width:8px;height:8px}
+.cleg{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:12px;color:var(--muted)}
+.cleg>span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.cleg .cl-h{width:100%;font-weight:600;color:var(--fg)}
+.cleg .li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dots i.op{background:transparent;border:2px dotted var(--c);box-sizing:border-box;border-radius:50%;width:9px;height:9px}
+.dots i.np.op{opacity:.6}
+.dots i.tr{background:var(--c);border:0;width:11px;height:4px;border-radius:2px;align-self:center}
 .trow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted)}
-.trow .trd{width:10px;height:10px;border-radius:50%;border:2px solid var(--c);box-sizing:border-box;flex:none}
+.trow .trd{width:14px;height:5px;border-radius:3px;background:var(--c);flex:none}
 
 label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);font-weight:500;min-width:0}
 label.chk{flex-direction:row;color:var(--fg);font-weight:400}
-input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=password],select,textarea{
   font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
 textarea{min-height:76px;resize:vertical}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -135,6 +144,8 @@ textarea{min-height:76px;resize:vertical}
 .bg1{display:flex;flex-direction:column;gap:4px;min-width:0}
 .bg1.fc .big{color:var(--accent)}
 .bgl{font-size:13px;color:var(--muted)}
+.bigs .big{font-size:36px}
+#s-anniv,#s-aj{height:48px;box-sizing:border-box}
 .big small{font-size:18px;font-weight:500;color:var(--muted)}
 .meter{height:14px;border-radius:999px;background:var(--surface2);display:flex;overflow:hidden;margin-block:12px 8px}
 .meter i{display:block;height:100%}
@@ -184,6 +195,7 @@ tr.now td{font-weight:600}
 .ptitle[data-act],.detail .dh h2[data-act]{cursor:pointer}
 .ptitle[data-act]:focus-visible,.dh h2[data-act]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .pen{font-size:.6em;color:var(--muted);margin-left:4px;font-weight:400}
+.plink{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .pinfo dt{color:var(--muted)}
 .pinfo dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 .evw{position:relative}
@@ -237,6 +249,7 @@ tr.now td{font-weight:600}
 .dnr textarea{min-height:44px}
 .files{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .file{display:flex;gap:8px;align-items:center}
+.fbtn{color:inherit;text-decoration:none}
 .fbtn{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .fico{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--c) 18%,var(--surface2))}
 .fn{display:flex;flex-direction:column;min-width:0}
@@ -284,6 +297,8 @@ tr.now td{font-weight:600}
 .icpanel label{width:100%}
 .emo{z-index:50}
 .emo .sheet{max-width:560px}
+.emoq{width:100%;margin-bottom:8px;flex:none}
+.emono{grid-column:1/-1;padding:14px 4px;margin:0}
 .emotabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;flex:none}
 .emotabs button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
 .emotabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
@@ -296,15 +311,25 @@ tr.now td{font-weight:600}
 .gh{position:relative}
 .gtog{width:100%}
 .gh .ev{padding-right:56px}
-.gchev{color:var(--accent);font-size:14px;width:14px;text-align:center}
-.gh .es{flex-direction:row;align-items:center;gap:6px}
+.gh .ev{align-items:start}
+.gbar{display:flex;align-items:center;gap:8px;width:100%;margin:4px 0 2px;padding:9px 12px;border:0;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font-size:14px;font-weight:600;text-align:left}
+.gcv{flex:none;transition:transform .15s}
+.gcv:not(.open){transform:rotate(-90deg)}
 .gh>.kebab{position:absolute;top:4px;right:2px}
 .gh .menu{right:4px;top:46px}
-.gbody{display:flex;flex-direction:column;gap:8px;padding:4px 2px 2px 14px;margin-left:8px;border-left:3px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.prow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.prow:last-child{border-bottom:0}
+.prow span{color:var(--muted);flex:none}
+.prow b{font-weight:500;text-align:right;overflow-wrap:anywhere;min-width:0}
+.prow b.empty{color:var(--muted);font-weight:400}
+.prow a{color:var(--accent)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ph h2{margin:0}
+.gbody{display:flex;flex-direction:column;gap:8px;padding:0 0 0 10px;margin:6px 0 4px 4px;border-left:3px solid color-mix(in srgb,var(--accent) 50%,transparent)}
 </style>
 
 <div class="wrap">
-  <header class="top"><h1>Planning</h1><span class="date" id="today"></span></header>
+  <header class="top"><h1 id="ttl">Planning</h1><span class="date" id="today"></span></header>
   <main id="app" aria-live="polite"></main>
 </div>
 <button class="fab" id="fab" type="button">Nouvelle date</button>
@@ -313,6 +338,7 @@ tr.now td{font-weight:600}
   <button data-v="projets" type="button">Projets</button>
   <button data-v="droits" type="button">Droits</button>
   <button data-v="export" type="button">Agenda</button>
+  <button data-v="profil" type="button">Profil</button>
 </div></nav>
 
 <script>
@@ -366,6 +392,10 @@ var Store={kind:'local',db:null,uid:null,mem:{events:[],projects:[],settings:{}}
         return user.id().then(function(id){if(id){self.db=db;self.uid=id;self.kind='db'}});
       }).catch(function(){});
     }
+    if(Sb.avail()&&Sb.mode()==='sync'){
+      self.kind='sb';
+      p=Sb.load().then(function(c){return c.auth.getSession()}).then(function(r){var ss=r&&r.data&&r.data.session;if(ss){Sb.uid=ss.user.id;Sb.email=ss.user.email||'';if(BOOT_LINK)self.setPw=true}else self.needLogin=true;if(BOOT_LINK||BOOT_LINKERR){Sb.setMode('sync');try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}}if(BOOT_LINKERR)self.linkMsg='Ce lien a expiré ou a déjà été utilisé. Utilisez « Mot de passe oublié » pour en recevoir un nouveau.'}).catch(function(e){self.cfgErr=(e&&e.message)||'Erreur de connexion.';self.needLogin=true});
+    }
     return p.then(function(){if(self.kind==='local')self.loadLocal()});
   },
   loadLocal:function(){try{var j=JSON.parse(localStorage.getItem('pc-v1')||'{}');this.mem={events:j.events||[],projects:j.projects||[],settings:j.settings||{}}}catch(e){}},
@@ -373,6 +403,7 @@ var Store={kind:'local',db:null,uid:null,mem:{events:[],projects:[],settings:{}}
   base:function(){return this.db.doc('data/users/'+this.uid+'/profile')},
   listen:function(cb){
     var self=this;this.cbs=cb;
+    if(this.kind==='sb'){if(Sb.uid)Sb.start().catch(function(e){Store.cfgErr=(e&&e.message)||'Lecture impossible.';Store.needLogin=true;render()});return}
     if(this.kind==='db'){
       var fail=function(e){state.err=(e&&e.message)||'Lecture impossible';cb.err()};
       var mapDocs=function(snap){return snap.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o})};
@@ -389,20 +420,169 @@ var Store={kind:'local',db:null,uid:null,mem:{events:[],projects:[],settings:{}}
     var id=obj.id||newId(kind==='events'?'e':'p');
     var body=Object.assign({},obj);delete body.id;if(kind==='events')body.v=2;
     if(this.kind==='db')return this.base().collection(kind).doc(id).set(body).then(function(){return id});
+    if(this.kind==='sb')return Sb.put(kind,id,body).then(function(){return id});
     var arr=this.mem[kind],full=Object.assign({},body,{id:id}),i=arr.findIndex(function(x){return x.id===id});
     if(i>=0)arr[i]=full;else arr.push(full);
     this.persist();this.emitLocal();return Promise.resolve(id);
   },
   remove:function(kind,id){
+    if(this.kind==='sb')return Sb.del(kind,id);
     if(this.kind==='db')return this.base().collection(kind).doc(id).delete();
     this.mem[kind]=this.mem[kind].filter(function(x){return x.id!==id});
     this.persist();this.emitLocal();return Promise.resolve();
   },
   saveSettings:function(s){
+    if(this.kind==='sb')return Sb.put('settings','main',s);
     if(this.kind==='db')return this.db.doc('data/users/'+this.uid+'/settings').set(s);
     this.mem.settings=Object.assign({},s);this.persist();return Promise.resolve();
   }
 };
+
+
+/* ---------- synchro Supabase (version hors Claude) ---------- */
+var SB_DEFAULT={url:'https://slfsiknxjlhqsxpijvwr.supabase.co',key:'sb_publishable_gDSUbA6AlFs_fJoUphO7BA_LrAgVQsj'};
+var BOOT_LINK=(/[#&]type=(invite|recovery)\b/.exec(location.hash)||[])[1]||'';
+var BOOT_LINKERR=/[#&]error(_code)?=/.test(location.hash)&&/otp_expired|access_denied/.test(location.hash);
+var Sb={cli:null,uid:null,email:'',last:'1970-01-01T00:00:00Z',m:{events:{},projects:{},settings:null},pending:0,timer:null,hooked:false,
+  avail:function(){return !(window.claude&&window.claude.use)},
+  cfg:function(){var c=null;try{c=JSON.parse(localStorage.getItem('pc-sb')||'null')}catch(e){}return (c&&c.url&&c.key)?c:((SB_DEFAULT.url&&SB_DEFAULT.key)?SB_DEFAULT:null)},
+  mode:function(){if((BOOT_LINK||BOOT_LINKERR)&&Sb.cfg())return 'sync';try{return localStorage.getItem('pc-mode')==='sync'?'sync':'local'}catch(e){return 'local'}},
+  setMode:function(m){try{localStorage.setItem('pc-mode',m)}catch(e){}},
+  load:function(){
+    var c=Sb.cfg();
+    if(!c||!c.url||!c.key)return Promise.reject(new Error('Adresse ou clé Supabase manquante.'));
+    if(Sb.cli)return Promise.resolve(Sb.cli);
+    return import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm').then(function(mod){Sb.cli=mod.createClient(c.url,c.key);return Sb.cli},function(){throw new Error('Module de synchro introuvable (connexion ?).')});
+  },
+  emit:function(){
+    var cb=Store.cbs;if(!cb)return;
+    var arr=function(o){return Object.keys(o).map(function(id){return Object.assign({},o[id],{id:id})})};
+    cb.events(arr(Sb.m.events));cb.projects(arr(Sb.m.projects));cb.settings(Object.assign({},Sb.m.settings||{}));
+  },
+  apply:function(r){
+    if(r.updated_at>Sb.last)Sb.last=r.updated_at;
+    if(r.kind==='settings')Sb.m.settings=r.data;
+    else if(Sb.m[r.kind])Sb.m[r.kind][r.id]=r.data;
+  },
+  size:function(){return Object.keys(Sb.m.events).length+Object.keys(Sb.m.projects).length+(Sb.m.settings?1:0)},
+  pullAll:function(){
+    var rows=[],from=0,step=1000;
+    var next=function(){
+      return Sb.cli.from('docs').select('kind,id,data,updated_at').order('updated_at').order('id').range(from,from+step-1).then(function(r){
+        if(r.error)throw r.error;
+        rows=rows.concat(r.data);
+        if(r.data.length===step){from+=step;return next()}
+      });
+    };
+    return next().then(function(){
+      Sb.m={events:{},projects:{},settings:null};Sb.last='1970-01-01T00:00:00Z';
+      rows.forEach(Sb.apply);Sb.emit();
+    });
+  },
+  poll:function(){
+    if(!Sb.uid||Sb.pending||document.hidden)return Promise.resolve();
+    return Promise.all([
+      Sb.cli.from('docs').select('kind,id,data,updated_at').gt('updated_at',Sb.last),
+      Sb.cli.from('docs').select('id',{count:'exact',head:true})
+    ]).then(function(r){
+      if(Sb.pending||r[0].error||r[1].error)return;
+      r[0].data.forEach(Sb.apply);
+      if(r[1].count!==Sb.size())return Sb.pullAll();
+      if(r[0].data.length)Sb.emit();
+    }).catch(function(){});
+  },
+  start:function(){
+    return Sb.pullAll().then(function(){
+      if(Sb.hooked)return;Sb.hooked=true;
+      Sb.timer=setInterval(Sb.poll,45000);
+      document.addEventListener('visibilitychange',function(){if(!document.hidden)Sb.poll()});
+      window.addEventListener('online',Sb.poll);
+    });
+  },
+  fail:function(e){flash('Enregistrement impossible : '+((e&&e.message)||'erreur'))},
+  put:function(kind,id,data){
+    if(!Sb.uid)return Promise.reject(new Error('Non connecté'));
+    if(kind==='settings')Sb.m.settings=data;else Sb.m[kind][id]=data;
+    Sb.emit();Sb.pending++;
+    return Sb.cli.from('docs').upsert({user_id:Sb.uid,kind:kind,id:id,data:data},{onConflict:'user_id,kind,id'}).then(function(r){if(r.error)throw r.error}).catch(Sb.fail).then(function(){Sb.pending--});
+  },
+  del:function(kind,id){
+    if(!Sb.uid)return Promise.reject(new Error('Non connecté'));
+    delete Sb.m[kind][id];Sb.emit();Sb.pending++;
+    return Sb.cli.from('docs').delete().eq('kind',kind).eq('id',id).then(function(r){if(r.error)throw r.error}).catch(Sb.fail).then(function(){Sb.pending--});
+  },
+  login:function(email,pw){
+    return Sb.cli.auth.signInWithPassword({email:email,password:pw}).then(function(r){
+      if(r.error)throw r.error;
+      Sb.uid=r.data.user.id;Sb.email=r.data.user.email||email;Store.needLogin=false;Store.cfgErr='';
+      return Sb.start();
+    });
+  },
+  logout:function(){return (Sb.cli?Sb.cli.auth.signOut():Promise.resolve()).catch(function(){}).then(function(){location.reload()})},
+  blob:function(path){return Sb.cli.storage.from('files').download(path).then(function(r){if(r.error)throw r.error;return r.data})},
+  localData:function(){try{var j=JSON.parse(localStorage.getItem('pc-v1')||'{}');return {events:j.events||[],projects:j.projects||[],settings:j.settings||{}}}catch(e){return {events:[],projects:[],settings:{}}}},
+  pushLocal:function(){
+    var d=Sb.localData(),rows=[];
+    d.events.forEach(function(e){var b=Object.assign({},e);delete b.id;b.v=2;rows.push({user_id:Sb.uid,kind:'events',id:e.id,data:b})});
+    d.projects.forEach(function(x){var b=Object.assign({},x);delete b.id;rows.push({user_id:Sb.uid,kind:'projects',id:x.id,data:b})});
+    if(!Sb.m.settings&&Object.keys(d.settings).length)rows.push({user_id:Sb.uid,kind:'settings',id:'main',data:d.settings});
+    var jobs=[];
+    for(var i=0;i<rows.length;i+=100)jobs.push(Sb.cli.from('docs').upsert(rows.slice(i,i+100),{onConflict:'user_id,kind,id'}).then(function(r){if(r.error)throw r.error}));
+    return Promise.all(jobs).then(function(){return Sb.pullAll()}).then(function(){return rows.length});
+  }
+};
+function sbKeyRole(k){try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role||''}catch(e){return ''}}
+function viewSbSetPw(){
+  return '<section class="card"><h2>Choisissez votre mot de passe</h2><p class="muted">Ce mot de passe sera le vôtre : personne d\'autre ne le connaît.</p><div class="stack"><label>Nouveau mot de passe (8 caractères minimum)<input type="password" id="sp-1" autocomplete="new-password"></label><label>Confirmer<input type="password" id="sp-2" autocomplete="new-password"></label><p class="err" id="sp-err"></p><button class="btn" type="button" data-act="sb-setpw">Enregistrer</button></div></section>';
+}
+function sbSetPassword(a,b,errEl,done){
+  if(a.length<8){errEl.textContent='8 caractères minimum.';return}
+  if(a!==b){errEl.textContent='Les deux mots de passe sont différents.';return}
+  errEl.textContent='Enregistrement…';
+  Sb.cli.auth.updateUser({password:a}).then(function(r){if(r.error)throw r.error;done()}).catch(function(e){errEl.textContent=(e&&e.message)||'Enregistrement impossible.'});
+}
+function openSbPw(){
+  openSheet('Changer mon mot de passe','<div class="stack"><label>Nouveau mot de passe (8 caractères minimum)<input type="password" id="np-1" autocomplete="new-password"></label><label>Confirmer<input type="password" id="np-2" autocomplete="new-password"></label><p class="err" id="np-err"></p><button class="btn" type="button" id="np-ok">Enregistrer</button></div>',function(el){
+    $('#np-ok',el).addEventListener('click',function(){sbSetPassword($('#np-1',el).value,$('#np-2',el).value,$('#np-err',el),function(){closeSheet();flash('Mot de passe modifié.')})});
+  });
+}
+function doSbForgot(){
+  var em=(($('#sb-em')||{}).value||'').trim(),err=$('#sb-err');
+  if(!em){if(err)err.textContent='Saisissez d\'abord votre email.';return}
+  if(err)err.textContent='Envoi…';
+  Sb.cli.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname}).then(function(r){var el=$('#sb-err');if(el)el.textContent=r.error?(r.error.message||'Envoi impossible.'):'Si ce compte existe, un email vient d\'être envoyé. Ouvrez le lien depuis cet appareil.'});
+}
+function viewSbLogin(){
+  if(Store.cfgErr)return '<section class="card"><h2>Synchronisation</h2><p class="err">'+esc(Store.cfgErr)+'</p><div class="row"><button class="btn" type="button" data-act="sb-reload">Réessayer</button><button class="btn ghost" type="button" data-act="sb-cfg">Réglages</button><button class="btn ghost" type="button" data-act="sb-local">Mode local</button></div></section>';
+  return '<section class="card"><h2>Connexion</h2><p class="muted">Connectez-vous pour retrouver vos données sur cet appareil.</p><div class="stack"><label>Email<input type="text" id="sb-em" inputmode="email" autocomplete="username" autocapitalize="none"></label><label>Mot de passe<input type="password" id="sb-pw" autocomplete="current-password"></label><p class="err" id="sb-err">'+esc(Store.linkMsg||'')+'</p><div class="row"><button class="btn" type="button" data-act="sb-login">Se connecter</button><button class="btn ghost" type="button" data-act="sb-local">Mode local</button></div><button class="btn ghost sm" type="button" data-act="sb-forgot" style="align-self:flex-start">Mot de passe oublié</button></div></section>';
+}
+function doSbLogin(){
+  var em=($('#sb-em')||{}).value,pw=($('#sb-pw')||{}).value,err=$('#sb-err');
+  if(!em||!pw){if(err)err.textContent='Saisissez votre email et votre mot de passe.';return}
+  if(err)err.textContent='Connexion…';
+  Sb.login(em.trim(),pw).then(function(){render()}).catch(function(e){var m=(e&&e.message)||'';var el=$('#sb-err');if(el)el.textContent=/invalid login/i.test(m)?'Email ou mot de passe incorrect.':(m||'Connexion impossible.')});
+}
+function viewSync(){
+  if(!Sb.avail())return '';
+  if(Store.kind==='sb'&&Sb.uid){
+    var ld=Sb.localData(),n=ld.events.length+ld.projects.length;
+    return '<section class="card"><h2>Synchronisation</h2><p class="muted">Mode synchro. Connecté : <b>'+esc(Sb.email)+'</b>. Vos données sont enregistrées dans votre compte et retrouvées sur vos autres appareils (mise à jour toutes les 45 secondes, ou à l\'ouverture de l\'appli).</p><div class="row" style="margin-top:10px">'+(n?'<button class="btn" type="button" data-act="sb-push">Envoyer mes données locales ('+n+')</button>':'')+'<button class="btn ghost" type="button" data-act="sb-pw">Changer mon mot de passe</button><button class="btn ghost" type="button" data-act="sb-logout">Se déconnecter</button><button class="btn ghost" type="button" data-act="sb-local">Revenir au mode local</button></div><p class="hint">Les fichiers joints en mode local restent sur l\'appareil où ils ont été ajoutés. Un enregistrement demande une connexion Internet.</p></section>';
+  }
+  return '<section class="card"><h2>Synchronisation</h2><p class="muted">Mode local : les données restent sur cet appareil. Le mode synchro les enregistre dans votre compte pour les retrouver sur tous vos appareils.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-act="sb-enable">Activer la synchro</button></div></section>';
+}
+function openSbCfg(){
+  var c=Sb.cfg()||{url:'',key:''};
+  openSheet('Synchro','<div class="stack"><p class="muted" style="margin:0">Collez l\'adresse du projet Supabase et sa clé publique (« anon » ou « publishable »). Jamais la clé « service_role » ni « secret ».</p><label>Adresse du projet<input type="text" id="sc-url" inputmode="url" autocapitalize="none" placeholder="https://xxxx.supabase.co" value="'+esc(c.url)+'"></label><label>Clé publique<input type="text" id="sc-key" autocapitalize="none" value="'+esc(c.key)+'"></label><p class="err" id="sc-err"></p><button class="btn" type="button" id="sc-ok">Enregistrer et continuer</button></div>',function(el){
+    $('#sc-ok',el).addEventListener('click',function(){
+      var url=$('#sc-url',el).value.trim().replace(/\/+$/,''),key=$('#sc-key',el).value.trim(),err=$('#sc-err',el);
+      if(!/^https:\/\/\S+$/.test(url)){err.textContent='L\'adresse doit commencer par https://';return}
+      if(!key){err.textContent='Collez la clé publique.';return}
+      if(sbKeyRole(key)==='service_role'||/^sb_secret_/.test(key)){err.textContent='Cette clé est secrète : utilisez la clé « anon » ou « publishable ».';return}
+      try{localStorage.setItem('pc-sb',JSON.stringify({url:url,key:key}))}catch(x){err.textContent='Enregistrement impossible sur cet appareil.';return}
+      Sb.setMode('sync');location.reload();
+    });
+  });
+}
 
 var settingsTimer=null;
 function saveSettingsSoon(){
@@ -511,7 +691,7 @@ $('#today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',da
 function hasDemo(){return state.events.some(function(e){return e.demo})||state.projects.some(function(p){return p.demo})}
 function loaded(){return state.got.e&&state.got.p&&state.got.s}
 function inField(){var a=document.activeElement;return a&&app.contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)}
-state.detail=null;state.gclosed=[];
+state.detail=null;state.gopen=[];
 var lp={timer:null,id:null,x:0,y:0,active:false,anchor:null,base:[],suppress:false};
 /* Bouton retour : chaque « couche » (fiche projet, mode sélection, fenêtre ouverte) ajoute une entrée d'historique. Les onglets sont des racines : retour depuis l'accueil d'un onglet quitte l'application. */
 var nav={layers:[],skip:0,n:Date.now()%100000*10,t:null};
@@ -579,13 +759,16 @@ function render(){
   navSync();
   $('#tabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-current',b.dataset.v===state.view?'page':'false')});
   updateFab();
+  var tt=$('#tabs button[data-v="'+state.view+'"]');if(tt)$('#ttl').textContent=tt.textContent;
   fab.textContent=state.view==='projets'&&!state.projView?'Nouveau projet':'Nouvelle date';
+  if(Store.setPw){app.innerHTML=viewSbSetPw();return}
+  if(Store.needLogin){app.innerHTML=viewSbLogin();return}
   if(!loaded()){
     app.innerHTML='<div class="card"><h2>Chargement de votre planning</h2><p class="muted">'+(state.slow?'Les données mettent du temps à arriver. Vérifiez votre connexion, elles s\'afficheront dès qu\'elles seront lues.':'Un instant.')+'</p>'+(state.err?'<p class="err">'+esc(state.err)+'</p>':'')+'</div>';
     return;
   }
   var pre='';
-  if(Store.kind==='local')pre+='<div class="banner warn"><span>Mode local : vos données restent sur cet appareil et ne suivent pas votre compte.</span></div>';
+  if(Store.kind==='local')pre+='<div class="banner warn"><span>'+(Sb.avail()?'Mode local : vos données restent sur cet appareil. Activez la synchro dans l\'onglet Agenda pour les retrouver partout.':'Mode local : vos données restent sur cet appareil et ne suivent pas votre compte.')+'</span></div>';
   if(state.err)pre+='<div class="banner warn"><span>Lecture partielle : '+esc(state.err)+'</span></div>';
   if(hasDemo())pre+='<div class="banner"><span>Des exemples sont affichés pour montrer le fonctionnement.</span><button class="btn sm" data-act="clear-demo" type="button">Supprimer les exemples</button></div>';
   if(state.flash)pre+='<div class="banner"><span>'+esc(state.flash)+'</span>'+(state.undo?'<button class="btn sm" type="button" data-act="undo-del">Annuler la suppression</button>':'')+'</div>';
@@ -595,6 +778,7 @@ function render(){
   if(state.view==='planning')body=viewPlanning();
   else if(state.view==='projets')body=state.projView?viewProjetDetail():viewProjets();
   else if(state.view==='droits'){app.innerHTML=pre+viewDroits();bindDroits();renderDroitsOut();return}
+  else if(state.view==='profil')body=viewProfil();
   else body=viewExport();
   app.innerHTML=pre+body;
 }
@@ -607,7 +791,7 @@ function rangeLabel(a,b){
   var da=parse(a),db=parse(b),same=a.slice(0,7)===b.slice(0,7);
   var f=function(d,withMonth){return d.toLocaleDateString('fr-FR',withMonth?{weekday:'short',day:'numeric',month:'short'}:{weekday:'short',day:'numeric'})};
   var n=Math.round((db-da)/86400000)+1;
-  return 'du '+f(da,!same)+' au '+f(db,true)+' ('+n+' jours)';
+  return 'du '+f(da,!same)+' au '+f(db,true)+' ('+n+'\u00a0jours)';
 }
 function evKebab(id){
   return '<button class="kebab" type="button" data-menu="'+esc(id)+'" aria-label="Options de la date" aria-haspopup="menu" aria-expanded="'+(state.menu===id)+'">⋮</button>'+(state.menu===id?'<div class="menu" role="menu"><button type="button" role="menuitem" data-eact="edit" data-eid="'+esc(id)+'">Éditer</button><button type="button" role="menuitem" data-eact="dup" data-eid="'+esc(id)+'">Dupliquer</button><button type="button" role="menuitem" class="del" data-eact="delete" data-eid="'+esc(id)+'">Supprimer</button></div>':'');
@@ -629,6 +813,10 @@ var Files={assets:null,
       if(file.size>25*1048576)return Promise.reject(new Error('Fichier trop volumineux (25 Mo maximum sans compte de stockage).'));
       return Files.put(meta.id,file).then(function(){meta.store='idb';return meta});
     };
+    if(Store.kind==='sb'&&Sb.uid){
+      var path=Sb.uid+'/'+meta.id;
+      return Sb.cli.storage.from('files').upload(path,file,{contentType:file.type||'application/octet-stream'}).then(function(r){if(r.error)throw r.error;meta.store='sb';meta.path=path;return meta}).catch(local);
+    }
     if(Files.assets){
       return Files.assets.upload(file).then(function(r){meta.store='asset';meta.aid=r.id;return meta}).catch(local);
     }
@@ -636,15 +824,28 @@ var Files={assets:null,
   }
 };
 function fsize(n){return n>=1048576?nf(n/1048576,1)+' Mo':Math.max(1,Math.round(n/1024))+' Ko'}
-function findFile(fid){var e=state.events.find(function(x){return x.id===state.detail});return e&&(e.files||[]).find(function(f){return f.id===fid})}
+function findFile(fid){var pf=prof().files.find(function(f){return f.id===fid});if(pf)return pf;var e=state.events.find(function(x){return x.id===state.detail});return e&&(e.files||[]).find(function(f){return f.id===fid})}
 function openFile(fid){
   var f=findFile(fid);if(!f)return;
-  if(f.store==='asset'){try{window.open('/_blob/'+f.aid,'_blank')}catch(x){}return}
-  Files.get(f.id).then(function(blob){
-    if(!blob){flash('Fichier introuvable sur cet appareil.');return}
-    var viaDl=function(){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)};
-    if(window.claude&&window.claude.use)window.claude.use('downloads').then(function(dl){if(dl)return dl.save({filename:f.name,data:blob});viaDl()}).catch(function(){}) ;
-    else viaDl();
+  if(f.store==='asset'){flash('Ouvrez le fichier avec le lien de la liste.');return}
+  (f.store==='sb'?Sb.blob(f.path):Files.get(f.id)).then(function(blob){
+    if(!blob){flash('Fichier introuvable sur cet appareil. Rattachez-le de nouveau.');return}
+    if(/^image\/(png|jpe?g|gif|webp|svg\+xml)$/.test(blob.type||f.type||'')){
+      var u=URL.createObjectURL(blob);
+      openSheet(f.name,'<img alt="'+esc(f.name)+'" src="'+u+'" style="max-width:100%;border-radius:10px;display:block;margin:0 auto">',function(){});
+      return;
+    }
+    var viaA=function(){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)};
+    if(window.claude&&window.claude.use){
+      window.claude.use('downloads').then(function(dl){
+        if(!dl){flash('L\'enregistrement de fichiers n\'est pas disponible dans cette vue.');return}
+        return dl.save({filename:f.name,data:blob}).catch(function(e){
+          var c=e&&e.code;
+          if(c==='declined')return;
+          flash(c==='rejected_extension'||c==='extension_not_enabled'?'Ce type de fichier ne peut pas être enregistré depuis ici. Joignez-le en PDF ou en image.':c==='host_unavailable'?'Cette appli ne peut pas enregistrer de fichiers. Ouvrez la page dans un navigateur ou sur ordinateur.':'Ouverture impossible ('+(c||'erreur')+').');
+        });
+      }).catch(function(){flash('Ouverture impossible.')});
+    }else viaA();
   }).catch(function(){flash('Ouverture impossible.')});
 }
 function saveFiles(id,files){
@@ -653,10 +854,13 @@ function saveFiles(id,files){
   return Store.save('events',Object.assign({},e,{files:files}));
 }
 function removeFile(fid){
+  var pf0=prof().files.find(function(f){return f.id===fid});
+  if(pf0){setProf({files:prof().files.filter(function(x){return x.id!==fid})});render();Promise.resolve().then(function(){if(pf0.store==='idb')return Files.del(pf0.id);if(pf0.store==='sb')return Sb.cli.storage.from('files').remove([pf0.path]);if(pf0.store==='asset'&&Files.assets){try{return Files.assets.delete(pf0.aid)}catch(x){}}});return}
   var e=state.events.find(function(x){return x.id===state.detail}),f=findFile(fid);if(!e||!f)return;
   var rest=(e.files||[]).filter(function(x){return x.id!==fid});
   saveFiles(e.id,rest).then(function(){
     if(f.store==='idb')return Files.del(f.id);
+    if(f.store==='sb')return Sb.cli.storage.from('files').remove([f.path]);
     if(f.store==='asset'&&Files.assets){try{return Files.assets.delete(f.aid)}catch(x){}}
   }).catch(function(){flash('Suppression impossible.')});
 }
@@ -670,6 +874,155 @@ function addFiles(list){
     var cur=state.events.find(function(x){return x.id===id});
     var done=added.length?saveFiles(id,((cur&&cur.files)||[]).concat(added)):Promise.resolve();
     return done.then(function(){if(failed.length){var el=document.getElementById('fl-err');if(el)el.textContent=failed.join(' · ')}if(btn)btn.classList.remove('busy')});
+  });
+}
+
+/* ---------- profil ---------- */
+var PROF_MEAS=['Taille (cm)','Poids (kg)','Cheveux','Yeux','Tour de poitrine (cm)','Tour de taille (cm)','Tour de hanches (cm)','Tour de tête (cm)','Taille haut','Taille pantalon','Pointure'];
+var PROF_INFO=['N° Congés Spectacles'];
+function profRows(list,pre){return list.map(function(l,i){return {id:pre+i,label:l,value:''}})}
+function prof(){var p=state.settings.profile||{};return {meas:p.meas||profRows(PROF_MEAS,'m'),info:p.info||profRows(PROF_INFO,'i'),files:p.files||[],mails:p.mails||[],mdate:p.mdate||''}}
+function setProf(patch){state.settings=Object.assign({},state.settings,{profile:Object.assign({},state.settings.profile||{},patch)});saveSettingsSoon()}
+function pval(v){
+  v=String(v==null?'':v).trim();
+  if(!v)return '<b class="empty">—</b>';
+  if(/^https?:\/\/\S+$/i.test(v))return '<b><a href="'+esc(v)+'" target="_blank" rel="noopener">'+esc(v.replace(/^https?:\/\/(www\.)?/i,''))+'</a></b>';
+  return '<b>'+esc(v)+'</b>';
+}
+function fileRow(f){
+  var ico=/pdf/i.test(f.type+f.name)?'PDF':/image/.test(f.type)?'IMG':(f.name.split('.').pop()||'').slice(0,4).toUpperCase()||'FILE';
+  var inner='<span class="fico">'+esc(ico)+'</span><span class="fn"><b>'+esc(f.name)+'</b><i>'+esc(fsize(f.size||0))+(f.store==='idb'?' · sur cet appareil':'')+'</i></span>';
+  var opener=f.store==='asset'&&f.aid&&/^[0-9a-f]{32}$/.test(f.aid)?'<a class="fbtn" href="/_blob/'+f.aid+'" target="_blank" rel="noopener">'+inner+'</a>':'<button class="fbtn" type="button" data-act="file-open" data-fid="'+esc(f.id)+'">'+inner+'</button>';
+  return '<div class="file">'+opener+'<button class="pfx" type="button" data-act="file-rm" data-fid="'+esc(f.id)+'" aria-label="Retirer '+esc(f.name)+'">×</button></div>';
+}
+function viewProfil(){
+  var P=prof();
+  var rows=function(a){return a.map(function(r){return '<div class="prow"><span>'+esc(r.label)+'</span>'+pval(r.value)+'</div>'}).join('')||'<p class="muted">Aucun champ.</p>'};
+  var md=P.mdate?parse(P.mdate).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
+  return '<section class="card"><div class="ph"><h2>Mensurations</h2><div class="row"><button class="btn ghost sm" type="button" data-act="prof-copy">Copier</button><button class="btn ghost sm" type="button" data-act="prof-edit" data-k="meas">Modifier</button></div></div>'+rows(P.meas)+(md?'<p class="hint">Mises à jour le '+esc(md)+'.</p>':'')+'</section>'
+   +'<section class="card"><div class="ph"><h2>Infos et contacts</h2><button class="btn ghost sm" type="button" data-act="prof-edit" data-k="info">Modifier</button></div>'+rows(P.info)+'</section>'
+   +'<section class="card"><h2>CV, book et documents</h2><div class="files" style="--c:var(--accent)">'+(P.files.map(fileRow).join('')||'<p class="muted">Aucun document joint.</p>')+'</div>'
+   +'<label class="btn ghost addf" id="pf-lbl">+ Ajouter un fichier<input type="file" id="p-file" multiple hidden></label><p class="err" id="pf-err"></p>'
+   +'<p class="hint">'+((Files.assets||Store.kind==='sb')?'Les fichiers sont conservés avec votre planning.':'Les fichiers restent sur cet appareil (non synchronisés).')+'</p></section>'
+   +'<section class="card"><div class="ph"><h2>Modèles de mails</h2><button class="btn ghost sm" type="button" data-act="mail-new">Ajouter</button></div>'
+   +(P.mails.length?'<div class="files">'+P.mails.map(function(m){return '<div class="file"><button class="fbtn" type="button" data-act="mail-use" data-mid="'+esc(m.id)+'"><span class="fn"><b>'+esc(m.name)+'</b><i>'+esc(m.subject||'Sans objet')+'</i></span></button><button class="pfx" type="button" data-act="mail-edit" data-mid="'+esc(m.id)+'" aria-label="Modifier '+esc(m.name)+'">✎</button></div>'}).join('')+'</div>':'<p class="muted">Aucun modèle. Ajoutez par exemple un mail de candidature pour une audition.</p>')
+   +'<p class="hint">Touchez un modèle pour l\'envoyer : destinataire, pièces et mensurations au choix.</p></section>';
+}
+function copyMeas(){
+  var txt=prof().meas.filter(function(r){return String(r.value||'').trim()}).map(function(r){return r.label+' : '+String(r.value).trim()}).join('\n');
+  if(!txt){flash('Aucune mensuration renseignée.');return}
+  var fallback=function(){
+    var ok=false;
+    try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand('copy');ta.remove()}catch(x){}
+    if(ok)flash('Mensurations copiées.');
+    else openSheet('Mensurations','<p class="muted">La copie automatique n\'est pas possible ici. Sélectionnez le texte ci-dessous.</p><textarea id="mc-t" readonly style="min-height:200px">'+esc(txt)+'</textarea>',function(el){var t=$('#mc-t',el);t.focus();t.select()});
+  };
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){flash('Mensurations copiées.')},fallback);return}}catch(x){}
+  fallback();
+}
+function openProfEdit(k){
+  var P=prof(),title=k==='meas'?'Mensurations':'Infos et contacts';
+  var row=function(r){return '<div class="pf" data-id="'+esc(r.id||'')+'"><label>Libellé<input type="text" data-l value="'+esc(r.label)+'"></label><label>Valeur<input type="text" data-v value="'+esc(r.value)+'"></label><button class="pfx" type="button" data-rm aria-label="Retirer ce champ">×</button></div>'};
+  openSheet(title,'<div class="stack" id="pe-list">'+P[k].map(row).join('')+'</div><div class="row" style="margin-top:14px"><button class="btn ghost" type="button" id="pe-add">+ Ajouter un champ</button><button class="btn" type="button" id="pe-ok">Enregistrer</button></div>',function(el){
+    var list=$('#pe-list',el);
+    list.addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b)b.closest('.pf').remove()});
+    $('#pe-add',el).addEventListener('click',function(){var d=document.createElement('div');d.innerHTML=row({id:'',label:'',value:''});var n=d.firstChild;list.appendChild(n);n.querySelector('[data-l]').focus()});
+    $('#pe-ok',el).addEventListener('click',function(){
+      var out=[];
+      list.querySelectorAll('.pf').forEach(function(r){var l=r.querySelector('[data-l]').value.trim(),v=r.querySelector('[data-v]').value.trim();if(l)out.push({id:r.dataset.id||newId('r'),label:l,value:v})});
+      var patch={};patch[k]=out;if(k==='meas')patch.mdate=today();
+      setProf(patch);closeSheet();render();
+    });
+  });
+}
+
+/* ---------- modèles de mails ---------- */
+function copyText(txt,okMsg){
+  var fb=function(){
+    var ok=false;
+    try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand('copy');ta.remove()}catch(x){}
+    var m=document.getElementById('ms-msg');
+    if(m)m.textContent=ok?okMsg:'La copie automatique n\'est pas possible ici : sélectionnez le texte du message à la main.';
+  };
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){var m=document.getElementById('ms-msg');if(m)m.textContent=okMsg},fb);return}}catch(x){}
+  fb();
+}
+function openMailEdit(id){
+  var P=prof(),m=P.mails.find(function(x){return x.id===id})||{id:'',name:'',subject:'',body:''};
+  openSheet(id?'Modifier le modèle':'Nouveau modèle','<div class="stack"><label>Nom du modèle<input type="text" id="me-name" value="'+esc(m.name)+'" placeholder="Candidature audition"></label><label>Objet<input type="text" id="me-sub" value="'+esc(m.subject)+'"></label><label>Message<textarea id="me-body" style="min-height:200px">'+esc(m.body)+'</textarea></label><p class="err" id="me-err"></p><div class="row"><button class="btn" type="button" id="me-ok">Enregistrer</button>'+(id?'<button class="btn danger" type="button" id="me-del">Supprimer</button>':'')+'</div></div>',function(el){
+    $('#me-ok',el).addEventListener('click',function(){
+      var name=$('#me-name',el).value.trim();
+      if(!name){$('#me-err',el).textContent='Donnez un nom au modèle.';return}
+      var o={id:m.id||newId('mm'),name:name,subject:$('#me-sub',el).value.trim(),body:$('#me-body',el).value};
+      var list=prof().mails.slice(),i=list.findIndex(function(x){return x.id===o.id});
+      if(i>=0)list[i]=o;else list.push(o);
+      setProf({mails:list});closeSheet();render();
+    });
+    var d=$('#me-del',el);
+    if(d)d.addEventListener('click',function(){
+      if(!d.dataset.c){d.dataset.c='1';d.textContent='Confirmer la suppression';return}
+      setProf({mails:prof().mails.filter(function(x){return x.id!==id})});closeSheet();render();
+    });
+  });
+}
+function fileBlob(f){
+  if(f.store==='asset'&&f.aid)return fetch('/_blob/'+f.aid).then(function(r){if(!r.ok)throw new Error('x');return r.blob()});
+  if(f.store==='sb')return Sb.blob(f.path);
+  return Files.get(f.id).then(function(b){if(!b)throw new Error('x');return b});
+}
+function openMailSend(id){
+  var P=prof(),m=P.mails.find(function(x){return x.id===id});if(!m)return;
+  var meas=P.meas.filter(function(r){return String(r.value||'').trim()});
+  var info=P.info.filter(function(r){return String(r.value||'').trim()});
+  var chk=function(k,i,t,on){return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(i!=null?' data-i="'+esc(i)+'"':'')+(on?' checked':'')+'> '+t+'</label>'};
+  var opts=(meas.length?chk('meas',null,'Mensurations (dans le texte)'):'')
+    +info.map(function(r){return chk('info',r.id,esc(r.label)+' : '+esc(String(r.value).slice(0,40)))}).join('')
+    +P.files.map(function(f){return chk('file',f.id,esc(f.name)+' <span class="muted">(pièce jointe)</span>')}).join('');
+  var can=!!navigator.share;
+  openSheet(m.name,'<div class="stack"><label>Destinataire<input type="text" id="ms-to" inputmode="email" autocomplete="off" placeholder="adresse@exemple.fr"></label><label>Objet<input type="text" id="ms-sub" value="'+esc(m.subject)+'"></label><label>Message<textarea id="ms-body" style="min-height:170px">'+esc(m.body)+'</textarea></label>'
+   +(opts?'<div class="stack" style="gap:8px"><span class="cap">Ajouter au message</span>'+opts+'</div>':'<p class="hint">Ajoutez des mensurations ou des fichiers dans l\'onglet Profil pour les joindre ici.</p>')
+   +'<div class="row"><button class="btn" type="button" id="ms-mail">Ouvrir ma messagerie</button>'+(can?'<button class="btn ghost" type="button" id="ms-share">Envoyer avec les fichiers</button>':'')+'<button class="btn ghost" type="button" id="ms-copy">Copier</button></div>'
+   +'<p class="err" id="ms-msg"></p><p class="hint">« Ouvrir ma messagerie » remplit le texte, les mensurations et les infos cochées, mais ne peut pas joindre de fichiers. Pour joindre CV, book ou vidéos, utilisez « Envoyer avec les fichiers » (menu de partage du téléphone) ou ajoutez-les à la main.</p></div>',function(el){
+    var checked=function(){return Array.prototype.slice.call(el.querySelectorAll('input[data-k]:checked'))};
+    var compose=function(){
+      var t=$('#ms-body',el).value.replace(/\s+$/,''),ck=checked(),parts=[];
+      if(ck.some(function(c){return c.dataset.k==='meas'}))parts.push('Mensurations :\n'+meas.map(function(r){return r.label+' : '+String(r.value).trim()}).join('\n'));
+      var il=ck.filter(function(c){return c.dataset.k==='info'}).map(function(c){var r=info.find(function(x){return x.id===c.dataset.i});return r?r.label+' : '+String(r.value).trim():''}).filter(Boolean);
+      if(il.length)parts.push(il.join('\n'));
+      return t+(parts.length?'\n\n'+parts.join('\n\n'):'');
+    };
+    var msg=function(t){$('#ms-msg',el).textContent=t};
+    $('#ms-mail',el).addEventListener('click',function(){
+      var to=$('#ms-to',el).value.trim(),sub=$('#ms-sub',el).value;
+      var url='mailto:'+encodeURI(to)+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(compose()).replace(/%0A/g,'%0D%0A');
+      var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+      var nf2=checked().filter(function(c){return c.dataset.k==='file'}).length;
+      msg(nf2?'Messagerie ouverte sans les fichiers cochés. Si rien ne s\'ouvre, utilisez « Copier ».':'Si rien ne s\'ouvre, utilisez « Copier ».');
+    });
+    $('#ms-copy',el).addEventListener('click',function(){copyText(($('#ms-to',el).value.trim()?'À : '+$('#ms-to',el).value.trim()+'\n':'')+'Objet : '+$('#ms-sub',el).value+'\n\n'+compose(),'Message copié.')});
+    var sh=$('#ms-share',el);
+    if(sh)sh.addEventListener('click',function(){
+      var fl=checked().filter(function(c){return c.dataset.k==='file'}).map(function(c){return P.files.find(function(f){return f.id===c.dataset.i})}).filter(Boolean);
+      if(!fl.length){msg('Cochez au moins un fichier à joindre.');return}
+      msg('Préparation des fichiers…');
+      Promise.all(fl.map(function(f){return fileBlob(f).then(function(b){return new File([b],f.name,{type:f.type||b.type||'application/octet-stream'})})})).then(function(files){
+        var data={files:files,title:$('#ms-sub',el).value,text:compose()};
+        if(navigator.canShare&&!navigator.canShare({files:files})){msg('Ce navigateur ne permet pas de partager ces fichiers. Joignez-les à la main.');return}
+        return navigator.share(data).then(function(){msg('')}).catch(function(e){msg(e&&e.name==='AbortError'?'':'Partage impossible ici. Essayez dans un navigateur, ou joignez les fichiers à la main.')});
+      }).catch(function(){msg('Fichier introuvable : rattachez-le de nouveau dans le profil.')});
+    });
+  });
+}
+function addProfFiles(list){
+  if(!list.length)return;
+  var err=document.getElementById('pf-err'),btn=document.getElementById('pf-lbl');
+  if(err)err.textContent='';if(btn)btn.classList.add('busy');
+  var added=[],failed=[];
+  list.reduce(function(pr,f){return pr.then(function(){return Files.add(f).then(function(m){added.push(m)}).catch(function(x){failed.push(f.name+' : '+((x&&x.message)||'échec'))})})},Promise.resolve())
+  .then(function(){
+    if(added.length)setProf({files:prof().files.concat(added)});
+    render();
+    if(failed.length){var el=document.getElementById('pf-err');if(el)el.textContent=failed.join(' · ')}
   });
 }
 /* ---------- notes en markdown ---------- */
@@ -809,18 +1162,20 @@ function viewDetail(e){
   var p=state.projects.find(function(x){return x.id===e.projectId});
   var isRange=e.end&&e.end>e.start,tt=evTotals(e),hrs=tt.c*CACHET_H+tt.h;
   var rows=[];
-  if(p)rows.push(['Projet',(p.icon?esc(p.icon)+' ':'')+esc(p.name)]);
+  if(p)rows.push(['Projet','<button type="button" class="plink" data-act="detail-proj" data-pid="'+esc(p.id)+'">'+(p.icon?esc(p.icon)+' ':'')+esc(p.name)+' ›</button>']);
   rows.push([isRange?'Dates':'Date',esc(isRange?rangeLabel(e.start,e.end):fmtLong(e.start))]);
   if(e.t1)rows.push(['Horaires',esc(e.t1+(e.t2?' à '+e.t2:''))]);
   if(e.place)rows.push(['Lieu',esc(e.place)]);
-  if(e.groupId){var gm=state.events.filter(function(x){return x.groupId===e.groupId});rows.push(['Groupe',esc(gName(gm))+' ('+gm.length+' dates)'])}
-  if(+e.dep>0)rows.push(['Départ',esc('J-'+(+e.dep)+' · '+fmtLong(addDays(e.start,-(+e.dep))))]);
+  if(e.groupId){var gm=state.events.filter(function(x){return x.groupId===e.groupId});rows.push(['Groupe',esc(gName(gm))+' ('+gm.length+' entrées)'])}
+  if(+e.dep>0)rows.push(['Arrivée',esc('J-'+(+e.dep)+' · '+fmtLong(addDays(e.start,-(+e.dep))))]);
   if(+e.ret>0)rows.push(['Retour',esc('J+'+(+e.ret)+' · '+fmtLong(addDays(endOf(e),+e.ret)))]);
   if(hrs)rows.push(['Heures',esc(nf(hrs)+' h'+(tt.c?' ('+nf(tt.c,0)+' cachet'+(tt.c>1?'s':'')+' × '+CACHET_H+' h'+(tt.h?' + '+nf(tt.h)+' h':'')+')':''))]);
   if(tt.b)rows.push(['Brut',esc(nf(tt.b,0)+' €')]);
   var fl=(e.files||[]).map(function(f){
     var ico=/pdf/i.test(f.type+f.name)?'PDF':/image/.test(f.type)?'IMG':(f.name.split('.').pop()||'').slice(0,4).toUpperCase()||'FILE';
-    return '<div class="file"><button class="fbtn" type="button" data-act="file-open" data-fid="'+esc(f.id)+'"><span class="fico">'+esc(ico)+'</span><span class="fn"><b>'+esc(f.name)+'</b><i>'+esc(fsize(f.size||0))+(f.store==='idb'?' · sur cet appareil':'')+'</i></span></button><button class="pfx" type="button" data-act="file-rm" data-fid="'+esc(f.id)+'" aria-label="Retirer '+esc(f.name)+'">×</button></div>';
+    var inner='<span class="fico">'+esc(ico)+'</span><span class="fn"><b>'+esc(f.name)+'</b><i>'+esc(fsize(f.size||0))+(f.store==='idb'?' · sur cet appareil':'')+'</i></span>';
+    var opener=f.store==='asset'&&f.aid&&/^[0-9a-f]{32}$/.test(f.aid)?'<a class="fbtn" href="/_blob/'+f.aid+'" target="_blank" rel="noopener">'+inner+'</a>':'<button class="fbtn" type="button" data-act="file-open" data-fid="'+esc(f.id)+'">'+inner+'</button>';
+    return '<div class="file">'+opener+'<button class="pfx" type="button" data-act="file-rm" data-fid="'+esc(f.id)+'" aria-label="Retirer '+esc(f.name)+'">×</button></div>';
   }).join('');
   return '<div class="detail" style="--c:var(--c-'+esc(e.type)+')">'
    +'<div class="phead"><button class="btn ghost sm" type="button" data-act="detail-back">‹ Retour</button></div>'
@@ -831,7 +1186,7 @@ function viewDetail(e){
    +(isRange?dayNotesHTML(e):'')
    +'<h3 class="mh">Documents</h3><div class="files">'+(fl||'<p class="muted">Aucun document joint.</p>')+'</div>'
    +'<label class="btn ghost addf" id="fl-lbl">+ Ajouter un fichier<input type="file" id="d-file" multiple hidden></label><p class="err" id="fl-err"></p>'
-   +'<p class="hint">'+(Files.assets?'Les fichiers sont conservés avec votre planning.':'Les fichiers restent sur cet appareil (non synchronisés).')+'</p>'
+   +'<p class="hint">'+((Files.assets||Store.kind==='sb')?'Les fichiers sont conservés avec votre planning.':'Les fichiers restent sur cet appareil (non synchronisés).')+'</p>'
    +'</div>';
 }
 function travelOpts(kind,val){
@@ -840,11 +1195,11 @@ function travelOpts(kind,val){
   return o.map(function(x){return '<option value="'+x[0]+'"'+(String(val||0)===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('');
 }
 function travelFields(v,pre){
-  return '<div class="grid2"><label>Départ<select id="'+pre+'-dep">'+travelOpts('dep',v.dep)+'</select></label><label>Retour<select id="'+pre+'-ret">'+travelOpts('ret',v.ret)+'</select></label></div>';
+  return '<div class="grid2"><label>Arrivée<select id="'+pre+'-dep">'+travelOpts('dep',v.dep)+'</select></label><label>Retour<select id="'+pre+'-ret">'+travelOpts('ret',v.ret)+'</select></label></div>';
 }
 function travelLabel(e){
   var b=[];
-  if(+e.dep>0)b.push('Départ J-'+(+e.dep));
+  if(+e.dep>0)b.push('Arrivée J-'+(+e.dep));
   if(+e.ret>0)b.push('Retour J+'+(+e.ret));
   return b.join(' · ');
 }
@@ -862,13 +1217,14 @@ function evRow(e){
   if(e.status!=='confirme')chips+='<span class="chip opt">'+esc(STATUS[e.status]||'')+'</span>';
   var tt=evTotals(e),c=tt.c,h=tt.h;
   var hrs=c*CACHET_H+h;
-  if(hrs)chips+='<span class="chip cach tn"'+(c?' title="'+nf(c,0)+' cachet'+(c>1?'s':'')+' × '+CACHET_H+' h'+(h?' + '+nf(h)+' h':'')+'"':'')+'>'+nf(hrs)+' h</span>';
-  return '<div class="evw'+(picked?' picked':'')+'"><button class="ev" type="button" '+(dm?'data-pickev':'data-edit')+'="'+esc(e.id)+'" style="--c:var(--c-'+esc(e.type)+')"><span class="dd'+(isRange?' rg':'')+'"><b class="tn">'+d.getDate()+'</b><i class="tn">'+esc(isRange?'→ '+parse(e.end).getDate()+(e.end.slice(0,7)!==e.start.slice(0,7)?' '+parse(e.end).toLocaleDateString('fr-FR',{month:'short'}):''):d.toLocaleDateString('fr-FR',{weekday:'short'}))+'</i></span><span class="eb"><span class="et">'+esc(e.title)+'</span>'+(bits.length?'<span class="em">'+esc(bits.join(' · '))+'</span>':'')+'</span><span class="es">'+chips+'</span></button>'+right+'</div>';
+  var hch='';
+  if(hrs)hch='<span class="eh"><span class="chip cach tn"'+(c?' title="'+nf(c,0)+' cachet'+(c>1?'s':'')+' × '+CACHET_H+' h'+(h?' + '+nf(h)+' h':'')+'"':'')+'>'+nf(hrs)+' h</span></span>';
+  return '<div class="evw'+(picked?' picked':'')+'"><button class="ev" type="button" '+(dm?'data-pickev':'data-edit')+'="'+esc(e.id)+'" style="--c:var(--c-'+esc(e.type)+')"><span class="dd'+(isRange?' rg':'')+'"><b class="tn">'+d.getDate()+'</b><i class="tn">'+esc(isRange?'→ '+parse(e.end).getDate()+(e.end.slice(0,7)!==e.start.slice(0,7)?' '+parse(e.end).toLocaleDateString('fr-FR',{month:'short'}):''):d.toLocaleDateString('fr-FR',{weekday:'short'}))+'</i></span><span class="eb"><span class="et">'+esc(e.title)+'</span>'+(bits.length?'<span class="em">'+esc(bits.join(' · '))+'</span>':'')+(chips?'<span class="es">'+chips+'</span>':'')+'</span>'+hch+'</button>'+right+'</div>';
 }
 function viewPlanning(){
   if(!state.events.length)return emptyCard();
   var t=today();
-  var h='<div class="bar"><div class="seg" role="group" aria-label="Affichage"><button type="button" data-mode="list" aria-pressed="'+(state.mode==='list')+'">Liste</button><button type="button" data-mode="month" aria-pressed="'+(state.mode==='month')+'">Mois</button></div>'+selTools('showPast',state.showPast)+'</div>';
+  var h='<div class="bar"><div class="seg" role="group" aria-label="Affichage"><button type="button" data-mode="list" aria-pressed="'+(state.mode==='list')+'">Liste</button><button type="button" data-mode="month" aria-pressed="'+(state.mode==='month')+'">Calendrier</button></div>'+selTools('showPast',state.showPast)+'</div>';
   if(state.mode==='month')return h+monthHTML(t,state.events);
   var list=state.events.slice().sort(cmp);
   if(!state.showPast)list=list.filter(function(e){return endOf(e)>=t});
@@ -880,7 +1236,7 @@ function gName(members){
   var m=members.find(function(x){return x.groupName});
   if(m)return m.groupName;
   var p=state.projects.find(function(x){return x.id===members[0].projectId});
-  return p?p.name:'Groupe de dates';
+  return p?p.name:'Groupe d\'entrées';
 }
 function gKebab(gid){
   var id='g:'+gid;
@@ -889,7 +1245,7 @@ function gKebab(gid){
 function groupBlock(gid,members){
   var lo=members[0].start,hi=members[0].end||members[0].start,hrs=0,days=0;
   members.forEach(function(e){if(e.start<lo)lo=e.start;if(endOf(e)>hi)hi=endOf(e);var t=evTotals(e);hrs+=t.c*CACHET_H+t.h;days+=t.n});
-  var open=state.gclosed.indexOf(gid)<0,dm=state.delMode&&state.mode==='list';
+  var open=state.gopen.indexOf(gid)>=0,dm=state.delMode&&state.mode==='list';
   var span=lo===hi?fmtShort(lo):rangeLabel(lo,hi).replace(/\s*\(\d+ jours?\)/,'');
   var places=[],dep=lo,ret=hi;
   members.forEach(function(e){
@@ -900,11 +1256,11 @@ function groupBlock(gid,members){
   var nd=Math.round((parse(lo)-parse(dep))/86400000),nr=Math.round((parse(ret)-parse(hi))/86400000);
   var extra=[];
   if(places.length)extra.push(places.join(', '));
-  if(nd>0)extra.push('Départ J-'+nd);
+  if(nd>0)extra.push('Arrivée J-'+nd);
   if(nr>0)extra.push('Retour J+'+nr);
   var d0=parse(lo),isR=hi>lo;
   var ic='<span class="dd'+(isR?' rg':'')+'"><b class="tn">'+d0.getDate()+'</b><i class="tn">'+esc(isR?'→ '+parse(hi).getDate()+(hi.slice(0,7)!==lo.slice(0,7)?' '+parse(hi).toLocaleDateString('fr-FR',{month:'short'}):''):d0.toLocaleDateString('fr-FR',{weekday:'short'}))+'</i></span>';
-  return '<div class="egrp"><div class="gh"><button class="ev gtog" type="button" data-gt="'+esc(gid)+'" aria-expanded="'+open+'" style="--c:var(--accent)">'+ic+'<span class="eb"><span class="et">'+esc(gName(members))+'</span><span class="em">'+members.length+' dates'+(days!==members.length?' · '+days+' jours':'')+(extra.length?' · '+extra.join(' · '):'')+'</span></span><span class="es">'+(hrs?'<span class="chip cach tn">'+nf(hrs)+' h</span>':'')+'<span class="gchev" aria-hidden="true">'+(open?'▾':'▸')+'</span></span></button>'+(dm?'':gKebab(gid))+'</div>'+(open?'<div class="gbody">'+members.map(evRow).join('')+'</div>':'')+'</div>';
+  return '<div class="egrp"><div class="gh"><div class="ev gtog" style="--c:var(--accent)">'+ic+'<span class="eb"><span class="et">'+esc(gName(members))+'</span><span class="em">'+members.length+' entrées'+(days!==members.length?' · '+days+' jours':'')+(extra.length?' · '+extra.join(' · '):'')+'</span>'+'</span>'+(hrs?'<span class="eh"><span class="chip cach tn">'+nf(hrs)+' h</span></span>':'')+'</div>'+(dm?'':gKebab(gid))+'</div>'+'<button class="gbar" type="button" data-gt="'+esc(gid)+'" aria-expanded="'+open+'"><svg class="gcv'+(open?' open':'')+'" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(open?'Masquer':'Afficher')+' les '+members.length+' entrées</button>'+(open?'<div class="gbody">'+members.map(evRow).join('')+'</div>':'')+'</div>';
 }
 function groupedList(list){
   var cur='',out='',seen={};
@@ -914,7 +1270,7 @@ function groupedList(list){
     if(k!==cur){if(cur)out+='</div>';cur=k;out+='<h3 class="mh">'+esc(monthLabel(k))+'</h3><div class="list">'}
     if(e.groupId){
       seen[e.groupId]=1;
-      var mem=list.filter(function(x){return x.groupId===e.groupId});
+      var mem=state.events.filter(function(x){return x.groupId===e.groupId}).sort(cmp);
       if(mem.length>1){out+=groupBlock(e.groupId,mem);return}
     }
     out+=evRow(e);
@@ -931,7 +1287,7 @@ function travelOn(src,ds){
 }
 function travelRow(x){
   var n=x.k==='dep'?+x.e.dep:+x.e.ret;
-  return '<button class="trow" type="button" data-edit="'+esc(x.e.id)+'" style="--c:var(--c-'+esc(x.e.type)+')"><i class="trd"></i><span>'+(x.k==='dep'?'Départ (J-'+n+')':'Retour (J+'+n+')')+' · '+esc(x.e.title)+'</span></button>';
+  return '<button class="trow" type="button" data-edit="'+esc(x.e.id)+'" style="--c:var(--c-'+esc(x.e.type)+')"><i class="trd"></i><span>'+(x.k==='dep'?'Arrivée (J-'+n+')':'Retour (J+'+n+')')+' · '+esc(x.e.title)+'</span></button>';
 }
 function monthHTML(t,src){
   var a=state.cursor.split('-').map(Number),y=a[0],m=a[1],mp=state.multi&&state.view==='projets'&&!!state.projView;
@@ -940,13 +1296,15 @@ function monthHTML(t,src){
   for(var i=0;i<total;i++){
     var ds=addDays(from,i),inM=ds.slice(0,7)===state.cursor,we=(i%7)>=5;
     var evs=src.filter(function(e){return e.start<=ds&&endOf(e)>=ds});
-    var dots=evs.slice(0,4).map(function(e){return '<i'+(e.unpaid?' class="np"':'')+' style="--c:var(--c-'+esc(e.type)+')"></i>'}).join('');
+    var dots=evs.slice(0,4).map(function(e){var cl=(e.unpaid?' np':'')+(e.status!=='confirme'?' op':'');return '<i'+(cl?' class="'+cl.trim()+'"':'')+' style="--c:var(--c-'+esc(e.type)+')"></i>'}).join('');
     var trv=travelOn(src,ds);
     dots+=trv.slice(0,3).map(function(x){return '<i class="tr" style="--c:var(--c-'+esc(x.e.type)+')"></i>'}).join('');
     cells+='<button type="button" class="cell'+(inM?'':' out')+(we?' we':'')+(ds===t?' today':'')+(ds===state.sel?' sel':'')+(mp&&state.picks.indexOf(ds)>=0?' pick':'')+'"'+(mp?' aria-pressed="'+(state.picks.indexOf(ds)>=0)+'"':'')+' data-day="'+ds+'" aria-label="'+esc(fmtLong(ds))+', '+evs.length+' date'+(evs.length>1?'s':'')+(trv.length?', '+trv.length+' trajet'+(trv.length>1?'s':''):'')+'"><b class="tn">'+parse(ds).getDate()+'</b><span class="dots">'+dots+'</span></button>';
   }
   var h='<div class="month-h"><button type="button" data-act="prev" aria-label="Mois précédent">‹</button><h2>'+esc(monthLabel(state.cursor))+'</h2><button type="button" data-act="next" aria-label="Mois suivant">›</button></div>';
   h+='<div class="dow"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span class="we">S</span><span class="we">D</span></div><div class="grid7">'+cells+'</div>';
+  var used=Object.keys(TYPES).filter(function(k){return src.some(function(e){return e.type===k})});
+  h+='<div class="cleg" aria-label="Légende"><span class="cl-t"><span class="cl-h">Couleur = type</span>'+(used.length?used:Object.keys(TYPES)).map(function(k){return '<span class="li"><span class="dots"><i style="--c:var(--c-'+k+')"></i></span>'+esc(TYPES[k])+'</span>'}).join('')+'</span><span class="cl-s"><span class="cl-h">Forme = statut</span><span class="li"><span class="dots"><i style="--c:var(--muted)"></i></span>Confirmé</span><span class="li"><span class="dots"><i class="op" style="--c:var(--muted)"></i></span>Option ou à confirmer</span><span class="li"><span class="dots"><i class="np" style="--c:var(--muted)"></i><i class="np op" style="--c:var(--muted)"></i></span>Non rémunéré</span><span class="li"><span class="dots"><i class="tr" style="--c:var(--muted)"></i></span>Arrivée ou retour</span></div>';
   if(state.sel){
     var s=state.sel,list=src.filter(function(e){return e.start<=s&&endOf(e)>=s}).sort(cmp);
     h+='<h3 class="mh">'+esc(fmtLong(s))+'</h3><div class="list">'+(list.map(evRow).join('')||(travelOn(src,s).length?'':'<p class="muted">Rien de prévu ce jour.</p>'))+travelOn(src,s).map(travelRow).join('')+'</div><div style="margin-top:10px"><button class="btn ghost sm" type="button" data-act="new-event-day">Ajouter une date ce jour</button></div>';
@@ -993,11 +1351,11 @@ function selTools(passId,checked){
 function delBar(){
   if(!state.delMode||state.mode!=='list')return '';
   var n=state.delPicks.length;
-  return '<div class="pickbar"><span class="tn"><b>'+n+'</b> date'+(n>1?'s':'')+' sélectionnée'+(n>1?'s':'')+'</span><button class="btn ghost" type="button" data-act="grp-go"'+(n>1?'':' disabled')+'>Regrouper</button><button class="btn del" type="button" data-act="del-go"'+(n?'':' disabled')+'>Supprimer'+(n?' ('+n+')':'')+'</button></div>';
+  return '<div class="pickbar"><span class="tn"><b>'+n+'</b> entrée'+(n>1?'s':'')+' sélectionnée'+(n>1?'s':'')+'</span><button class="btn ghost" type="button" data-act="grp-go"'+(n>1?'':' disabled')+'>Regrouper</button><button class="btn del" type="button" data-act="del-go"'+(n?'':' disabled')+'>Supprimer'+(n?' ('+n+')':'')+'</button></div>';
 }
 function ungroup(gid){
   var mem=state.events.filter(function(e){return e.groupId===gid});
-  Promise.all(mem.map(function(e){return Store.save('events',Object.assign({},e,{groupId:'',groupName:''}))})).then(function(){flash('Groupe dissous : les '+mem.length+' dates sont conservées.')});
+  Promise.all(mem.map(function(e){return Store.save('events',Object.assign({},e,{groupId:'',groupName:''}))})).then(function(){flash('Groupe dissous : les '+mem.length+' entrées sont conservées.')});
 }
 function openGroupDialog(ids,renameGid){
   var members,gid,title,def='';
@@ -1007,7 +1365,7 @@ function openGroupDialog(ids,renameGid){
     if(members.length<2)return;
     var ex=members.find(function(e){return e.groupId});
     gid=ex?ex.groupId:newId('g');
-    title='Regrouper '+members.length+' dates';
+    title='Regrouper '+members.length+' entrées';
     var named=members.find(function(e){return e.groupName});
     if(named)def=named.groupName;
     else{var pids=members.map(function(e){return e.projectId}).filter(function(x,i,a){return a.indexOf(x)===i});
@@ -1015,7 +1373,7 @@ function openGroupDialog(ids,renameGid){
   }
   var sorted=members.slice().sort(cmp);
   var html='<div class="stack"><ul class="dl">'+sorted.slice(0,6).map(function(e){return '<li>'+esc(e.title)+' <span class="muted">('+esc(fmtShort(e.start))+')</span></li>'}).join('')+(sorted.length>6?'<li class="muted">et '+(sorted.length-6)+' autre'+(sorted.length-6>1?'s':'')+'</li>':'')+'</ul>'
-   +'<label>Nom du groupe<input type="text" id="g-name" value="'+esc(def)+'" placeholder="Ex. Création Hamlet, tournée de mars…"></label><p class="hint" style="margin:0">Les dates restent indépendantes : le groupe les présente ensemble dans la liste.</p>'
+   +'<label>Nom du groupe<input type="text" id="g-name" value="'+esc(def)+'" placeholder="Ex. Création Hamlet, tournée de mars…"></label><p class="hint" style="margin:0">Les entrées restent indépendantes : le groupe les présente ensemble dans la liste.</p>'
    +'<div class="row"><button class="btn" type="button" id="g-ok">'+(renameGid?'Enregistrer':'Regrouper')+'</button><button class="btn ghost" type="button" data-close>Annuler</button></div></div>';
   openSheet(title,html,function(el){
     $('#g-name',el).focus();
@@ -1024,7 +1382,7 @@ function openGroupDialog(ids,renameGid){
       $('#g-ok',el).disabled=true;
       Promise.all(members.map(function(e){return Store.save('events',Object.assign({},e,{groupId:gid,groupName:name}))})).then(function(){
         resetDel();closeSheet();
-        flash(renameGid?'Groupe renommé.':'Dates regroupées.');
+        flash(renameGid?'Groupe renommé.':'Entrées regroupées.');
       }).catch(function(){$('#g-ok').disabled=false});
     });
   });
@@ -1074,7 +1432,7 @@ function openBulk(pid,dates){
   if(!p||!dates.length)return;
   var days=dates.slice().sort(),n=days.length,groups=groupRanges(days),g=groups.length;
   var wd=function(d){return parse(d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})};
-  var chips=groups.map(function(r){return '<span class="chip">'+esc(r.n>1?'du '+wd(r.start)+' au '+wd(r.end)+' ('+r.n+' jours)':wd(r.start))+'</span>'}).join('');
+  var chips=groups.map(function(r){return '<span class="chip">'+esc(r.n>1?'du '+wd(r.start)+' au '+wd(r.end)+' ('+r.n+'\u00a0jours)':wd(r.start))+'</span>'}).join('');
   var hasRange=groups.some(function(r){return r.n>1});
   var per=n>1?' par jour':'';
   var html='<div class="stack"><div><span class="cap">Projet</span><b>'+esc(p.name)+'</b></div><div><span class="cap">'+g+' date'+(g>1?'s':'')+' à créer pour '+n+' jour'+(n>1?'s':'')+'</span><div class="chips">'+chips+'</div>'
@@ -1153,7 +1511,7 @@ function viewProjetDetail(){
   h+=pinfoHTML(p);
   if(p.notes)h+='<p class="muted" style="margin:8px 0 0">'+esc(p.notes)+'</p>';
   if(!all.length&&!state.multi)return h+'<div class="card"><p class="muted" style="margin-top:0">Aucune date pour ce projet.</p><div class="row"><button class="btn" type="button" data-act="new-event-proj">Ajouter une date</button><button class="btn ghost" type="button" data-act="multi-start">Choisir plusieurs jours</button></div></div>';
-  h+='<div class="bar"><div class="seg" role="group" aria-label="Affichage"><button type="button" data-mode="list" aria-pressed="'+(state.mode==='list')+'">Liste</button><button type="button" data-mode="month" aria-pressed="'+(state.mode==='month')+'">Mois</button></div>'+selTools('projPast',state.projPast)+'</div>';
+  h+='<div class="bar"><div class="seg" role="group" aria-label="Affichage"><button type="button" data-mode="list" aria-pressed="'+(state.mode==='list')+'">Liste</button><button type="button" data-mode="month" aria-pressed="'+(state.mode==='month')+'">Calendrier</button></div>'+selTools('projPast',state.projPast)+'</div>';
   if(state.mode==='month'){
     var tools='<div id="mt-off" style="margin-bottom:8px"'+(state.multi?' hidden':'')+'><div class="row"><button class="btn ghost sm" type="button" data-act="multi-on">Sélectionner plusieurs jours</button></div><p class="hint">Astuce : appui long sur un jour, puis glissez jusqu\'au dernier jour pour sélectionner toute la plage.</p></div>'
       +'<div id="mt-on" class="banner"'+(state.multi?'':' hidden')+'><span>Touchez les jours à ajouter. Un appui long suivi d\'un glissé sélectionne une plage, même sur plusieurs mois.</span><button class="btn ghost sm" type="button" data-act="multi-off">Annuler</button></div>';
@@ -1178,54 +1536,52 @@ function confirmDeleteProject(id){
 }
 function viewDroits(){
   var s=state.settings;
-  return '<section class="card"><h2>Mes droits</h2><div class="grid2"><label>Date anniversaire<input type="date" id="s-anniv" value="'+esc(s.anniv||'')+'"></label><label>Allocation journalière brute (€)<input type="number" id="s-aj" inputmode="decimal" step="0.01" min="0" value="'+esc(s.aj==null?'':s.aj)+'" placeholder="'+AJ_PLANCHER+'"></label></div><label class="chk" style="margin-top:12px"><input type="checkbox" id="s-opt"'+(s.incOptions?' checked':'')+'> Compter les options et dates à confirmer dans le prévisionnel</label><p class="hint">La date anniversaire et l\'allocation journalière figurent sur votre notification France Travail. Sans allocation saisie, le calcul utilise le plancher artistes de '+AJ_PLANCHER+' €.</p></section><div id="gaugeOut"></div><section class="card"><h2>Si je signe ce contrat</h2><div class="grid2"><label>Cachets<input type="number" id="sim-n" inputmode="numeric" min="0" step="1" value="'+esc(state.sim.n)+'"></label><label>Date du contrat<input type="date" id="sim-d" value="'+esc(state.sim.date)+'"></label></div><div id="simOut" style="margin-top:12px"></div></section><div id="fcOut"></div>';
+  return '<section class="card"><h2>Mes droits</h2><div class="grid2" style="align-items:end"><label>Date anniversaire<input type="date" id="s-anniv" value="'+esc(s.anniv||'')+'"></label><label>Taux journalier (€)<input type="number" id="s-aj" inputmode="decimal" step="0.01" min="0" value="'+esc(s.aj==null?'':s.aj)+'" placeholder="'+AJ_PLANCHER+'"></label></div><p class="hint">La date anniversaire et l\'allocation journalière figurent sur votre notification France Travail. Sans allocation saisie, le calcul utilise le plancher artistes de '+AJ_PLANCHER+' €.</p></section><div id="gaugeOut"></div><div id="fcOut"></div>';
 }
 function bindDroits(){
   $('#s-anniv').addEventListener('input',function(e){state.settings=Object.assign({},state.settings,{anniv:e.target.value,demoAnniv:false});saveSettingsSoon();renderDroitsOut()});
   $('#s-aj').addEventListener('input',function(e){state.settings=Object.assign({},state.settings,{aj:e.target.value===''?null:parseFloat(e.target.value)});saveSettingsSoon();renderDroitsOut()});
-  $('#s-opt').addEventListener('change',function(e){state.settings=Object.assign({},state.settings,{incOptions:e.target.checked});saveSettingsSoon();renderDroitsOut()});
-  $('#sim-n').addEventListener('input',function(e){state.sim.n=Math.max(0,parseInt(e.target.value,10)||0);renderDroitsOut()});
-  $('#sim-d').addEventListener('input',function(e){if(e.target.value)state.sim.date=e.target.value;renderDroitsOut()});
+  $('#gaugeOut').addEventListener('click',function(e){var b=e.target.closest('[data-oo]');if(!b)return;state.settings=Object.assign({},state.settings,{incOptions:b.dataset.oo==='1'});saveSettingsSoon();renderDroitsOut()});
 }
 function renderDroitsOut(){
-  var g=$('#gaugeOut'),sm=$('#simOut'),fc=$('#fcOut');
-  if(!g||!sm||!fc)return;
+  var g=$('#gaugeOut'),fc=$('#fcOut');
+  if(!g||!fc)return;
   var s=state.settings,t=today();
   if(!s.anniv){
     g.innerHTML='<section class="card"><h2>Compteur des 507 heures</h2><p class="muted">Renseignez votre date anniversaire pour voir où vous en êtes sur les 12 mois qui la précèdent.</p></section>';
-    sm.innerHTML='<p class="muted">Disponible une fois la date anniversaire renseignée.</p>';
   }else{
     var r=rightsCalc(s.anniv);
     var pc=function(h){return Math.min(100,h/SEUIL*100)};
     var a=pc(r.acq),b=Math.max(0,pc(r.prev)-a),c=s.incOptions?Math.max(0,pc(r.poss)-pc(r.prev)):0;
     var total=s.incOptions?r.poss:r.prev,miss=SEUIL-r.prev,days=Math.round((parse(s.anniv)-parse(t))/86400000);
     var v;
-    if(r.prev>=SEUIL)v='<p class="verdict good">Seuil atteint avec vos dates confirmées, avec une marge de '+nf(r.prev-SEUIL)+' h.</p>';
-    else v='<p class="verdict warn">Il manque '+nf(miss)+' h avec vos dates confirmées, soit environ '+Math.ceil(miss/CACHET_H)+' cachets de '+CACHET_H+' h.</p>';
-    var dl=days>=0?'Date anniversaire dans '+days+' jour'+(days>1?'s':''):'Date anniversaire dépassée : mettez-la à jour';
-    g.innerHTML='<section class="card"><h2>Compteur des 507 heures</h2><div class="bigs"><div class="bg1"><div class="big tn">'+nf(r.acq)+' <small>h</small></div><span class="bgl">acquises à ce jour</span></div><div class="bg1 fc"><div class="big tn">'+nf(r.prev)+' <small>h</small></div><span class="bgl">avec tout le confirmé à venir</span></div></div><p class="hint" style="margin:6px 0 10px">Objectif : '+SEUIL+' h sur les 12 mois avant votre date anniversaire.</p><div class="meter" role="img" aria-label="'+nf(r.acq)+' heures acquises, '+nf(r.prev)+' avec les dates confirmées"><i class="m-a" style="width:'+a+'%"></i><i class="m-p" style="width:'+b+'%"></i><i class="m-o" style="width:'+c+'%"></i></div><div class="legend"><span style="--k:var(--accent)">Acquises '+nf(r.acq)+' h</span><span style="--k:color-mix(in srgb,var(--accent) 55%,var(--surface))">Confirmées à venir '+nf(r.prev-r.acq)+' h</span>'+(s.incOptions?'<span style="--k:color-mix(in srgb,var(--accent) 40%,var(--surface2))">Options '+nf(r.poss-r.prev)+' h</span>':'')+'</div>'+v+'<p class="hint tn">Période comptée : du '+esc(fmtShort(r.start))+' '+parse(r.start).getFullYear()+' au '+esc(fmtShort(r.end))+' '+parse(r.end).getFullYear()+'. '+esc(dl)+'.'+(s.incOptions?' Total avec options : '+nf(total)+' h.':'')+'</p></section>';
-    var n=state.sim.n,ex=dayItems({start:state.sim.date,cachets:n,hours:0,status:'confirme'});
-    var rs=rightsCalc(s.anniv,ex),out='';
-    if(!rs.exIn)out+='<p class="verdict warn">Cette date tombe hors de la période qui précède votre date anniversaire : elle ne compte pas pour cette échéance.</p>';
-    else{
-      var tot=rs.withExtra;
-      out+='<p><b class="tn">'+nf(tot)+' h</b> au total avec ce contrat ('+(tot>=r.prev?'+':'')+nf(tot-r.prev)+' h).</p>';
-      out+=tot>=SEUIL?'<p class="verdict good">Seuil atteint, avec '+nf(tot-SEUIL)+' h de marge.</p>':'<p class="verdict warn">Il resterait '+nf(SEUIL-tot)+' h, soit environ '+Math.ceil((SEUIL-tot)/CACHET_H)+' cachets.</p>';
+    if(r.prev>=SEUIL)v='<p class="verdict good">Seuil atteint, marge de '+nf(r.prev-SEUIL)+' h.</p>';
+    else v='<p class="verdict warn">Il manque '+nf(miss)+' h, soit environ '+Math.ceil(miss/CACHET_H)+' cachets.</p>';
+    var vo='';
+    if(s.incOptions&&r.poss>r.prev){
+      var om=SEUIL-r.poss;
+      vo=om>0?'<p class="verdict warn">Avec les options, il manque '+nf(om)+' h, soit environ <b>'+Math.ceil(om/CACHET_H)+' cachet'+(Math.ceil(om/CACHET_H)>1?'s':'')+'</b>.</p>':'<p class="verdict good">Avec les options, seuil atteint, marge de '+nf(r.poss-SEUIL)+' h.</p>';
+      v='';
     }
-    var key=state.sim.date.slice(0,7),m0=monthCalc(key),m1=monthCalc(key,ex);
-    out+='<p class="hint tn">Effet sur '+esc(monthLabel(key))+' : '+m0.ji+' jours indemnisables passeraient à '+m1.ji+', soit '+(m1.alloc-m0.alloc>=0?'+':'−')+nf(Math.abs(m1.alloc-m0.alloc),0)+' € d\'allocation estimée.</p>';
-    sm.innerHTML=out;
+    var dl=days>=0?'Anniversaire dans '+days+' jour'+(days>1?'s':''):'Date anniversaire dépassée : mettez-la à jour';
+    g.innerHTML='<section class="card"><h2>Compteur des 507 heures</h2><div class="seg full" role="group" aria-label="Options" id="s-optseg" style="margin-bottom:14px"><button type="button" data-oo="0" aria-pressed="'+(!s.incOptions)+'">Sans les options</button><button type="button" data-oo="1" aria-pressed="'+(!!s.incOptions)+'">Avec les options</button></div><div class="bigs"><div class="bg1"><div class="big tn">'+nf(r.acq)+' <small>h</small></div><span class="bgl">acquises</span></div><div class="bg1 fc"><div class="big tn">'+nf(r.prev)+' <small>h</small></div><span class="bgl">confirmées</span></div>'+(s.incOptions&&r.poss>r.prev?'<div class="bg1 fo"><div class="big tn">'+nf(r.poss)+' <small>h</small></div><span class="bgl">avec options</span></div>':'')+'</div><p class="hint" style="margin:6px 0 10px">Objectif : '+SEUIL+' h.</p><div class="meter" role="img" aria-label="'+nf(r.acq)+' heures acquises, '+nf(r.prev)+' avec les dates confirmées"><i class="m-a" style="width:'+a+'%"></i><i class="m-p" style="width:'+b+'%"></i><i class="m-o" style="width:'+c+'%"></i></div><div class="legend"><span style="--k:var(--accent)">Acquises</span><span style="--k:color-mix(in srgb,var(--accent) 55%,var(--surface))">Confirmées</span>'+(s.incOptions?'<span style="--k:color-mix(in srgb,var(--accent) 40%,var(--surface2))">Options</span>':'')+'</div>'+v+vo+'<p class="hint tn">Période : du '+esc(fmtShort(r.start))+' '+parse(r.start).getFullYear()+' au '+esc(fmtShort(r.end))+' '+parse(r.end).getFullYear()+'. '+esc(dl)+'.'+''+'</p></section>';
   }
   var rows=nextMonths(6).map(function(k,i){
     var m=monthCalc(k);
-    return '<tr'+(i===0?' class="now"':'')+'><td>'+esc(monthLabel(k))+'</td><td class="tn">'+nf(m.cach,0)+'</td><td class="tn">'+m.ji+'</td><td class="tn">'+nf(m.alloc,0)+' €</td><td class="tn">'+(m.brut?nf(m.brut,0)+' €':'–')+'</td><td class="tn"><b>'+nf(m.brut+m.alloc,0)+' €</b></td></tr>';
+    return '<tr'+(i===0?' class="now"':'')+'><td>'+esc(monthLabel(k))+'</td><td class="tn">'+nf(m.cach,0)+'</td><td class="tn">'+nf(m.alloc,0)+' €</td><td class="tn">'+(m.brut?nf(m.brut,0)+' €':'–')+'</td><td class="tn"><b>'+nf(m.brut+m.alloc,0)+' €</b></td></tr>';
   }).join('');
-  fc.innerHTML='<section class="card"><h2>Prévisionnel d\'indemnisation</h2><div class="scroll"><table><thead><tr><th>Mois</th><th>Cachets</th><th>Jours indemnisables</th><th>Allocation</th><th>Brut déclaré</th><th>Brut + allocation</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hint">Estimation indicative à '+nf(ajValue(),2)+' € par jour : jours indemnisables = jours du mois moins 1,3 fois les jours travaillés (cachets × 12 h ÷ 10), arrondis à l\'unité inférieure. La dernière colonne additionne le brut déclaré et l\'allocation estimée. Le plafond de cumul avec les salaires, le délai de franchise et les congés spectacles ne sont pas modélisés. Votre paiement réel dépend de France Travail.</p></section><section class="card"><h3>Règles utilisées</h3><p class="hint" style="margin:0">507 heures sur les 12 mois qui précèdent la date anniversaire. Un cachet compte pour 12 heures, dans la limite de 28 cachets par mois. Allocation plancher artistes : 44 € par jour.</p></section>';
+  fc.innerHTML='<section class="card"><h2>Prévisionnel d\'indemnisation</h2><div class="scroll"><table><thead><tr><th>Mois</th><th>Cachets</th><th>Allocation</th><th>Brut déclaré</th><th>Brut + allocation</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hint">Estimation indicative à '+nf(ajValue(),2)+' € par jour : l\'allocation dépend des jours indemnisables = jours du mois moins 1,3 fois les jours travaillés (cachets × 12 h ÷ 10), arrondis à l\'unité inférieure. Votre paiement réel dépend de France Travail.</p></section><section class="card"><h3>Règles utilisées</h3><p class="hint" style="margin:0">507 heures sur les 12 mois qui précèdent la date anniversaire. Un cachet compte pour 12 heures, dans la limite de 28 cachets par mois. Allocation plancher artistes : 44 € par jour.</p></section>';
 }
 
+function viewBackup(){
+  var im=state.imp;
+  var h='<section class="card"><h2>Sauvegarde</h2><p class="muted">Pour retrouver vos données sur un autre appareil ou dans une autre version de l\'appli : exportez un fichier ici, puis importez-le là où vous voulez les retrouver. Les fichiers joints (feuilles de route…) ne sont pas inclus.</p><div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="backup">Exporter mes données</button><label class="btn ghost" style="cursor:pointer">Importer une sauvegarde<input type="file" id="b-file" accept=".json,application/json" hidden></label></div><p class="err" id="b-msg"></p><textarea id="b-text" readonly hidden aria-label="Contenu de la sauvegarde"></textarea>';
+  if(im)h+='<div class="stack" style="margin-top:12px"><p style="margin:0"><b>'+esc(im.name)+'</b> contient '+im.ne+' entrée'+(im.ne>1?'s':'')+' et '+im.np+' projet'+(im.np>1?'s':'')+'.</p><div class="row"><button class="btn" type="button" data-act="imp-merge">Ajouter à mes données</button><button class="btn ghost" type="button" data-act="imp-replace">Tout remplacer</button><button class="btn ghost" type="button" data-act="imp-cancel">Annuler</button></div><p class="hint" style="margin:0">« Ajouter » garde vos données actuelles et met à jour les entrées et projets de même identifiant. « Tout remplacer » supprime ce qui n\'est pas dans le fichier.</p></div>';
+  return h+'</section>';
+}
 function viewExport(){
   var n=state.events.filter(function(e){return state.incExport||e.status==='confirme'}).length;
-  return '<section class="card"><h2>Vers Google Agenda</h2><p class="muted">Cette page ne peut pas se connecter à votre agenda. Elle produit un fichier .ics que Google Agenda sait importer, avec une date par événement.</p><label class="chk" style="margin-top:12px"><input type="checkbox" id="x-opt"'+(state.incExport?' checked':'')+'> Inclure les options et dates à confirmer (marquées « Option » dans le titre)</label><div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="export">Télécharger le fichier ('+n+' date'+(n>1?'s':'')+')</button></div><p class="err" id="x-msg"></p><textarea id="x-text" readonly hidden aria-label="Contenu du fichier .ics"></textarea></section><section class="card"><h3>Importer dans Google Agenda</h3><div class="stack"><p class="muted" style="margin:0">1. Sur ordinateur, ouvrez Google Agenda, puis Paramètres, Importer et exporter.</p><p class="muted" style="margin:0">2. Choisissez le fichier et l\'agenda de destination.</p><p class="muted" style="margin:0">3. Après une modification ici, exportez de nouveau : chaque date garde le même identifiant, ce qui permet en général de la mettre à jour sans doublon.</p></div></section>';
+  return viewSync()+'<section class="card"><h2>Vers Google Agenda</h2><p class="muted">Cette page ne peut pas se connecter à votre agenda. Elle produit un fichier .ics que Google Agenda sait importer, avec une date par événement.</p><label class="chk" style="margin-top:12px"><input type="checkbox" id="x-opt"'+(state.incExport?' checked':'')+'> Inclure les options et dates à confirmer (marquées « Option » dans le titre)</label><div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="export">Télécharger le fichier ('+n+' date'+(n>1?'s':'')+')</button></div><p class="err" id="x-msg"></p><textarea id="x-text" readonly hidden aria-label="Contenu du fichier .ics"></textarea></section><section class="card"><h3>Importer dans Google Agenda</h3><div class="stack"><p class="muted" style="margin:0">1. Sur ordinateur, ouvrez Google Agenda, puis Paramètres, Importer et exporter.</p><p class="muted" style="margin:0">2. Choisissez le fichier et l\'agenda de destination.</p><p class="muted" style="margin:0">3. Après une modification ici, exportez de nouveau : chaque date garde le même identifiant, ce qui permet en général de la mettre à jour sans doublon.</p></div></section>'+viewBackup();
 }
 function icsEscape(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
 function fold(line){var out=[],i=0;while(line.length-i>72){out.push(line.slice(i,i+72));i+=72}out.push(line.slice(i));return out.join('\r\n ')}
@@ -1251,7 +1607,7 @@ function buildIcs(list){
     if(e.place)L.push('LOCATION:'+icsEscape(e.place));
     if(desc)L.push('DESCRIPTION:'+icsEscape(desc));
     L.push('STATUS:'+(e.status==='confirme'?'CONFIRMED':'TENTATIVE'),'END:VEVENT');
-    [['dep',+e.dep>0?addDays(e.start,-(+e.dep)):'','Départ'],['ret',+e.ret>0?addDays(endOf(e),+e.ret):'','Retour']].forEach(function(x){
+    [['dep',+e.dep>0?addDays(e.start,-(+e.dep)):'','Arrivée'],['ret',+e.ret>0?addDays(endOf(e),+e.ret):'','Retour']].forEach(function(x){
       if(!x[1])return;
       L.push('BEGIN:VEVENT','UID:'+e.id+'-'+x[0]+'@planning-comedien','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+compact(x[1]),'DTEND;VALUE=DATE:'+compact(addDays(x[1],1)),
         'SUMMARY:'+icsEscape(x[2]+' · '+e.title),'DESCRIPTION:'+icsEscape(x[2]+' pour : '+e.title+(p?' ('+p.name+')':'')),'TRANSP:TRANSPARENT','STATUS:'+(e.status==='confirme'?'CONFIRMED':'TENTATIVE'),'END:VEVENT');
@@ -1260,6 +1616,46 @@ function buildIcs(list){
   L.push('END:VCALENDAR');
   return L.map(fold).join('\r\n')+'\r\n';
 }
+function saveFile(name,text,mime,onFail){
+  var viaA=function(){var u=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)};
+  if(window.claude&&window.claude.use){
+    window.claude.use('downloads').then(function(dl){
+      if(!dl){onFail();return}
+      return dl.save({filename:name,data:text}).catch(function(e){if(e&&e.code==='declined')return;onFail()});
+    }).catch(onFail);
+  }else{try{viaA()}catch(x){onFail()}}
+}
+function doBackup(){
+  var msg=$('#b-msg'),ta=$('#b-text');
+  var data=JSON.stringify({app:'planning-comedien',version:1,exportedAt:new Date().toISOString(),events:state.events,projects:state.projects,settings:state.settings},null,1);
+  msg.textContent='';
+  saveFile('planning-comedien-sauvegarde-'+today()+'.json',data,'application/json',function(){msg.textContent='Le téléchargement n\'est pas disponible ici. Copiez le contenu ci-dessous dans un fichier .json.';ta.value=data;ta.hidden=false;ta.rows=8;ta.select()});
+}
+function readBackup(file){
+  var msg=$('#b-msg');if(!file)return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    var d=null;try{d=JSON.parse(fr.result)}catch(x){}
+    if(!d||d.app!=='planning-comedien'||!Array.isArray(d.events)||!Array.isArray(d.projects)){if(msg)msg.textContent='Ce fichier n\'est pas une sauvegarde de cette appli.';return}
+    d.events=d.events.filter(function(e){return e&&typeof e.id==='string'&&typeof e.start==='string'});
+    d.projects=d.projects.filter(function(q){return q&&typeof q.id==='string'&&typeof q.name==='string'});
+    state.imp={name:file.name,data:d,ne:d.events.length,np:d.projects.length};render();
+  };
+  fr.onerror=function(){if(msg)msg.textContent='Lecture du fichier impossible.'};
+  fr.readAsText(file);
+}
+function applyImport(replace){
+  var im=state.imp;if(!im)return;var d=im.data,jobs=[];
+  d.events.forEach(function(e){jobs.push(Store.save('events',e))});
+  d.projects.forEach(function(q){jobs.push(Store.save('projects',q))});
+  if(replace){
+    var ie={},ip={};d.events.forEach(function(e){ie[e.id]=1});d.projects.forEach(function(q){ip[q.id]=1});
+    state.events.forEach(function(e){if(!ie[e.id])jobs.push(Store.remove('events',e.id))});
+    state.projects.forEach(function(q){if(!ip[q.id])jobs.push(Store.remove('projects',q.id))});
+  }
+  if(d.settings&&typeof d.settings==='object'&&Object.keys(d.settings).length){state.settings=Object.assign({},state.settings,d.settings);jobs.push(Store.saveSettings(state.settings))}
+  Promise.all(jobs).then(function(){state.imp=null;flash('Sauvegarde importée : '+im.ne+' entrée'+(im.ne>1?'s':'')+', '+im.np+' projet'+(im.np>1?'s':'')+'.');render()}).catch(function(){flash('Import impossible.')});
+}
 function doExport(){
   var list=state.events.filter(function(e){return state.incExport||e.status==='confirme'}).sort(cmp);
   var msg=$('#x-msg'),ta=$('#x-text');
@@ -1267,14 +1663,7 @@ function doExport(){
   var data=buildIcs(list);
   msg.textContent='';
   var fallback=function(text){msg.textContent=text;ta.value=data;ta.hidden=false;ta.rows=8;ta.select()};
-  if(!window.claude||!window.claude.use){fallback('Le téléchargement n\'est pas disponible ici. Copiez le contenu ci-dessous dans un fichier planning.ics.');return}
-  window.claude.use('downloads').then(function(dl){
-    if(!dl){fallback('Le téléchargement n\'est pas disponible ici. Copiez le contenu ci-dessous dans un fichier planning.ics.');return}
-    return dl.save({filename:'planning-comedien.ics',data:data}).then(function(){msg.textContent=''}).catch(function(e){
-      if(e&&e.code==='declined')return;
-      fallback('Le téléchargement a échoué. Copiez le contenu ci-dessous dans un fichier planning.ics.');
-    });
-  });
+  saveFile('planning-comedien.ics',data,'text/calendar',function(){fallback('Le téléchargement n\'est pas disponible ici. Copiez le contenu ci-dessous dans un fichier planning.ics.')});
 }
 
 /* ---------- feuilles (formulaires) ---------- */
@@ -1436,6 +1825,26 @@ function pinfoHTML(pr){
   return rows?'<dl class="pinfo">'+rows+'</dl>':'';
 }
 var EMO_CACHE=null;
+var EMO_NAMES={"🥇":"médaille d’or|1st place medal","🥈":"médaille d’argent|2nd place medal","🥉":"médaille de bronze|3rd place medal","🆎":"groupe sanguin ab|AB button (blood type)","🏧":"distributeur de billets|ATM sign","🅰":"groupe sanguin a|A button (blood type)","♒":"verseau|Aquarius","♈":"bélier zodiaque|Aries","🔙":"flèche retour|BACK arrow","🅱":"groupe sanguin b|B button (blood type)","🆑":"bouton effacer|CL button","🆒":"bouton cool|COOL button","♋":"cancer|Cancer","♑":"capricorne|Capricorn","🎄":"sapin de noël|Christmas tree","🔚":"flèche fin|END arrow","🆓":"bouton gratuit|FREE button","♊":"gémeaux|Gemini","🆔":"bouton identifiant|ID button","🉑":"bouton accepter en japonais|Japanese acceptable button","🈸":"bouton application en japonais|Japanese application button","🉐":"bouton bonne affaire en japonais|Japanese bargain button","🏯":"château japonais|Japanese castle","㊗":"bouton félicitations en japonais|Japanese congratulations button","🈹":"bouton réduction en japonais|Japanese discount button","🎎":"poupées japonaises|Japanese dolls","🈚":"bouton gratuit en japonais|Japanese free of charge button","🈁":"bouton ici en japonais|Japanese here button","🈷":"bouton montant mensuel en japonais|Japanese monthly amount button","🈵":"bouton complet en japonais|Japanese no vacancy button","🈶":"bouton pas gratuit en japonais|Japanese not free of charge button","🈺":"bouton ouvert pour affaires en japonais|Japanese open for business button","🈴":"bouton note pour réussir en japonais|Japanese passing grade button","🏣":"bureau de poste japonais|Japanese post office","🈲":"bouton interdit en japonais|Japanese prohibited button","🈯":"bouton réservé en japonais|Japanese reserved button","㊙":"bouton secret en japonais|Japanese secret button","🈂":"bouton frais de service en japonais|Japanese service charge button","🔰":"symbole japonais de débutant|Japanese symbol for beginner","🈳":"bouton chambres disponibles en japonais|Japanese vacancy button","♌":"lion|Leo","♎":"balance|Libra","🤶":"mère noël|Mrs. Claus","🆕":"bouton nouveau|NEW button","🆖":"bouton pas bien|NG button","🆗":"bouton ok|OK button","👌":"ok|OK hand","🔛":"flèche activé|ON! arrow","🅾":"groupe sanguin o|O button (blood type)","⛎":"serpentaire|Ophiuchus","🅿":"bouton p|P button","♓":"poissons|Pisces","🔜":"flèche bientôt|SOON arrow","🆘":"bouton sos|SOS button","♐":"sagittaire|Sagittarius","🎅":"père noël|Santa Claus","♏":"scorpion zodiaque|Scorpio","🗽":"statue de la liberté|Statue of Liberty","🦖":"t-rex|T-Rex","🔝":"flèche en haut|TOP arrow","♉":"taureau|Taurus","🗼":"tour de tokyo|Tokyo tower","🆙":"bouton vers le haut|UP! button","🆚":"bouton vs|VS button","♍":"vierge|Virgo","💤":"endormi|ZZZ","🧮":"abaque|abacus","🪗":"accordéon|accordion","🩹":"sparadrap|adhesive bandage","🎟":"billet d’entrée|admission tickets","🚡":"tramway aérien|aerial tramway","✈":"avion|airplane","🛬":"avion à l’atterrissage|airplane arrival","🛫":"avion au décollage|airplane departure","⏰":"réveil|alarm clock","⚗":"alambic|alembic","👽":"alien","👾":"monstre de l’espace|alien monster","🚑":"ambulance","🏈":"football américain|american football","🏺":"amphore|amphora","🫀":"cœur|anatomical heart","⚓":"ancre|anchor","💢":"symbole de colère|anger symbol","😠":"visage en colère|angry face","👿":"visage en colère avec des cornes|angry face with horns","😧":"visage angoissé|anguished face","🐜":"fourmi|ant","📶":"barres de réseau|antenna bars","😰":"visage anxieux avec goutte de sueur|anxious face with sweat","🚛":"semi-remorque|articulated lorry","🧑‍🎨":"artiste|artist","🎨":"palette de peinture|artist palette","😲":"visage stupéfait|astonished face","🧑‍🚀":"astronaute|astronaut","⚛":"symbole de l’atome|atom symbol","🛺":"tuk tuk|auto rickshaw","🚗":"voiture|automobile","🥑":"avocat|avocado","🪓":"hache|axe","👶":"bébé|baby","👼":"bébé ange|baby angel","🍼":"biberon|baby bottle","🐤":"poussin|baby chick","🚼":"symbole bébé|baby symbol","👇":"main avec index pointant vers le bas|backhand index pointing down","👈":"main avec index pointant à gauche|backhand index pointing left","👉":"main avec index pointant à droite|backhand index pointing right","👆":"main avec index pointant vers le haut|backhand index pointing up","🎒":"cartable|backpack","🥓":"lard|bacon","🦡":"blaireau|badger","🏸":"badminton","🥯":"bagel","🛄":"retrait des bagages|baggage claim","🥖":"baguette|baguette bread","⚖":"balance à poids|balance scale","🦲":"chauve|bald","🩰":"chaussons de danse|ballet shoes","🎈":"ballon gonflable|balloon","🗳":"urne électorale|ballot box with ballot","🍌":"banane|banana","🪕":"banjo","🏦":"banque|bank","📊":"graphiques à barres|bar chart","💈":"enseigne de barbier|barber pole","⚾":"baseball","🧺":"panier|basket","🏀":"basket|basketball","🦇":"chauve-souris|bat","🛁":"baignoire|bathtub","🔋":"pile|battery","🏖":"plage avec parasol|beach with umbrella","😁":"visage souriant aux yeux rieurs|beaming face with smiling eyes","🫘":"haricots|beans","🐻":"ours|bear","💓":"cœur battant|beating heart","🦫":"castor|beaver","🛏":"lit|bed","🍺":"chope|beer mug","🪲":"scarabée|beetle","🔔":"cloche|bell","🫑":"poivron|bell pepper","🔕":"alarme désactivée|bell with slash","🛎":"cloche de comptoir|bellhop bell","🍱":"boîte déjeuner|bento box","🧃":"briquette de jus|beverage box","🚲":"vélo|bicycle","👙":"bikini","🧢":"casquette américaine|billed cap","☣":"danger biologique|biohazard","🐦":"oiseau|bird","🎂":"gâteau d’anniversaire|birthday cake","🦬":"bison","🫦":"lèvres qui se mordent|biting lip","🐦‍⬛":"oiseau noir|black bird","🐈‍⬛":"chat noir|black cat","⚫":"disque noir|black circle","🏴":"drapeau noir|black flag","🖤":"cœur noir|black heart","⬛":"grand carré noir|black large square","◾":"carré petit moyen noir|black medium-small square","◼":"carré moyen noir|black medium square","✒":"stylo plume noir|black nib","▪":"petit carré noir|black small square","🔲":"carré noir|black square button","🌼":"bourgeon|blossom","🐡":"poisson-lune|blowfish","📘":"livre bleu|blue book","🔵":"disque bleu|blue circle","💙":"cœur bleu|blue heart","🟦":"carré bleu|blue square","🫐":"myrtilles|blueberries","🐗":"sanglier|boar","💣":"bombe|bomb","🦴":"os|bone","🔖":"marque-page|bookmark","📑":"signets|bookmark tabs","📚":"livres|books","🪃":"boomerang","🍾":"bouteille de champagne|bottle with popping cork","💐":"bouquet","🏹":"arc et flèche|bow and arrow","🥣":"bol avec cuillère|bowl with spoon","🎳":"bowling","🥊":"gant de boxe|boxing glove","👦":"garçon|boy","🧠":"cerveau|brain","🍞":"pain|bread","🤱":"allaitement|breast-feeding","🧱":"brique|brick","🌉":"pont de nuit|bridge at night","💼":"porte-documents|briefcase","🩲":"slip|briefs","🔆":"luminosité élevée|bright button","🥦":"brocoli|broccoli","⛓‍💥":"chaîne brisée|broken chain","💔":"cœur brisé|broken heart","🧹":"balai|broom","🟤":"disque marron|brown circle","🤎":"cœur marron|brown heart","🍄‍🟫":"champignon marron|brown mushroom","🟫":"carré marron|brown square","🧋":"thé aux perles|bubble tea","🫧":"bulles|bubbles","🪣":"seau|bucket","🐛":"chenille|bug","🏗":"construction d’un bâtiment|building construction","🚅":"train à grande vitesse|bullet train","🎯":"dans le mille|bullseye","🌯":"burrito","🚌":"bus","🚏":"arrêt de bus|bus stop","👤":"silhouette de buste|bust in silhouette","👥":"silhouettes de bustes|busts in silhouette","🧈":"beurre|butter","🦋":"papillon|butterfly","🌵":"cactus","📅":"calendrier|calendar","🤙":"signe appel téléphonique avec les doigts|call me hand","🐪":"dromadaire|camel","📷":"appareil photo|camera","📸":"appareil photo avec flash|camera with flash","🏕":"camping","🕯":"bougie|candle","🍬":"bonbon|candy","🥫":"aliments en conserve|canned food","🛶":"canoë|canoe","🗃":"boîte à dossiers|card file box","📇":"carnet d’adresses|card index","🗂":"intercalaires|card index dividers","🎠":"cheval de manège|carousel horse","🎏":"koinobori|carp streamer","🪚":"scie|carpentry saw","🥕":"carotte|carrot","🏰":"château|castle","🐈":"chat|cat","🐱":"tête de chat|cat face","😹":"chat qui pleure de joie|cat with tears of joy","😼":"chat avec sourire en coin|cat with wry smile","⛓":"chaînes|chains","🪑":"chaise|chair","📉":"graphique en baisse|chart decreasing","📈":"graphique en hausse|chart increasing","💹":"courbe avec yen en hausse|chart increasing with yen","☑":"case cochée|check box with check","✔":"coche|check mark","✅":"bouton coché|check mark button","🧀":"part de fromage|cheese wedge","🏁":"drapeau à damier|chequered flag","🍒":"cerises|cherries","🌸":"fleur de cerisier|cherry blossom","♟":"pion d’échec|chess pawn","🌰":"châtaigne|chestnut","🐔":"poule|chicken","🧒":"enfant|child","🚸":"traversée d’enfants|children crossing","🐿":"écureuil|chipmunk","🍫":"barre chocolatée|chocolate bar","🥢":"baguettes|chopsticks","⛪":"église|church","🚬":"cigarette","🎦":"cinéma|cinema","Ⓜ":"m encerclé|circled M","🎪":"chapiteau|circus tent","🏙":"ville|cityscape","🌆":"ville au crépuscule|cityscape at dusk","🗜":"serre-joint|clamp","🎬":"clap|clapper board","👏":"applaudissements|clapping hands","🏛":"monument classique|classical building","🍻":"chopes de bière|clinking beer mugs","🥂":"trinquer|clinking glasses","📋":"porte-bloc|clipboard","🔃":"flèches dans le sens horaire|clockwise vertical arrows","📕":"livre fermé|closed book","📪":"boîte aux lettres fermée drapeau baissé|closed mailbox with lowered flag","📫":"boîte aux lettres fermée drapeau levé|closed mailbox with raised flag","🌂":"parapluie fermé|closed umbrella","☁":"nuage|cloud","🌩":"nuage avec éclair|cloud with lightning","⛈":"nuage avec éclair et pluie|cloud with lightning and rain","🌧":"nuage avec pluie|cloud with rain","🌨":"nuage avec neige|cloud with snow","🤡":"visage de clown|clown face","♣":"trèfle cartes|club suit","👝":"pochette|clutch bag","🧥":"manteau|coat","🪳":"cafard|cockroach","🍸":"cocktail|cocktail glass","🥥":"noix de coco|coconut","⚰":"cercueil|coffin","🪙":"pièce|coin","🥶":"visage bleu et froid|cold face","💥":"explosion|collision","☄":"comète|comet","🧭":"boussole|compass","💽":"disque d’ordinateur|computer disk","🖱":"souris d’ordinateur|computer mouse","🎊":"confettis|confetti ball","😖":"visage déconcerté|confounded face","😕":"visage confus|confused face","🚧":"travaux|construction","👷":"personnel du bâtiment|construction worker","🎛":"boutons de réglage|control knobs","🏪":"supérette|convenience store","🧑‍🍳":"cuisinier (tous genres)|cook","🍚":"bol de riz|cooked rice","🍪":"cookie","🍳":"œuf au plat|cooking","©":"symbole copyright|copyright","🪸":"corail|coral","🛋":"canapé et lampe|couch and lamp","🔄":"flèches dans le sens antihoraire|counterclockwise arrows button","💑":"couple avec cœur|couple with heart","🐄":"vache|cow","🐮":"tête de vache|cow face","🤠":"visage avec chapeau de cowboy|cowboy hat face","🦀":"crabe|crab","🖍":"crayon pastel|crayon","💳":"carte bancaire|credit card","🌙":"croissant de lune|crescent moon","🦗":"criquet|cricket","🏏":"cricket|cricket game","🐊":"crocodile","🥐":"croissant","❌":"croix|cross mark","❎":"bouton croix|cross mark button","🤞":"doigts croisés|crossed fingers","🎌":"drapeaux croisés|crossed flags","⚔":"épées croisées|crossed swords","👑":"couronne|crown","🩼":"béquille|crutch","😿":"chat qui pleure|crying cat","😢":"visage qui pleure|crying face","🔮":"boule de cristal|crystal ball","🥒":"concombre|cucumber","🥤":"gobelet avec paille|cup with straw","🧁":"cupcake","🥌":"pierre de curling|curling stone","🦱":"cheveux bouclés|curly hair","➰":"boucle|curly loop","💱":"conversion de devise|currency exchange","🍛":"riz au curry|curry rice","🍮":"crème renversée|custard","🛃":"douane|customs","🥩":"morceau de viande|cut of meat","🌀":"cyclone","🗡":"dague|dagger","🍡":"brochette de bonbons|dango","💨":"décamper|dashing away","🧏‍♂":"homme sourd|deaf man","🧏":"personne sourde|deaf person","🧏‍♀":"femme sourde|deaf woman","🌳":"arbre à feuilles caduques|deciduous tree","🦌":"cerf|deer","🚚":"camion de livraison|delivery truck","🏬":"grand magasin|department store","🏚":"maison abandonnée|derelict house","🏜":"désert|desert","🏝":"île déserte|desert island","🖥":"ordinateur de bureau|desktop computer","🕵":"détective|detective","♦":"carreau|diamond suit","💠":"diamant avec un point|diamond with a dot","🔅":"luminosité faible|dim button","😞":"visage déçu|disappointed face","🥸":"visage déguisé|disguised face","➗":"signe diviser|divide","🤿":"masque de plongée|diving mask","🪔":"diya|diya lamp","💫":"étourdissement|dizzy","🧬":"adn|dna","🦤":"dodo","🐕":"chien|dog","🐶":"tête de chien|dog face","💵":"billet en dollars|dollar banknote","🐬":"dauphin|dolphin","🫏":"âne|donkey","🚪":"porte|door","🫥":"visage en pointillés|dotted line face","🔯":"étoile à 6 branches|dotted six-pointed star","➿":"double boucle|double curly loop","‼":"double point d’exclamation|double exclamation mark","🍩":"doughnut","🕊":"colombe|dove","↙":"flèche bas gauche|down-left arrow","↘":"flèche bas droite|down-right arrow","⬇":"flèche bas|down arrow","😓":"visage démoralisé avec goutte de sueur|downcast face with sweat","🔽":"petit triangle bas|downwards button","🐉":"dragon","🐲":"tête de dragon|dragon face","👗":"robe|dress","🤤":"visage qui bave|drooling face","🩸":"goutte de sang|drop of blood","💧":"goutte d’eau|droplet","🥁":"batterie|drum","🦆":"canard|duck","🥟":"boulette de pâte|dumpling","📀":"dvd","📧":"e-mail","🦅":"aigle|eagle","👂":"oreille|ear","🌽":"épi de maïs|ear of corn","🦻":"oreille appareillée|ear with hearing aid","🥚":"œuf|egg","🍆":"aubergine|eggplant","✴":"étoile huit branches|eight-pointed star","✳":"astérisque huit branches|eight-spoked asterisk","🕣":"huit heures et demie|eight-thirty","🕗":"huit heures|eight o’clock","⏏":"bouton éjecter|eject button","🔌":"câble avec fiche électrique|electric plug","🐘":"éléphant|elephant","🛗":"ascenseur|elevator","🕦":"onze heures et demie|eleven-thirty","🕚":"onze heures|eleven o’clock","🧝":"elfe|elf","🪹":"nid vide|empty nest","😡":"visage boudeur|enraged face","✉":"enveloppe|envelope","📩":"enveloppe avec flèche|envelope with arrow","💶":"billet en euros|euro banknote","🌲":"conifère|evergreen tree","🐑":"mouton|ewe","⁉":"points d’exclamation et d’interrogation|exclamation question mark","🤯":"tête qui explose|exploding head","😑":"visage sans expression|expressionless face","👁":"œil|eye","👁‍🗨":"œil dans une bulle de bd|eye in speech bubble","👀":"yeux|eyes","😘":"visage envoyant un bisou|face blowing a kiss","😮‍💨":"visage expirant|face exhaling","🥹":"visage retenant ses larmes|face holding back tears","😶‍🌫":"visage dans les nuages|face in clouds","😋":"miam|face savoring food","😱":"visage qui hurle de peur|face screaming in fear","🤮":"visage qui vomit|face vomiting","😵":"visage étourdi|face with crossed-out eyes","🫤":"visage avec bouche en diagonale|face with diagonal mouth","🤭":"visage avec une main sur la bouche|face with hand over mouth","🤕":"visage avec bandage autour de la tête|face with head-bandage","😷":"visage avec masque|face with medical mask","🧐":"visage avec un monocle|face with monocle","🫢":"visage avec yeux ouverts et main sur la bouche|face with open eyes and hand over mouth","😮":"visage avec bouche ouverte|face with open mouth","🫣":"visage qui regarde entre ses doigts|face with peeking eye","🤨":"visage avec les sourcils relevés|face with raised eyebrow","🙄":"visage roulant des yeux|face with rolling eyes","😵‍💫":"visage aux yeux en spirales|face with spiral eyes","😤":"visage avec fumée sortant des narines|face with steam from nose","🤬":"visage avec des symboles dans la bouche|face with symbols on mouth","😂":"visage riant aux larmes|face with tears of joy","🤒":"visage avec thermomètre|face with thermometer","😛":"visage qui tire la langue|face with tongue","😶":"visage sans bouche|face without mouth","🏭":"usine|factory","🧑‍🏭":"ouvrier (tous genres)|factory worker","🧚":"personnage féérique|fairy","🧆":"falafels|falafel","🍂":"feuille morte|fallen leaf","👪":"famille|family","🧑‍🧒":"famille adulte enfant|family adult child","👨‍👦":"famille homme et garçon|family man boy","👨‍👧":"famille homme et fille|family man girl","👩‍👦":"famille femme et garçon|family woman boy","👩‍👧":"famille femme et fille|family woman girl","🧑‍🌾":"fermier (tous genres)|farmer","⏩":"bouton avance rapide|fast-forward button","⏬":"double flèche vers le bas|fast down button","⏪":"bouton retour rapide|fast reverse button","⏫":"double flèche vers le haut|fast up button","📠":"fax|fax machine","😨":"visage effrayé|fearful face","🪶":"plume|feather","♀":"symbole de la femme|female sign","🎡":"grande roue|ferris wheel","⛴":"ferry","🏑":"hockey sur gazon|field hockey","🗄":"meuble à dossiers|file cabinet","📁":"dossier|file folder","🎞":"pellicule|film frames","📽":"projecteur cinématographique|film projector","🔥":"feu|fire","🚒":"camion de pompier|fire engine","🧯":"extincteur|fire extinguisher","🧨":"pétard|firecracker","🧑‍🚒":"pompier|firefighter","🎆":"feu d’artifice|fireworks","🌓":"premier quartier de lune|first quarter moon","🌛":"premier quartier de lune avec visage|first quarter moon face","🐟":"poisson|fish","🍥":"croquette de poisson|fish cake with swirl","🎣":"pêche à la ligne|fishing pole","🕠":"cinq heures et demie|five-thirty","🕔":"cinq heures|five o’clock","⛳":"drapeau de golf|flag in hole","🦩":"flamant|flamingo","🔦":"torche|flashlight","🥿":"chaussure plate|flat shoe","🫓":"galette|flatbread","⚜":"fleur de lys|fleur-de-lis","💪":"biceps contracté|flexed biceps","💾":"disquette|floppy disk","🎴":"jeu des fleurs|flower playing cards","😳":"visage qui rougit|flushed face","🪈":"flûte|flute","🪰":"mouche|fly","🥏":"disque volant|flying disc","🛸":"soucoupe volante|flying saucer","🌫":"brouillard|fog","🌁":"brume|foggy","🙏":"mains en prière|folded hands","🪭":"éventail|folding hand fan","🫕":"fondue","🦶":"pied|foot","👣":"traces de pas|footprints","🍴":"fourchette et couteau|fork and knife","🍽":"fourchette et couteau avec assiette|fork and knife with plate","🥠":"biscuit chinois|fortune cookie","⛲":"fontaine|fountain","🖋":"stylo plume|fountain pen","🕟":"quatre heures et demie|four-thirty","🍀":"trèfle à quatre feuilles|four leaf clover","🕓":"quatre heures|four o’clock","🦊":"renard|fox","🖼":"cadre avec image|framed picture","🍟":"frites|french fries","🍤":"beignet de crevette|fried shrimp","🐸":"grenouille|frog","🐥":"poussin de face|front-facing baby chick","☹":"visage mécontent|frowning face","😦":"visage mécontent avec bouche ouverte|frowning face with open mouth","⛽":"pompe à essence|fuel pump","🌕":"pleine lune|full moon","🌝":"pleine lune avec visage|full moon face","⚱":"urne funéraire|funeral urn","🎲":"dés|game die","🧄":"ail|garlic","⚙":"roue dentée|gear","💎":"pierre précieuse|gem stone","🧞":"génie|genie","👻":"fantôme|ghost","🫚":"racine de gingembre|ginger root","🦒":"girafe|giraffe","👧":"fille|girl","🥛":"verre de lait|glass of milk","👓":"lunettes de vue|glasses","🌎":"globe tourné sur les amériques|globe showing Americas","🌏":"globe tourné sur l’asie et l’australie|globe showing Asia-Australia","🌍":"globe tourné sur l’afrique et l’europe|globe showing Europe-Africa","🌐":"globe avec méridiens|globe with meridians","🧤":"gants|gloves","🌟":"étoile brillante|glowing star","🥅":"cage|goal net","🐐":"chèvre|goat","👺":"monstre japonais|goblin","🥽":"lunettes|goggles","🪿":"oie|goose","🦍":"gorille|gorilla","🎓":"toque universitaire|graduation cap","🍇":"raisin|grapes","🍏":"pomme verte|green apple","📗":"livre vert|green book","🟢":"disque vert|green circle","💚":"cœur vert|green heart","🥗":"salade verte|green salad","🟩":"carré vert|green square","🩶":"cœur gris|grey heart","😬":"visage grimaçant|grimacing face","😺":"chat qui sourit|grinning cat","😸":"chat qui sourit avec des yeux rieurs|grinning cat with smiling eyes","😀":"visage rieur|grinning face","😃":"visage souriant avec de grands yeux|grinning face with big eyes","😄":"visage très souriant aux yeux rieurs|grinning face with smiling eyes","😅":"visage souriant avec une goutte de sueur|grinning face with sweat","😆":"visage souriant avec yeux plissés|grinning squinting face","💗":"cœur grandissant|growing heart","💂":"garde|guard","🦮":"chien guide|guide dog","🎸":"guitare|guitar","🪮":"peigne afro|hair pick","🍔":"hamburger","🔨":"marteau|hammer","⚒":"marteau et pioche|hammer and pick","🛠":"marteau et clé à molette|hammer and wrench","🪬":"main de fatma|hamsa","🐹":"hamster","🖐":"main levée doigts écartés|hand with fingers splayed","🫰":"main avec index et pouce croisés|hand with index finger and thumb crossed","👜":"sac à main|handbag","🤝":"poignée de main|handshake","🐣":"poussin qui éclôt|hatching chick","🙂‍↔":"tête secouée horizontalement|head shaking horizontally","🙂‍↕":"tête secouée verticalement|head shaking vertically","🎧":"casque|headphone","🪦":"pierre tombale|headstone","🧑‍⚕":"professionnel de la santé (tous genres)|health worker","🙉":"singe ne rien entendre|hear-no-evil monkey","💟":"décoration avec cœur|heart decoration","❣":"cœur point d’exclamation|heart exclamation","🫶":"mains qui forment un cœur|heart hands","❤‍🔥":"cœur enflammé|heart on fire","♥":"cœur cartes|heart suit","💘":"cœur et flèche|heart with arrow","💝":"cœur avec ruban|heart with ribbon","💲":"symbole dollar|heavy dollar sign","🟰":"signe égal gras|heavy equals sign","🦔":"hérisson|hedgehog","🚁":"hélicoptère|helicopter","🌿":"feuille|herb","🌺":"hibiscus","👠":"chaussure à talon haut|high-heeled shoe","🚄":"tgv|high-speed train","⚡":"haute tension|high voltage","🥾":"chaussure de randonnée|hiking boot","🛕":"temple hindou|hindu temple","🦛":"hippopotame|hippopotamus","🕳":"trou|hole","⭕":"cercle rouge|hollow red circle","🍯":"pot de miel|honey pot","🐝":"abeille|honeybee","🪝":"crochet|hook","🚥":"feu tricolore horizontal|horizontal traffic light","🐎":"cheval|horse","🐴":"tête de cheval|horse face","🏇":"course hippique|horse racing","🏥":"hôpital|hospital","☕":"boisson chaude|hot beverage","🌭":"hot dog","🥵":"visage rouge et chaud|hot face","🌶":"piment rouge|hot pepper","♨":"sources chaudes|hot springs","🏨":"hôtel|hotel","⌛":"sablier|hourglass done","⏳":"sablier avec sable qui coule|hourglass not done","🏠":"maison|house","🏡":"maison avec jardin|house with garden","🏘":"maisons|houses","💯":"cent points|hundred points","😯":"visage ébahi|hushed face","🛖":"hutte|hut","🪻":"jacinthe|hyacinth","🧊":"glaçon|ice","🍨":"glace|ice cream","🏒":"hockey sur glace|ice hockey","⛸":"patin à glace|ice skate","🪪":"carte d’identité|identification card","📥":"boîte de réception|inbox tray","📨":"message reçu|incoming envelope","🫵":"index pointant vers l’utilisateur|index pointing at the viewer","☝":"index pointant vers le haut|index pointing up","♾":"infini|infinity","ℹ":"source d’informations|information","🔤":"alphabet latin|input latin letters","🔡":"minuscules|input latin lowercase","🔠":"majuscules|input latin uppercase","🔢":"saisie de chiffres|input numbers","🔣":"saisie de symboles|input symbols","🎃":"citrouille|jack-o-lantern","🫙":"bocal|jar","👖":"jean|jeans","🪼":"méduse|jellyfish","🃏":"carte joker|joker","🕹":"manette de jeu|joystick","🧑‍⚖":"juge|judge","🕋":"kaaba","🦘":"kangourou|kangaroo","🔑":"clé|key","⌨":"clavier|keyboard","🔟":"touches 10|keycap 10","🪯":"khanda","🛴":"trottinette|kick scooter","👘":"kimono","💏":"bisou|kiss","💋":"trace de rouge à lèvres|kiss mark","😽":"chat qui fait un bisou|kissing cat","😗":"visage faisant un bisou|kissing face","😚":"visage faisant un bisou avec les yeux fermés|kissing face with closed eyes","😙":"visage aux yeux rieurs faisant un bisou|kissing face with smiling eyes","🔪":"couteau de cuisine|kitchen knife","🪁":"cerf-volant|kite","🥝":"kiwi|kiwi fruit","🪢":"nœud|knot","🐨":"koala","🥼":"blouse blanche|lab coat","🏷":"étiquette|label","🥍":"crosse|lacrosse","🪜":"échelle|ladder","🐞":"coccinelle|lady beetle","💻":"ordinateur portable|laptop","🔷":"grand losange bleu|large blue diamond","🔶":"grand losange orange|large orange diamond","🌗":"dernier quartier de lune|last quarter moon","🌜":"dernier quartier de lune avec visage|last quarter moon face","⏮":"bouton piste précédente|last track button","✝":"croix latine|latin cross","🍃":"feuille virevoltante|leaf fluttering in wind","🥬":"légume à feuilles vertes|leafy green","📒":"carnet de compte|ledger","🤛":"poing à gauche|left-facing fist","↔":"flèche gauche droite|left-right arrow","⬅":"flèche gauche|left arrow","↪":"flèche courbe droite|left arrow curving right","🛅":"consigne|left luggage","🗨":"bulle de parole gauche|left speech bubble","🫲":"main vers la gauche|leftwards hand","🫷":"main qui pousse vers la gauche|leftwards pushing hand","🦵":"jambe|leg","🍋":"citron|lemon","🐆":"léopard|leopard","🎚":"curseur de niveau|level slider","🩵":"cœur bleu clair|light blue heart","💡":"ampoule|light bulb","🚈":"métro léger|light rail","🍋‍🟩":"citron vert|lime","🔗":"chaînons|link","🖇":"trombones|linked paperclips","🦁":"tête de lion|lion","💄":"rouge à lèvres|lipstick","🚮":"icône poubelle|litter in bin sign","🦎":"lézard|lizard","🦙":"lama|llama","🦞":"homard|lobster","🔒":"cadenas fermé|locked","🔐":"cadenas fermé avec clé|locked with key","🔏":"cadenas fermé avec stylo|locked with pen","🚂":"locomotive","🍭":"sucette|lollipop","🪘":"djembé|long drum","🧴":"bouteille de lotion|lotion bottle","🪷":"lotus","😭":"visage qui pleure à chaudes larmes|loudly crying face","📢":"haut-parleur|loudspeaker","🤟":"signe je t’aime|love-you gesture","🏩":"love hotel","💌":"lettre d’amour|love letter","🪫":"pile faible|low battery","🧳":"bagage|luggage","🫁":"poumons|lungs","🤥":"visage de menteur|lying face","🧙":"mage","🪄":"baguette magique|magic wand","🧲":"aimant|magnet","🔍":"loupe orientée à gauche|magnifying glass tilted left","🔎":"loupe orientée à droite|magnifying glass tilted right","🀄":"dragon rouge mahjong|mahjong red dragon","♂":"symbole de l’homme|male sign","🦣":"mammouth|mammoth","👨":"homme|man","👨‍🎨":"artiste homme|man artist","👨‍🚀":"astronaute homme|man astronaut","👨‍🦲":"homme chauve|man bald","🧔‍♂":"homme barbu|man beard","🚴‍♂":"cycliste homme|man biking","👱‍♂":"homme blond|man blond hair","⛹‍♂":"homme avec ballon|man bouncing ball","🙇‍♂":"homme qui s’incline|man bowing","🤸‍♂":"homme faisant la roue|man cartwheeling","🧗‍♂":"homme qui grimpe|man climbing","👷‍♂":"ouvrier du bâtiment|man construction worker","👨‍🍳":"cuisinier|man cook","👨‍🦱":"homme cheveux bouclés|man curly hair","🕺":"danseur|man dancing","🕵‍♂":"détective homme|man detective","🧝‍♂":"elfe homme|man elf","🤦‍♂":"homme avec la paume sur le visage|man facepalming","👨‍🏭":"ouvrier|man factory worker","🧚‍♂":"féetaud|man fairy","👨‍🌾":"fermier|man farmer","👨‍🍼":"homme allaitant un bébé|man feeding baby","👨‍🚒":"pompier homme|man firefighter","🙍‍♂":"homme fronçant les sourcils|man frowning","🧞‍♂":"génie homme|man genie","🙅‍♂":"homme faisant un geste d’interdiction|man gesturing NO","🙆‍♂":"homme faisant un geste d’acceptation|man gesturing OK","💇‍♂":"homme qui se fait couper les cheveux|man getting haircut","💆‍♂":"homme qui se fait masser|man getting massage","🏌‍♂":"golfeur|man golfing","💂‍♂":"garde homme|man guard","👨‍⚕":"professionnel de la santé|man health worker","🧘‍♂":"homme dans la posture du lotus|man in lotus position","👨‍🦽":"homme en fauteuil roulant manuel|man in manual wheelchair","👨‍🦼":"homme en fauteuil motorisé|man in motorized wheelchair","🧖‍♂":"homme au hammam|man in steamy room","🤵‍♂":"homme en smoking|man in tuxedo","👨‍⚖":"juge homme|man judge","🤹‍♂":"jongleur|man juggling","🧎‍♂":"homme à genoux|man kneeling","🏋‍♂":"homme haltérophile|man lifting weights","🧙‍♂":"mage homme|man mage","👨‍🔧":"mécanicien|man mechanic","🚵‍♂":"homme en vtt|man mountain biking","👨‍💼":"employé de bureau|man office worker","👨‍✈":"pilote homme|man pilot","🤾‍♂":"handballeur|man playing handball","🤽‍♂":"joueur de water-polo|man playing water polo","👮‍♂":"policier|man police officer","🙎‍♂":"homme qui boude|man pouting","🙋‍♂":"homme qui lève la main|man raising hand","👨‍🦰":"homme cheveux roux|man red hair","🚣‍♂":"rameur dans une barque|man rowing boat","🏃‍♂":"homme qui court|man running","👨‍🔬":"scientifique homme|man scientist","🤷‍♂":"homme qui hausse les épaules|man shrugging","👨‍🎤":"chanteur|man singer","🧍‍♂":"homme debout|man standing","👨‍🎓":"étudiant|man student","🦸‍♂":"super-héros homme|man superhero","🦹‍♂":"super-vilain homme|man supervillain","🏄‍♂":"surfeur|man surfing","🏊‍♂":"nageur|man swimming","👨‍🏫":"enseignant|man teacher","👨‍💻":"informaticien|man technologist","💁‍♂":"homme paume vers le haut|man tipping hand","🧛‍♂":"vampire homme|man vampire","🚶‍♂":"homme qui marche|man walking","👳‍♂":"homme en turban|man wearing turban","👨‍🦳":"homme cheveux blancs|man white hair","👰‍♂":"homme avec voile|man with veil","👨‍🦯":"homme avec canne blanche|man with white cane","🧟‍♂":"zombie homme|man zombie","🥭":"mangue|mango","🕰":"pendule|mantelpiece clock","🦽":"fauteuil roulant manuel|manual wheelchair","👞":"chaussure d’homme|man’s shoe","🗾":"carte du japon|map of Japan","🍁":"feuille d’érable|maple leaf","🪇":"maracas","🥋":"tenue d’arts martiaux|martial arts uniform","🧉":"maté|mate","🍖":"viande sur un os|meat on bone","🧑‍🔧":"mécanicien (tous genres)|mechanic","🦾":"bras mécanique|mechanical arm","🦿":"jambe mécanique|mechanical leg","⚕":"caducée|medical symbol","📣":"porte-voix|megaphone","🍈":"melon","🫠":"visage qui fond|melting face","📝":"mémo|memo","👬":"deux hommes se tenant la main|men holding hands","👯‍♂":"hommes avec des oreilles de lapin|men with bunny ears","🤼‍♂":"lutteurs|men wrestling","❤‍🩹":"cœur avec bandages|mending heart","🕎":"chandelier à sept branches|menorah","🚹":"symbole toilettes hommes|men’s room","🧜‍♀":"sirène|mermaid","🧜‍♂":"triton|merman","🧜":"créature aquatique|merperson","🚇":"métro|metro","🦠":"microbe","🎤":"micro|microphone","🔬":"microscope","🖕":"doigt d’honneur|middle finger","🪖":"casque militaire|military helmet","🎖":"médaille militaire|military medal","🌌":"voie lactée|milky way","🚐":"minibus","➖":"moins|minus","🪞":"miroir|mirror","🪩":"boule à facettes|mirror ball","🗿":"moai","📱":"téléphone portable|mobile phone","📴":"téléphone éteint|mobile phone off","📲":"appel entrant|mobile phone with arrow","🤑":"argent dans les yeux et la bouche|money-mouth face","💰":"sac plein d’argent|money bag","💸":"billet avec des ailes|money with wings","🐒":"singe|monkey","🐵":"tête de singe|monkey face","🚝":"monorail","🥮":"gâteau de lune|moon cake","🎑":"cérémonie de la lune|moon viewing ceremony","🫎":"élan|moose","🕌":"mosquée|mosque","🦟":"moustique|mosquito","🛥":"bateau à moteur|motor boat","🛵":"scooter|motor scooter","🏍":"moto|motorcycle","🦼":"fauteuil motorisé|motorized wheelchair","🛣":"autoroute|motorway","🗻":"mont fuji|mount fuji","⛰":"montagne|mountain","🚠":"téléphérique|mountain cableway","🚞":"train de montagne|mountain railway","🐁":"souris|mouse","🐭":"tête de souris|mouse face","🪤":"tapette à souris|mouse trap","👄":"bouche|mouth","🎥":"caméra|movie camera","✖":"signe multiplier|multiply","🍄":"champignon|mushroom","🎹":"piano|musical keyboard","🎵":"note de musique|musical note","🎶":"notes de musique|musical notes","🎼":"partition|musical score","🔇":"muet|muted speaker","🧑‍🎄":"santa|mx claus","💅":"vernis à ongles|nail polish","📛":"badge nominatif|name badge","🏞":"parc national|national park","🤢":"visage nauséeux|nauseated face","🧿":"mauvais œil|nazar amulet","👔":"cravate|necktie","🤓":"visage de geek|nerd face","🪺":"nid avec œufs|nest with eggs","🪆":"poupées russes|nesting dolls","😐":"visage neutre|neutral face","🌑":"nouvelle lune|new moon","🌚":"nouvelle lune avec visage|new moon face","📰":"journal|newspaper","⏭":"bouton piste suivante|next track button","🌃":"nuit étoilée|night with stars","🕤":"neuf heures et demie|nine-thirty","🕘":"neuf heures|nine o’clock","🥷":"ninja","🚳":"vélos interdits|no bicycles","⛔":"sens interdit|no entry","🚯":"dépôt d’ordures interdit|no littering","📵":"téléphones portables interdits|no mobile phones","🔞":"18 ans et plus|no one under eighteen","🚷":"interdit aux piétons|no pedestrians","🚭":"interdiction de fumer|no smoking","🚱":"eau non potable|non-potable water","👃":"nez|nose","📓":"carnet|notebook","📔":"carnet avec couverture|notebook with decorative cover","🔩":"vis et écrou|nut and bolt","🐙":"pieuvre|octopus","🍢":"brochette de poisson|oden","🏢":"immeuble de bureaux|office building","🧑‍💼":"employé de bureau (tous genres)|office worker","👹":"ogre","🛢":"baril de pétrole|oil drum","🗝":"clé ancienne|old key","👴":"homme âgé|old man","👵":"femme âgée|old woman","🧓":"personne âgée|older person","🫒":"olive","🕉":"om","🚘":"voiture de face|oncoming automobile","🚍":"bus de face|oncoming bus","👊":"poing de face|oncoming fist","🚔":"voiture de police de face|oncoming police car","🚖":"taxi de face|oncoming taxi","🩱":"maillot de bain une pièce|one-piece swimsuit","🕜":"une heure et demie|one-thirty","🕐":"une heure|one o’clock","🧅":"oignon|onion","📖":"livre ouvert|open book","📂":"dossier ouvert|open file folder","👐":"mains ouvertes|open hands","📭":"boîte aux lettres ouverte drapeau baissé|open mailbox with lowered flag","📬":"boîte aux lettres ouverte drapeau levé|open mailbox with raised flag","💿":"cd|optical disk","📙":"livre orange|orange book","🟠":"disque orange|orange circle","🧡":"cœur orange|orange heart","🟧":"carré orange|orange square","🦧":"orang-outan|orangutan","☦":"croix orthodoxe|orthodox cross","🦦":"loutre|otter","📤":"boîte d’envoi|outbox tray","🦉":"chouette|owl","🐂":"bœuf|ox","🦪":"huître|oyster","📦":"colis|package","📄":"page|page facing up","📃":"page enroulée|page with curl","📟":"bipeur|pager","🖌":"pinceau|paintbrush","🫳":"main paume vers le bas|palm down hand","🌴":"palmier|palm tree","🫴":"main paume vers le haut|palm up hand","🤲":"paume contre paume doigts vers le haut|palms up together","🥞":"pancakes","🐼":"panda","📎":"trombone|paperclip","🪂":"parachute","🦜":"perroquet|parrot","〽":"alternance|part alternation mark","🎉":"cotillons|party popper","🥳":"visage festif|partying face","🛳":"paquebot|passenger ship","🛂":"contrôle des passeports|passport control","⏸":"bouton pause|pause button","🐾":"empreintes d’animaux|paw prints","🫛":"cosse de petits pois|pea pod","☮":"symbole de paix|peace symbol","🍑":"pêche|peach","🦚":"paon|peacock","🥜":"cacahuètes|peanuts","🍐":"poire|pear","🖊":"stylo|pen","✏":"crayon|pencil","🐧":"pingouin|penguin","😔":"visage pensif|pensive face","🫂":"étreinte|people hugging","👯":"personnes avec des oreilles de lapin|people with bunny ears","🤼":"personnes faisant de la lutte|people wrestling","🎭":"spectacle vivant|performing arts","😣":"visage persévérant|persevering face","🧑":"adulte|person","🧑‍🦲":"adulte chauve|person bald","🧔":"personne barbue|person beard","🚴":"cycliste|person biking","👱":"personne blonde|person blond hair","⛹":"personne avec ballon|person bouncing ball","🙇":"personne qui s’incline|person bowing","🤸":"personne faisant la roue|person cartwheeling","🧗":"personne qui grimpe|person climbing","🧑‍🦱":"adulte cheveux bouclés|person curly hair","🤦":"personne avec la paume sur le visage|person facepalming","🧑‍🍼":"personne allaitant un bébé|person feeding baby","🤺":"escrimeur|person fencing","🙍":"personne fronçant les sourcils|person frowning","🙅":"personne faisant un geste d’interdiction|person gesturing NO","🙆":"personne faisant un geste d’acceptation|person gesturing OK","💇":"personne qui se fait couper les cheveux|person getting haircut","💆":"personne qui se fait masser|person getting massage","🏌":"joueur de golf|person golfing","🛌":"personne au lit|person in bed","🧘":"personne dans la posture du lotus|person in lotus position","🧑‍🦽":"personne en fauteuil roulant manuel|person in manual wheelchair","🧑‍🦼":"personne en fauteuil motorisé|person in motorized wheelchair","🧖":"personne au hammam|person in steamy room","🕴":"homme d’affaires en lévitation|person in suit levitating","🤵":"personne en smoking|person in tuxedo","🤹":"personne qui jongle|person juggling","🧎":"personne à genoux|person kneeling","🧎‍➡":"personne à genoux vers la droite|person kneeling facing right","🏋":"haltérophile|person lifting weights","🚵":"personne en vtt|person mountain biking","🤾":"personne jouant au handball|person playing handball","🤽":"personne jouant au water-polo|person playing water polo","🙎":"personne qui boude|person pouting","🙋":"personne qui lève la main|person raising hand","🧑‍🦰":"adulte cheveux roux|person red hair","🚣":"personne ramant dans une barque|person rowing boat","🏃":"personne qui court|person running","🏃‍➡":"personne qui court vers la droite|person running facing right","🤷":"personne qui hausse les épaules|person shrugging","🧍":"personne debout|person standing","🏄":"personne faisant du surf|person surfing","🏊":"personne nageant|person swimming","🛀":"personne prenant un bain|person taking bath","💁":"personne paume vers le haut|person tipping hand","🚶":"personne qui marche|person walking","🚶‍➡":"personne qui marche vers la droite|person walking facing right","👳":"personne en turban|person wearing turban","🧑‍🦳":"adulte cheveux blancs|person white hair","🫅":"personne avec une couronne|person with crown","👲":"homme avec casquette chinoise|person with skullcap","👰":"personne mariée avec voile|person with veil","🧑‍🦯":"personne avec une canne blanche|person with white cane","🧫":"boîte de pétri|petri dish","🐦‍🔥":"phénix|phoenix","⛏":"pioche|pick","🛻":"pick-up|pickup truck","🥧":"tarte|pie","🐖":"cochon|pig","🐷":"tête de cochon|pig face","🐽":"groin|pig nose","💩":"tas de crotte|pile of poo","💊":"pilule|pill","🧑‍✈":"pilote|pilot","🤌":"bout des doigts joints|pinched fingers","🤏":"pouce et index rapprochés|pinching hand","🎍":"bambou décoratif|pine decoration","🍍":"ananas|pineapple","🏓":"ping-pong|ping pong","🩷":"cœur rose|pink heart","🏴‍☠":"drapeau de pirate|pirate flag","🍕":"pizza","🪅":"piñata","🪧":"pancarte|placard","🛐":"lieu de culte|place of worship","▶":"bouton lecture|play button","⏯":"bouton lecture/pause|play or pause button","🛝":"toboggan|playground slide","🥺":"visage implorant|pleading face","🪠":"ventouse|plunger","➕":"plus","🐻‍❄":"ours polaire|polar bear","🚓":"voiture de police|police car","🚨":"gyrophare|police car light","👮":"officier de police|police officer","🐩":"caniche|poodle","🎱":"boule de billard|pool 8 ball","🍿":"pop-corn|popcorn","🏤":"bureau de poste|post office","📯":"cor postal|postal horn","📮":"boîte aux lettres|postbox","🍲":"marmite|pot of food","🚰":"eau potable|potable water","🥔":"pomme de terre|potato","🪴":"plante en pot|potted plant","🍗":"cuisse de poulet|poultry leg","💷":"billet en livres|pound banknote","🫗":"verser un liquide|pouring liquid","😾":"chat qui boude|pouting cat","📿":"chapelet|prayer beads","🫃":"homme enceint|pregnant man","🫄":"personne enceinte|pregnant person","🤰":"femme enceinte|pregnant woman","🥨":"bretzel|pretzel","🤴":"prince","👸":"princesse|princess","🖨":"imprimante|printer","🚫":"symbole d’interdiction|prohibited","🟣":"disque violet|purple circle","💜":"cœur violet|purple heart","🟪":"carré violet|purple square","👛":"porte-monnaie|purse","📌":"punaise|pushpin","🧩":"pièce de puzzle|puzzle piece","🐇":"lapin|rabbit","🐰":"tête de lapin|rabbit face","🦝":"raton laveur|raccoon","🏎":"voiture de course|racing car","📻":"radio","🔘":"bouton radio|radio button","☢":"radioactif|radioactive","🚃":"wagon|railway car","🛤":"voie ferrée|railway track","🌈":"arc-en-ciel|rainbow","🏳‍🌈":"drapeau arc-en-ciel|rainbow flag","🤚":"dos de main levée|raised back of hand","✊":"poing levé|raised fist","✋":"main levée|raised hand","🙌":"mains levées|raising hands","🐏":"bélier|ram","🐀":"rat","🪒":"rasoir|razor","🧾":"reçu|receipt","⏺":"bouton enregistrer|record button","♻":"symbole recyclage|recycling symbol","🍎":"pomme rouge|red apple","🔴":"disque rouge|red circle","🧧":"enveloppe rouge|red envelope","❗":"point d’exclamation rouge|red exclamation mark","🦰":"cheveux roux|red hair","❤":"cœur rouge|red heart","🏮":"lampion rouge|red paper lantern","❓":"point d’interrogation rouge|red question mark","🟥":"carré rouge|red square","🔻":"triangle rouge pointant vers le bas|red triangle pointed down","🔺":"triangle rouge pointant vers le haut|red triangle pointed up","®":"marque déposée|registered","😌":"visage soulagé|relieved face","🎗":"ruban de mémoire|reminder ribbon","🔁":"bouton répétition|repeat button","🔂":"bouton répétition de la piste|repeat single button","⛑":"casque de secouriste|rescue worker’s helmet","🚻":"panneau toilettes|restroom","◀":"bouton retour|reverse button","💞":"cœurs qui tournent|revolving hearts","🦏":"rhinocéros|rhinoceros","🎀":"ruban|ribbon","🍙":"boulette de riz|rice ball","🍘":"galette de riz|rice cracker","🤜":"poing à droite|right-facing fist","🗯":"bulle colère droite|right anger bubble","➡":"flèche droite|right arrow","⤵":"flèche courbe bas|right arrow curving down","↩":"flèche courbe gauche|right arrow curving left","⤴":"flèche courbe haut|right arrow curving up","🫱":"main vers la droite|rightwards hand","🫸":"main qui pousse vers la droite|rightwards pushing hand","💍":"bague|ring","🛟":"bouée de sauvetage|ring buoy","🪐":"planète à anneaux|ringed planet","🍠":"patate douce|roasted sweet potato","🤖":"robot","🪨":"rocher|rock","🚀":"fusée|rocket","🧻":"rouleau de papier|roll of paper","🗞":"journal roulé|rolled-up newspaper","🎢":"montagnes russes|roller coaster","🛼":"patin à roulettes|roller skate","🤣":"se rouler par terre de rire|rolling on the floor laughing","🐓":"coq|rooster","🌹":"rose","🏵":"rosette","📍":"épingle|round pushpin","🏉":"rugby|rugby football","🎽":"maillot de course|running shirt","👟":"chaussure de sport|running shoe","😥":"visage triste mais soulagé|sad but relieved face","🧷":"épingle de sûreté|safety pin","🦺":"gilet de sécurité|safety vest","⛵":"voilier|sailboat","🍶":"saké|sake","🧂":"sel|salt","🫡":"visage qui fait un salut militaire|saluting face","🥪":"sandwich","🥻":"sari","🛰":"satellite","📡":"antenne satellite|satellite antenna","🦕":"sauropode|sauropod","🎷":"saxophone","🧣":"foulard|scarf","🏫":"école|school","🧑‍🔬":"scientifique|scientist","✂":"ciseaux|scissors","🦂":"scorpion","🪛":"tournevis|screwdriver","📜":"parchemin|scroll","🦭":"phoque|seal","💺":"siège|seat","🙈":"singe ne rien voir|see-no-evil monkey","🌱":"jeune pousse|seedling","🤳":"selfie","🐕‍🦺":"chien d’assistance|service dog","🕢":"sept heures et demie|seven-thirty","🕖":"sept heures|seven o’clock","🪡":"aiguille à coudre|sewing needle","🫨":"visage secoué|shaking face","🥘":"plat mitonné|shallow pan of food","☘":"trèfle|shamrock","🦈":"requin|shark","🍧":"granité|shaved ice","🌾":"plant de riz|sheaf of rice","🛡":"bouclier|shield","⛩":"sanctuaire shinto|shinto shrine","🚢":"navire|ship","🌠":"étoile filante|shooting star","🛍":"sacs de shopping|shopping bags","🛒":"chariot|shopping cart","🍰":"gâteau sablé|shortcake","🩳":"short|shorts","🚿":"douche|shower","🦐":"crevette|shrimp","🔀":"bouton lecture aléatoire|shuffle tracks button","🤫":"visage avec un doigt sur la bouche|shushing face","🤘":"cornes avec les doigts|sign of the horns","🧑‍🎤":"chanteur (tous genres)|singer","🕡":"six heures et demie|six-thirty","🕕":"six heures|six o’clock","🛹":"planche à roulettes|skateboard","⛷":"skieur|skier","🎿":"ski|skis","💀":"crâne|skull","☠":"tête de mort|skull and crossbones","🦨":"mouffette|skunk","🛷":"luge|sled","😴":"visage somnolent|sleeping face","😪":"visage endormi|sleepy face","🙁":"visage légèrement mécontent|slightly frowning face","🙂":"visage avec un léger sourire|slightly smiling face","🎰":"machine à sous|slot machine","🦥":"paresseux|sloth","🛩":"petit avion|small airplane","🔹":"petit losange bleu|small blue diamond","🔸":"petit losange orange|small orange diamond","😻":"chat souriant aux yeux en cœurs|smiling cat with heart-eyes","☺":"visage souriant|smiling face","😇":"visage souriant avec auréole|smiling face with halo","😍":"visage souriant avec yeux en forme de cœur|smiling face with heart-eyes","🥰":"visage souriant avec cœurs|smiling face with hearts","😈":"visage souriant avec des cornes|smiling face with horns","🤗":"visage qui fait un câlin|smiling face with open hands","😊":"visage souriant avec yeux rieurs|smiling face with smiling eyes","😎":"visage avec lunettes de soleil|smiling face with sunglasses","🥲":"visage souriant avec une larme|smiling face with tear","😏":"visage avec un sourire malin|smirking face","🐌":"escargot|snail","🐍":"serpent|snake","🤧":"visage qui éternue|sneezing face","🏔":"montagne enneigée|snow-capped mountain","🏂":"snowboardeur|snowboarder","❄":"flocon|snowflake","☃":"bonhomme de neige|snowman","⛄":"bonhomme de neige sans neige|snowman without snow","🧼":"savon|soap","⚽":"ballon de football|soccer ball","🧦":"chaussettes|socks","🍦":"glace italienne|soft ice cream","🥎":"softball","♠":"pique|spade suit","🍝":"spaghetti","❇":"éclat|sparkle","🎇":"cierge magique|sparkler","✨":"étincelles|sparkles","💖":"cœur étincelant|sparkling heart","🙊":"singe ne rien dire|speak-no-evil monkey","🔊":"volume des enceintes élevé|speaker high volume","🔈":"volume des enceintes faible|speaker low volume","🔉":"volume des enceintes moyen|speaker medium volume","🗣":"tête qui parle|speaking head","💬":"bulle de parole|speech balloon","🚤":"hors-bord|speedboat","🕷":"araignée|spider","🕸":"toile d’araignée|spider web","🗓":"calendrier à spirale|spiral calendar","🗒":"bloc-notes à spirale|spiral notepad","🐚":"coquille en spirale|spiral shell","🧽":"éponge|sponge","🥄":"cuillère|spoon","🚙":"véhicule utilitaire sport|sport utility vehicle","🏅":"médaille sportive|sports medal","🐳":"baleine soufflant par son évent|spouting whale","🦑":"calamar|squid","😝":"visage qui tire la langue les yeux plissés|squinting face with tongue","🏟":"stade|stadium","⭐":"étoile|star","🤩":"visage avec des étoiles à la place des yeux|star-struck","☪":"lune et étoile|star and crescent","✡":"étoile de david|star of David","🚉":"gare|station","🍜":"bol fumant|steaming bowl","🩺":"stéthoscope|stethoscope","⏹":"bouton stop|stop button","🛑":"stop|stop sign","⏱":"chronomètre|stopwatch","📏":"règle|straight ruler","🍓":"fraise|strawberry","🧑‍🎓":"étudiant (tous genres)|student","🎙":"micro de studio|studio microphone","🥙":"kebab|stuffed flatbread","☀":"soleil|sun","⛅":"soleil derrière les nuages|sun behind cloud","🌥":"soleil derrière un gros nuage|sun behind large cloud","🌦":"soleil derrière un nuage de pluie|sun behind rain cloud","🌤":"soleil derrière un petit nuage|sun behind small cloud","🌞":"soleil avec visage|sun with face","🌻":"tournesol|sunflower","🕶":"lunettes de soleil|sunglasses","🌅":"soleil levant|sunrise","🌄":"soleil levant derrière les montagnes|sunrise over mountains","🌇":"coucher de soleil|sunset","🦸":"super-héros|superhero","🦹":"super-vilain|supervillain","🍣":"sushi","🚟":"train suspendu|suspension railway","🦢":"cygne|swan","💦":"gouttes de sueur|sweat droplets","🕍":"synagogue","💉":"seringue|syringe","👕":"t-shirt","🌮":"taco","🥡":"boîte à emporter|takeout box","🫔":"tamal|tamale","🎋":"arbre à vœux|tanabata tree","🍊":"mandarine|tangerine","🚕":"taxi","🧑‍🏫":"personnel enseignant|teacher","🍵":"tasse|teacup without handle","🫖":"théière|teapot","📆":"éphéméride|tear-off calendar","🧑‍💻":"informaticien (tous genres)|technologist","🧸":"ours en peluche|teddy bear","☎":"téléphone|telephone","📞":"combiné téléphonique|telephone receiver","🔭":"télescope|telescope","📺":"téléviseur|television","🕥":"dix heures et demie|ten-thirty","🕙":"dix heures|ten o’clock","🎾":"tennis","⛺":"tente|tent","🧪":"tube à essai|test tube","🌡":"thermomètre|thermometer","🤔":"visage en pleine réflexion|thinking face","🩴":"tong|thong sandal","💭":"bulle de pensée|thought balloon","🧵":"bobine de fil|thread","🕞":"trois heures et demie|three-thirty","🕒":"trois heures|three o’clock","👎":"pouce vers le bas|thumbs down","👍":"pouce vers le haut|thumbs up","🎫":"billet|ticket","🐅":"tigre|tiger","🐯":"tête de tigre|tiger face","⏲":"horloge|timer clock","😫":"visage fatigué|tired face","🚽":"toilettes|toilet","🍅":"tomate|tomato","👅":"langue|tongue","🧰":"boîte à outils|toolbox","🦷":"dent|tooth","🪥":"brosse à dents|toothbrush","🎩":"haut de forme|top hat","🌪":"tornade|tornado","🖲":"boule de commande|trackball","🚜":"tracteur|tractor","™":"marque commerciale déposée|trade mark","🚆":"train","🚊":"tramway|tram","🚋":"wagon de tramway|tram car","🏳‍⚧":"drapeau transgenre|transgender flag","⚧":"symbole de la communauté transgenre|transgender symbol","🚩":"drapeau triangulaire|triangular flag","📐":"équerre|triangular ruler","🔱":"trident|trident emblem","🧌":"troll","🚎":"trolleybus","🏆":"trophée|trophy","🍹":"cocktail tropical|tropical drink","🐠":"poisson tropical|tropical fish","🎺":"trompette|trumpet","🌷":"tulipe|tulip","🥃":"verre tumbler|tumbler glass","🦃":"dindon|turkey","🐢":"tortue|turtle","🕧":"midi/minuit et demie|twelve-thirty","🕛":"midi/minuit|twelve o’clock","🐫":"chameau|two-hump camel","🕝":"deux heures et demie|two-thirty","💕":"deux cœurs|two hearts","🕑":"deux heures|two o’clock","☂":"parapluie ouvert|umbrella","⛱":"parasol sur le sol|umbrella on ground","☔":"parapluie avec gouttes de pluie|umbrella with rain drops","😒":"visage blasé|unamused face","🦄":"licorne|unicorn","🔓":"cadenas ouvert|unlocked","↕":"flèche haut bas|up-down arrow","↖":"flèche haut gauche|up-left arrow","↗":"flèche haut droite|up-right arrow","⬆":"flèche haut|up arrow","🙃":"tête à l’envers|upside-down face","🔼":"petit triangle haut|upwards button","🧛":"vampire","🚦":"feu tricolore vertical|vertical traffic light","📳":"mode vibreur|vibration mode","✌":"v de la victoire|victory hand","📹":"caméscope|video camera","🎮":"jeu vidéo|video game","📼":"cassette vidéo|videocassette","🎻":"violon|violin","🌋":"volcan|volcano","🏐":"volley-ball|volleyball","🖖":"salut vulcain|vulcan salute","🧇":"gaufre|waffle","🌘":"lune décroissante|waning crescent moon","🌖":"lune gibbeuse décroissante|waning gibbous moon","⚠":"symbole d’avertissement|warning","🗑":"corbeille à papiers|wastebasket","⌚":"montre|watch","🐃":"buffle|water buffalo","🚾":"wc|water closet","🔫":"pistolet à eau|water pistol","🌊":"vague|water wave","🍉":"pastèque|watermelon","👋":"signe de la main|waving hand","〰":"ligne ondulée|wavy dash","🌒":"lune croissante|waxing crescent moon","🌔":"lune gibbeuse croissante|waxing gibbous moon","🙀":"chat fatigué|weary cat","😩":"visage épuisé|weary face","💒":"mariage|wedding","🐋":"baleine|whale","🛞":"roue|wheel","☸":"roue du dharma|wheel of dharma","♿":"symbole accès handicapés|wheelchair symbol","🦯":"canne blanche|white cane","⚪":"disque blanc|white circle","❕":"point d’exclamation blanc|white exclamation mark","🏳":"drapeau blanc|white flag","💮":"fleur blanche|white flower","🦳":"cheveux blancs|white hair","🤍":"cœur blanc|white heart","⬜":"grand carré blanc|white large square","◽":"carré petit moyen blanc|white medium-small square","◻":"carré moyen blanc|white medium square","❔":"point d’interrogation blanc|white question mark","▫":"petit carré blanc|white small square","🔳":"carré blanc|white square button","🥀":"fleur fanée|wilted flower","🎐":"carillon éolien|wind chime","🌬":"vent avec visage|wind face","🪟":"fenêtre|window","🍷":"verre de vin|wine glass","🪽":"aile|wing","😉":"visage faisant un clin d’œil|winking face","😜":"visage qui tire la langue et fait un clin d’œil|winking face with tongue","🛜":"sans fil|wireless","🐺":"loup|wolf","👩":"femme|woman","👫":"femme et homme se tenant la main|woman and man holding hands","👩‍🎨":"artiste femme|woman artist","👩‍🚀":"astronaute femme|woman astronaut","👩‍🦲":"femme chauve|woman bald","🧔‍♀":"femme barbue|woman beard","🚴‍♀":"cycliste femme|woman biking","👱‍♀":"femme blonde|woman blond hair","⛹‍♀":"femme avec ballon|woman bouncing ball","🙇‍♀":"femme qui s’incline|woman bowing","🤸‍♀":"femme faisant la roue|woman cartwheeling","🧗‍♀":"femme qui grimpe|woman climbing","👷‍♀":"ouvrière du bâtiment|woman construction worker","👩‍🍳":"cuisinière|woman cook","👩‍🦱":"femme cheveux bouclés|woman curly hair","💃":"danseuse|woman dancing","🕵‍♀":"détective femme|woman detective","🧝‍♀":"elfe femme|woman elf","🤦‍♀":"femme avec la paume sur le visage|woman facepalming","👩‍🏭":"ouvrière|woman factory worker","🧚‍♀":"fée|woman fairy","👩‍🌾":"fermière|woman farmer","👩‍🍼":"femme allaitant un bébé|woman feeding baby","👩‍🚒":"pompier femme|woman firefighter","🙍‍♀":"femme fronçant les sourcils|woman frowning","🧞‍♀":"génie femme|woman genie","🙅‍♀":"femme faisant un geste d’interdiction|woman gesturing NO","🙆‍♀":"femme faisant un geste d’acceptation|woman gesturing OK","💇‍♀":"femme qui se fait couper les cheveux|woman getting haircut","💆‍♀":"femme qui se fait masser|woman getting massage","🏌‍♀":"golfeuse|woman golfing","💂‍♀":"garde femme|woman guard","👩‍⚕":"professionnelle de la santé|woman health worker","🧘‍♀":"femme dans la posture du lotus|woman in lotus position","👩‍🦽":"femme en fauteuil roulant manuel|woman in manual wheelchair","👩‍🦼":"femme en fauteuil motorisé|woman in motorized wheelchair","🧖‍♀":"femme au hammam|woman in steamy room","🤵‍♀":"femme en smoking|woman in tuxedo","👩‍⚖":"juge femme|woman judge","🤹‍♀":"jongleuse|woman juggling","🧎‍♀":"femme à genoux|woman kneeling","🏋‍♀":"femme haltérophile|woman lifting weights","🧙‍♀":"mage femme|woman mage","👩‍🔧":"mécanicienne|woman mechanic","🚵‍♀":"femme en vtt|woman mountain biking","👩‍💼":"employée de bureau|woman office worker","👩‍✈":"pilote femme|woman pilot","🤾‍♀":"handballeuse|woman playing handball","🤽‍♀":"joueuse de water-polo|woman playing water polo","👮‍♀":"policière|woman police officer","🙎‍♀":"femme qui boude|woman pouting","🙋‍♀":"femme qui lève la main|woman raising hand","👩‍🦰":"femme cheveux roux|woman red hair","🚣‍♀":"rameuse dans une barque|woman rowing boat","🏃‍♀":"femme qui court|woman running","👩‍🔬":"scientifique femme|woman scientist","🤷‍♀":"femme qui hausse les épaules|woman shrugging","👩‍🎤":"chanteuse|woman singer","🧍‍♀":"femme debout|woman standing","👩‍🎓":"étudiante|woman student","🦸‍♀":"super-héroïne|woman superhero","🦹‍♀":"super-vilain femme|woman supervillain","🏄‍♀":"surfeuse|woman surfing","🏊‍♀":"nageuse|woman swimming","👩‍🏫":"enseignante|woman teacher","👩‍💻":"informaticienne|woman technologist","💁‍♀":"femme paume vers le haut|woman tipping hand","🧛‍♀":"vampire femme|woman vampire","🚶‍♀":"femme qui marche|woman walking","👳‍♀":"femme en turban|woman wearing turban","👩‍🦳":"femme cheveux blancs|woman white hair","🧕":"femme avec foulard|woman with headscarf","👰‍♀":"femme avec voile|woman with veil","👩‍🦯":"femme avec canne blanche|woman with white cane","🧟‍♀":"zombie femme|woman zombie","👢":"botte de femme|woman’s boot","👚":"vêtements de femme|woman’s clothes","👒":"chapeau de femme|woman’s hat","👡":"sandale de femme|woman’s sandal","👭":"deux femmes se tenant la main|women holding hands","👯‍♀":"femmes avec des oreilles de lapin|women with bunny ears","🤼‍♀":"lutteuses|women wrestling","🚺":"symbole toilettes femmes|women’s room","🪵":"bois|wood","🥴":"visage éméché|woozy face","🗺":"carte du monde|world map","🪱":"lombric|worm","😟":"visage inquiet|worried face","🎁":"cadeau|wrapped gift","🔧":"clé à molette|wrench","✍":"main qui écrit|writing hand","🩻":"radiographie|x-ray","🧶":"fil|yarn","🥱":"visage bâillant|yawning face","🟡":"disque jaune|yellow circle","💛":"cœur jaune|yellow heart","🟨":"carré jaune|yellow square","💴":"billet en yens|yen banknote","☯":"yin yang","🪀":"yoyo|yo-yo","🤪":"tête de fou|zany face","🦓":"zèbre|zebra","🤐":"visage avec bouche fermeture éclair|zipper-mouth face","🧟":"zombie"};
+var FLAG_NAMES=null;
+function enorm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae')}
+function emoSearch(q,sets){
+  var toks=enorm(q).split(/\s+/).filter(Boolean);if(!toks.length)return null;
+  if(!FLAG_NAMES){FLAG_NAMES={};var dn=null;try{dn=new Intl.DisplayNames(['fr'],{type:'region'})}catch(x){}
+    ISO.forEach(function(c){var f=String.fromCodePoint(0x1F1E6+c.charCodeAt(0)-65,0x1F1E6+c.charCodeAt(1)-65),n='';try{if(dn)n=dn.of(c)||''}catch(x){}FLAG_NAMES[f]=enorm('drapeau '+n+' '+c)});
+    FLAG_NAMES['\u{1F3F4}']='drapeau noir';FLAG_NAMES['\u{1F3C1}']='drapeau a damier course';FLAG_NAMES['\u{1F6A9}']='drapeau triangulaire';FLAG_NAMES['\u{1F3F3}']='drapeau blanc';
+    EMO_NAMES_N={};Object.keys(EMO_NAMES).forEach(function(k){EMO_NAMES_N[k]=enorm(EMO_NAMES[k])})}
+  var seen={},out=[];
+  sets.forEach(function(t){t[1].forEach(function(x){
+    if(seen[x])return;seen[x]=1;
+    var k=x.replace(/\uFE0F/g,''),n=' '+((EMO_NAMES_N[k]||FLAG_NAMES[k]||'')+' '+(EMO_SYN[k]||'')).replace(/[|]/g,' ');
+    if(n.length<3)return;
+    for(var i=0;i<toks.length;i++)if(n.indexOf(' '+toks[i])<0)return;
+    out.push(x)})});
+  return out.slice(0,400);
+}
+var EMO_NAMES_N=null;
+var EMO_SYN={'🎭':'theatre masque masques comedie drame comedien scene piece spectacle','🎬':'cinema tournage clap film plateau','🎥':'camera cinema film tournage','📺':'television tele serie tv','🎙':'micro voix radio doublage enregistrement studio','🎧':'casque audio son voix enregistrement','🎤':'micro chant scene','🎓':'formation cours diplome conservatoire','📚':'livres cours lecture texte','✏':'ecriture crayon texte','🎨':'peinture art atelier','🎼':'musique partition','🎹':'piano musique','🎸':'guitare musique','💃':'danse danseuse','🎪':'cirque chapiteau','🏛':'theatre opera salle monument','🌟':'etoile vedette','📷':'photo appareil','🔦':'projecteur lumiere','💡':'lumiere idee eclairage','📝':'notes texte script','📜':'texte parchemin script','🎟':'billet place spectacle','🎫':'billet ticket','🪑':'chaise fauteuil','👗':'costume robe','🧵':'costume couture','🎞':'film pellicule cinema','📽':'projecteur film cinema','🎲':'jeu','🤹':'jonglage cirque','🧑‍🎤':'chanteur artiste'};
 var ISO='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
 function flagSet(){
   var dn=null;try{dn=new Intl.DisplayNames(['fr'],{type:'region'})}catch(x){}
@@ -1482,6 +1891,7 @@ function openEmoji(current,onPick){
   var sets=emojiSets(),el=document.createElement('div');
   el.id='emoji';el.className='sheet-wrap full emo';
   el.innerHTML='<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Choisir une icône"><div class="sheet-h"><h2>Choisir une icône</h2><button class="x" type="button" data-close aria-label="Fermer">×</button></div>'
+   +'<input type="text" inputmode="search" enterkeyhint="search" id="emo-q" class="emoq" placeholder="Rechercher un emoji (théâtre, chat, cœur, france…)" autocomplete="off" aria-label="Rechercher un emoji">'
    +'<div class="emotabs" role="tablist">'+sets.map(function(t,i){return '<button type="button" role="tab" data-et="'+i+'" aria-selected="'+(i===0)+'">'+esc(t[0])+'</button>'}).join('')+'</div>'
    +'<div class="emogrid" id="emo-grid"></div>'
    +'<div class="emofoot"><label>Un emoji de votre clavier<input type="text" id="emo-in" maxlength="12" placeholder="Tapez ou collez un emoji"></label><button type="button" class="btn ghost sm" data-ic="">Aucune icône</button></div></div>';
@@ -1489,13 +1899,23 @@ function openEmoji(current,onPick){
   navSync();
   function show(i){
     el.querySelectorAll('[data-et]').forEach(function(b){b.setAttribute('aria-selected',String(+b.dataset.et===i))});
-    $('#emo-grid',el).innerHTML=sets[i][1].map(function(x){return '<button type="button" class="eb" data-ic="'+x+'"'+(x===current?' aria-current="true"':'')+' aria-label="'+x+'">'+x+'</button>'}).join('');
+    grid(sets[i][1]);
+  }
+  function grid(list,msg){
+    $('#emo-grid',el).innerHTML=list.length?list.map(function(x){return '<button type="button" class="eb" data-ic="'+x+'"'+(x===current?' aria-current="true"':'')+' aria-label="'+x+'">'+x+'</button>'}).join(''):'<p class="muted emono">'+(msg||'')+'</p>';
     $('#emo-grid',el).scrollTop=0;
   }
+  var curTab=0;
   show(0);
+  $('#emo-q',el).addEventListener('input',function(){
+    var q=this.value.trim(),tabs=$('.emotabs',el);
+    if(!q){tabs.hidden=false;show(curTab);return}
+    tabs.hidden=true;
+    grid(emoSearch(q,sets)||[],'Aucun emoji ne correspond à « '+esc(q)+' ».');
+  });
   el.addEventListener('click',function(e){
     if(e.target.closest('[data-close]')){closeEmoji();return}
-    var t=e.target.closest('[data-et]');if(t){show(+t.dataset.et);return}
+    var t=e.target.closest('[data-et]');if(t){curTab=+t.dataset.et;show(curTab);return}
     var b=e.target.closest('[data-ic]');if(b){onPick(b.dataset.ic);closeEmoji()}
   });
   $('#emo-in',el).addEventListener('input',function(){
@@ -1588,7 +2008,7 @@ app.addEventListener('click',function(e){
   if(state.menu&&!(t&&(t.dataset.menu||t.dataset.pact||t.dataset.eact||t.dataset.gact))){state.menu=null;render()}
   if(!t)return;
   if(t.dataset.menu){var mid=t.dataset.menu;state.menu=state.menu===mid?null:mid;render();var mn=$('.menu',app);if(mn)mn.scrollIntoView({block:'nearest'});return}
-  if(t.dataset.gt){var gi=state.gclosed.indexOf(t.dataset.gt);if(gi>=0)state.gclosed.splice(gi,1);else state.gclosed.push(t.dataset.gt);render();return}
+  if(t.dataset.gt){var gi=state.gopen.indexOf(t.dataset.gt);if(gi>=0)state.gopen.splice(gi,1);else state.gopen.push(t.dataset.gt);render();return}
   if(t.dataset.gact){state.menu=null;render();if(t.dataset.gact==='rename')openGroupDialog(null,t.dataset.gid);else ungroup(t.dataset.gid);return}
   if(t.dataset.eact){var eid=t.dataset.eid;state.menu=null;render();if(t.dataset.eact==='edit')openEvent(eid);else if(t.dataset.eact==='dup')openEvent(null,null,null,eid);else confirmDeleteEvents([eid]);return}
   if(t.dataset.pact){var pid=t.dataset.pid;state.menu=null;render();if(t.dataset.pact==='edit')openProject(pid);else confirmDeleteProject(pid);return}
@@ -1609,6 +2029,7 @@ app.addEventListener('click',function(e){
   else if(a==='new-event-proj')openEvent(null,null,state.projView);
   else if(a==='new-project')openProject();
   else if(a==='detail-back'){state.detail=null;render();window.scrollTo(0,0)}
+  else if(a==='detail-proj'){state.detail=null;state.view='projets';state.projView=t.dataset.pid;state.sel=null;state.menu=null;resetPick();resetDel();render();window.scrollTo(0,0)}
   else if(a==='detail-edit')openEvent(state.detail);
   else if(a==='proj-edit')openProject(state.projView);
   else if(a==='detail-dup')openEvent(null,null,null,state.detail)
@@ -1630,6 +2051,21 @@ app.addEventListener('click',function(e){
   }
   else if(a==='file-open')openFile(t.dataset.fid);
   else if(a==='file-rm')removeFile(t.dataset.fid);
+  else if(a==='prof-edit')openProfEdit(t.dataset.k);
+  else if(a==='prof-copy')copyMeas();
+  else if(a==='sb-cfg')openSbCfg();
+  else if(a==='sb-enable'){if(Sb.cfg()){Sb.setMode('sync');location.reload()}else openSbCfg()}
+  else if(a==='sb-pw')openSbPw();
+  else if(a==='sb-forgot')doSbForgot();
+  else if(a==='sb-setpw')sbSetPassword(($('#sp-1')||{}).value||'',($('#sp-2')||{}).value||'',$('#sp-err'),function(){Store.setPw=false;render();flash('Mot de passe enregistré.')});
+  else if(a==='sb-login')doSbLogin();
+  else if(a==='sb-reload')location.reload();
+  else if(a==='sb-local'){Sb.setMode('local');location.reload()}
+  else if(a==='sb-logout')Sb.logout();
+  else if(a==='sb-push')Sb.pushLocal().then(function(n){flash(n+' élément'+(n>1?'s':'')+' envoyé'+(n>1?'s':'')+' vers votre compte.')}).catch(function(e){flash('Envoi impossible : '+((e&&e.message)||'erreur'))});
+  else if(a==='mail-new')openMailEdit(null);
+  else if(a==='mail-edit')openMailEdit(t.dataset.mid);
+  else if(a==='mail-use')openMailSend(t.dataset.mid);
   else if(a==='back'){state.projView=null;state.sel=null;resetPick();resetDel();render();window.scrollTo(0,0)}
   else if(a==='del-on'){state.delMode=true;state.delPicks=[];render()}
   else if(a==='del-off'){resetDel();render()}
@@ -1646,6 +2082,10 @@ app.addEventListener('click',function(e){
   else if(a==='clear-demo')clearDemo();
   else if(a==='prev'||a==='next'){var q=state.cursor.split('-').map(Number),d=new Date(q[0],q[1]-1+(a==='next'?1:-1),1);state.cursor=d.getFullYear()+'-'+pad(d.getMonth()+1);state.sel=null;render()}
   else if(a==='export')doExport();
+  else if(a==='backup')doBackup();
+  else if(a==='imp-merge')applyImport(false);
+  else if(a==='imp-replace')applyImport(true);
+  else if(a==='imp-cancel'){state.imp=null;render()}
 });
 /* ---------- appui long et glissé sur le calendrier d'un projet ---------- */
 function dayRange(a,b){var lo=a<b?a:b,hi=a<b?b:a,out=[],d=lo,guard=0;while(d<=hi&&guard++<62){out.push(d);d=addDays(d,1)}return out}
@@ -1692,6 +2132,7 @@ app.addEventListener('change',function(e){
   if(e.target.id==='showPast'){state.showPast=e.target.checked;render()}
   else if(e.target.id==='projPast'){state.projPast=e.target.checked;render()}
   else if(e.target.id==='x-opt'){state.incExport=e.target.checked;render()}
+  else if(e.target.id==='b-file'){var f=e.target.files&&e.target.files[0];e.target.value='';readBackup(f)}
 });
 
 var dnTimer=null;
@@ -1738,12 +2179,14 @@ function saveNotes(){
 app.addEventListener('input',function(e){if(e.target.dataset&&e.target.dataset.dn){var sv2=document.getElementById('dn-saved');if(sv2)sv2.textContent='';clearTimeout(dnTimer);dnTimer=setTimeout(saveDayNotes,700)}
   if(e.target.id==='d-notes'){var sv=document.getElementById('d-saved');if(sv)sv.textContent='';clearTimeout(noteTimer);noteTimer=setTimeout(saveNotes,700)}});
 app.addEventListener('focusout',function(e){if(e.target.id==='d-notes')saveNotes();if(e.target.dataset&&e.target.dataset.dn)saveDayNotes()});
-app.addEventListener('change',function(e){if(e.target.id==='d-file'){var l=Array.prototype.slice.call(e.target.files||[]);e.target.value='';addFiles(l)}});
+app.addEventListener('change',function(e){if(e.target.id==='p-file'){var l2=Array.prototype.slice.call(e.target.files||[]);e.target.value='';addProfFiles(l2)}if(e.target.id==='d-file'){var l=Array.prototype.slice.call(e.target.files||[]);e.target.value='';addFiles(l)}});
 window.addEventListener('pagehide',function(){saveNotes();saveDayNotes()});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='sb-pw')doSbLogin()});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='sp-2')sbSetPassword(($('#sp-1')||{}).value||'',($('#sp-2')||{}).value||'',$('#sp-err'),function(){Store.setPw=false;render();flash('Mot de passe enregistré.')})});
 /* ---------- démarrage ---------- */
 Files.init();
 render();
-setTimeout(function(){if(!loaded()){state.slow=true;render()}},10000);
+setTimeout(function(){if(!loaded()&&!Store.needLogin){state.slow=true;render()}},10000);
 Store.init().then(function(){
   Store.listen({
     events:function(a){state.events=a.map(normEvent);state.got.e=true;refresh()},
