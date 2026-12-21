@@ -440,7 +440,7 @@ var Store={kind:'local',db:null,uid:null,mem:{events:[],projects:[],settings:{}}
 
 
 /* ---------- synchro Supabase (version hors Claude) ---------- */
-var SB_DEFAULT={url:'',key:''};
+var SB_DEFAULT={url:'https://slfsiknxjlhqsxpijvwr.supabase.co',key:'sb_publishable_gDSUbA6AlFs_fJoUphO7BA_LrAgVQsj'};
 var BOOT_LINK=(/[#&]type=(invite|recovery)\b/.exec(location.hash)||[])[1]||'';
 var BOOT_LINKERR=/[#&]error(_code)?=/.test(location.hash)&&/otp_expired|access_denied/.test(location.hash);
 var Sb={cli:null,uid:null,email:'',last:'1970-01-01T00:00:00Z',m:{events:{},projects:{},settings:null},pending:0,timer:null,hooked:false,
@@ -1618,7 +1618,7 @@ function buildIcs(list){
 }
 
 /* ---------- Google Agenda : synchro directe (version hors Claude) ---------- */
-var GCAL_CLIENT_ID='';
+var GCAL_CLIENT_ID='403542442919-4qrjp73ca0jhe3kbgtc0727lun2bg1s8.apps.googleusercontent.com';
 var GCAL_SCOPE='https://www.googleapis.com/auth/calendar.app.created';
 var Gc={tok:null,exp:0,t:null,busy:false,msg:'',last:null,
   avail:function(){return Sb.avail()&&!!GCAL_CLIENT_ID},
