@@ -440,7 +440,7 @@ var Store={kind:'local',db:null,uid:null,mem:{events:[],projects:[],settings:{}}
 
 
 /* ---------- synchro Supabase (version hors Claude) ---------- */
-var SB_DEFAULT={url:'https://slfsiknxjlhqsxpijvwr.supabase.co',key:'sb_publishable_gDSUbA6AlFs_fJoUphO7BA_LrAgVQsj'};
+var SB_DEFAULT={url:'',key:''};
 var BOOT_LINK=(/[#&]type=(invite|recovery)\b/.exec(location.hash)||[])[1]||'';
 var BOOT_LINKERR=/[#&]error(_code)?=/.test(location.hash)&&/otp_expired|access_denied/.test(location.hash);
 var Sb={cli:null,uid:null,email:'',last:'1970-01-01T00:00:00Z',m:{events:{},projects:{},settings:null},pending:0,timer:null,hooked:false,
@@ -553,7 +553,7 @@ function doSbForgot(){
   Sb.cli.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname}).then(function(r){var el=$('#sb-err');if(el)el.textContent=r.error?(r.error.message||'Envoi impossible.'):'Si ce compte existe, un email vient d\'être envoyé. Ouvrez le lien depuis cet appareil.'});
 }
 function viewSbLogin(){
-  if(Store.cfgErr)return '<section class="card"><h2>Synchronisation</h2><p class="err">'+esc(Store.cfgErr)+'</p><div class="row"><button class="btn" type="button" data-act="sb-reload">Réessayer</button><button class="btn ghost" type="button" data-act="sb-cfg">Réglages</button><button class="btn ghost" type="button" data-act="sb-local">Mode local</button></div></section>';
+  if(Store.cfgErr)return '<section class="card"><h2>Synchronisation</h2><p class="err">'+esc(Store.cfgErr)+'</p>'+(/permission denied/i.test(Store.cfgErr)?'<p class="hint">La base refuse l\'accès : il manque probablement une autorisation côté Supabase (voir les explications données avec cette version).</p>':'')+'<div class="row"><button class="btn" type="button" data-act="sb-reload">Réessayer</button>'+(Sb.uid?'<button class="btn ghost" type="button" data-act="sb-logout">Se déconnecter</button>':'')+'<button class="btn ghost" type="button" data-act="sb-cfg">Réglages</button><button class="btn ghost" type="button" data-act="sb-local">Mode local</button></div></section>';
   return '<section class="card"><h2>Connexion</h2><p class="muted">Connectez-vous pour retrouver vos données sur cet appareil.</p><div class="stack"><label>Email<input type="text" id="sb-em" inputmode="email" autocomplete="username" autocapitalize="none"></label><label>Mot de passe<input type="password" id="sb-pw" autocomplete="current-password"></label><p class="err" id="sb-err">'+esc(Store.linkMsg||'')+'</p><div class="row"><button class="btn" type="button" data-act="sb-login">Se connecter</button><button class="btn ghost" type="button" data-act="sb-local">Mode local</button></div><button class="btn ghost sm" type="button" data-act="sb-forgot" style="align-self:flex-start">Mot de passe oublié</button></div></section>';
 }
 function doSbLogin(){
@@ -1581,7 +1581,7 @@ function viewBackup(){
 }
 function viewExport(){
   var n=state.events.filter(function(e){return state.incExport||e.status==='confirme'}).length;
-  return viewSync()+'<section class="card"><h2>Vers Google Agenda</h2><p class="muted">Cette page ne peut pas se connecter à votre agenda. Elle produit un fichier .ics que Google Agenda sait importer, avec une date par événement.</p><label class="chk" style="margin-top:12px"><input type="checkbox" id="x-opt"'+(state.incExport?' checked':'')+'> Inclure les options et dates à confirmer (marquées « Option » dans le titre)</label><div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="export">Télécharger le fichier ('+n+' date'+(n>1?'s':'')+')</button></div><p class="err" id="x-msg"></p><textarea id="x-text" readonly hidden aria-label="Contenu du fichier .ics"></textarea></section><section class="card"><h3>Importer dans Google Agenda</h3><div class="stack"><p class="muted" style="margin:0">1. Sur ordinateur, ouvrez Google Agenda, puis Paramètres, Importer et exporter.</p><p class="muted" style="margin:0">2. Choisissez le fichier et l\'agenda de destination.</p><p class="muted" style="margin:0">3. Après une modification ici, exportez de nouveau : chaque date garde le même identifiant, ce qui permet en général de la mettre à jour sans doublon.</p></div></section>'+viewBackup();
+  return viewSync()+viewGcal()+'<section class="card"><h2>'+(Gc.avail()?'Fichier .ics (Google Agenda)':'Vers Google Agenda')+'</h2><p class="muted">Cette page ne peut pas se connecter à votre agenda. Elle produit un fichier .ics que Google Agenda sait importer, avec une date par événement.</p><label class="chk" style="margin-top:12px"><input type="checkbox" id="x-opt"'+(state.incExport?' checked':'')+'> Inclure les options et dates à confirmer (marquées « Option » dans le titre)</label><div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="export">Télécharger le fichier ('+n+' date'+(n>1?'s':'')+')</button></div><p class="err" id="x-msg"></p><textarea id="x-text" readonly hidden aria-label="Contenu du fichier .ics"></textarea></section><section class="card"><h3>Importer dans Google Agenda</h3><div class="stack"><p class="muted" style="margin:0">1. Sur ordinateur, ouvrez Google Agenda, puis Paramètres, Importer et exporter.</p><p class="muted" style="margin:0">2. Choisissez le fichier et l\'agenda de destination.</p><p class="muted" style="margin:0">3. Après une modification ici, exportez de nouveau : chaque date garde le même identifiant, ce qui permet en général de la mettre à jour sans doublon.</p></div></section>'+viewBackup();
 }
 function icsEscape(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
 function fold(line){var out=[],i=0;while(line.length-i>72){out.push(line.slice(i,i+72));i+=72}out.push(line.slice(i));return out.join('\r\n ')}
@@ -1615,6 +1615,124 @@ function buildIcs(list){
   });
   L.push('END:VCALENDAR');
   return L.map(fold).join('\r\n')+'\r\n';
+}
+
+/* ---------- Google Agenda : synchro directe (version hors Claude) ---------- */
+var GCAL_CLIENT_ID='';
+var GCAL_SCOPE='https://www.googleapis.com/auth/calendar.app.created';
+var Gc={tok:null,exp:0,t:null,busy:false,msg:'',last:null,
+  avail:function(){return Sb.avail()&&!!GCAL_CLIENT_ID},
+  valid:function(){return !!Gc.tok&&Date.now()<Gc.exp},
+  conf:function(){return state.settings.gcal||{}},
+  set:function(p){state.settings=Object.assign({},state.settings,{gcal:Object.assign({},state.settings.gcal||{},p)});saveSettingsSoon()},
+  say:function(t){Gc.msg=t;var el=document.getElementById('gc-msg');if(el)el.textContent=t},
+  gis:function(){return new Promise(function(res,rej){
+    if(window.google&&google.accounts&&google.accounts.oauth2)return res();
+    var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=function(){res()};sc.onerror=function(){rej(new Error('Google est inaccessible (connexion ?).'))};document.head.appendChild(sc);
+  })},
+  token:function(){return Gc.gis().then(function(){return new Promise(function(res,rej){
+    var tc=google.accounts.oauth2.initTokenClient({client_id:GCAL_CLIENT_ID,scope:GCAL_SCOPE,
+      callback:function(r){if(r.error)return rej(new Error(r.error_description||r.error));Gc.tok=r.access_token;Gc.exp=Date.now()+Math.max(60,(+r.expires_in||3600)-120)*1000;res(r.access_token)},
+      error_callback:function(e){rej(new Error(e&&e.type==='popup_closed'?'Fenêtre Google fermée avant la fin.':'Autorisation Google refusée ou bloquée (fenêtre bloquée ?).'))}});
+    tc.requestAccessToken({prompt:''});
+  })})},
+  api:function(path,method,body,tries){
+    tries=tries||0;
+    return fetch('https://www.googleapis.com/calendar/v3'+path,{method:method||'GET',headers:{'Authorization':'Bearer '+Gc.tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){
+      if(r.status===204)return null;
+      if(r.status===401){Gc.tok=null;throw new Error('Autorisation Google expirée : cliquez sur « Synchroniser maintenant ».')}
+      return r.json().catch(function(){return {}}).then(function(j){
+        if(!r.ok){
+          var rs=j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason;
+          if((r.status===429||(r.status===403&&/ateLimit/i.test(rs||'')))&&tries<3)return new Promise(function(x){setTimeout(x,1500*(tries+1))}).then(function(){return Gc.api(path,method,body,tries+1)});
+          var er=new Error((j.error&&j.error.message)||('Erreur Google '+r.status));er.status=r.status;throw er;
+        }
+        return j;
+      });
+    });
+  },
+  cal:function(){
+    var c=Gc.conf();
+    var create=function(){return Gc.api('/calendars','POST',{summary:'Planning intermittent',timeZone:'Europe/Paris'}).then(function(j){Gc.set({calId:j.id});return j.id})};
+    if(!c.calId)return create();
+    return Gc.api('/calendars/'+encodeURIComponent(c.calId)).then(function(){return c.calId},function(e){if(e.status===404||e.status===410)return create();throw e});
+  },
+  sync:function(){
+    if(Gc.busy)return Promise.resolve();
+    if(!Gc.valid())return Promise.reject(new Error('Autorisation Google à renouveler.'));
+    Gc.busy=true;Gc.say('Synchronisation…');
+    var want={},cid,stats={add:0,upd:0,del:0};
+    var list=state.events.filter(function(e){return Gc.conf().opts!==false||e.status==='confirme'});
+    gcalItems(list).forEach(function(it){want[it.id]=it.body});
+    return Gc.cal().then(function(id){
+      cid=id;
+      var have={},tok='';
+      var page=function(){
+        return Gc.api('/calendars/'+encodeURIComponent(cid)+'/events?maxResults=2500&showDeleted=false&privateExtendedProperty=pc%3D1'+(tok?'&pageToken='+encodeURIComponent(tok):'')).then(function(j){
+          (j.items||[]).forEach(function(x){have[x.id]=(x.extendedProperties&&x.extendedProperties.private&&x.extendedProperties.private.h)||''});
+          if(j.nextPageToken){tok=j.nextPageToken;return page()}
+        });
+      };
+      return page().then(function(){
+        var tasks=[],base='/calendars/'+encodeURIComponent(cid)+'/events';
+        Object.keys(want).forEach(function(id){
+          var b=want[id],h=b.extendedProperties.private.h;
+          if(!(id in have))tasks.push(function(){return Gc.api(base,'POST',b).then(function(){stats.add++},function(e){if(e.status===409)return Gc.api(base+'/'+id,'PUT',b).then(function(){stats.add++});throw e})});
+          else if(have[id]!==h)tasks.push(function(){return Gc.api(base+'/'+id,'PUT',b).then(function(){stats.upd++})});
+        });
+        Object.keys(have).forEach(function(id){if(!(id in want))tasks.push(function(){return Gc.api(base+'/'+id,'DELETE').then(function(){stats.del++},function(e){if(e.status!==404&&e.status!==410)throw e})})});
+        var i=0,worker=function(){if(i>=tasks.length)return Promise.resolve();var t=tasks[i++];return t().then(worker)};
+        return Promise.all([worker(),worker(),worker(),worker()]);
+      });
+    }).then(function(){
+      Gc.busy=false;Gc.last=new Date();
+      Gc.say('Agenda à jour à '+Gc.last.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+' : '+stats.add+' ajouté'+(stats.add>1?'s':'')+', '+stats.upd+' modifié'+(stats.upd>1?'s':'')+', '+stats.del+' supprimé'+(stats.del>1?'s':'')+'.');
+    },function(e){Gc.busy=false;Gc.say(e.message||'Synchronisation impossible.');throw e});
+  },
+  auto:function(){
+    var c=Gc.conf();
+    if(!Gc.avail()||!c.on||!Gc.valid())return;
+    clearTimeout(Gc.t);Gc.t=setTimeout(function(){Gc.sync().catch(function(){})},5000);
+  },
+  connect:function(renew){
+    Gc.say('Ouverture de Google…');
+    return Gc.token().then(function(){return Gc.cal()}).then(function(){if(!renew)Gc.set({on:true});return Gc.sync()}).catch(function(e){Gc.say(e.message||'Connexion impossible.')});
+  },
+  off:function(){try{if(Gc.tok&&window.google)google.accounts.oauth2.revoke(Gc.tok)}catch(x){}Gc.tok=null;Gc.exp=0;Gc.set({on:false});Gc.say('')}
+};
+function ghex(s){return Array.prototype.map.call(new TextEncoder().encode(s),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
+function ghash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}
+function gcalItems(list){
+  var out=[];
+  list.forEach(function(e){
+    var p=state.projects.find(function(x){return x.id===e.projectId});
+    var tt=evTotals(e),range=e.end&&e.end>e.start;
+    var desc=[typeLabel(e.type,range),p?'Projet : '+p.name:'',(tt.c?nf(tt.c,0)+' cachet(s)':''),(tt.h?nf(tt.h)+' h':''),e.notes||''].filter(Boolean).join('\n');
+    var st=e.status==='confirme'?'confirmed':'tentative';
+    var b={summary:(e.status==='confirme'?'':'['+(STATUS[e.status]||'')+'] ')+e.title,status:st};
+    if(e.place)b.location=e.place;
+    if(desc)b.description=desc;
+    if(e.t1){
+      var endDate=e.start,t2=e.t2;
+      if(!t2){var d=new Date(parse(e.start).getTime());var a=e.t1.split(':');d.setHours(+a[0]+1,+a[1]);t2=pad(d.getHours())+':'+pad(d.getMinutes());if(d.getHours()<+a[0])endDate=addDays(e.start,1)}
+      else if(t2<e.t1)endDate=addDays(e.start,1);
+      b.start={dateTime:e.start+'T'+e.t1+':00',timeZone:'Europe/Paris'};b.end={dateTime:endDate+'T'+t2+':00',timeZone:'Europe/Paris'};
+      if(range)b.recurrence=['RRULE:FREQ=DAILY;COUNT='+(Math.round((parse(e.end)-parse(e.start))/86400000)+1)];
+    }else{b.start={date:e.start};b.end={date:addDays(endOf(e),1)}}
+    out.push({id:ghex(e.id+'.main'),body:b});
+    [['dep',+e.dep>0?addDays(e.start,-(+e.dep)):'','Arrivée'],['ret',+e.ret>0?addDays(endOf(e),+e.ret):'','Retour']].forEach(function(x){
+      if(!x[1])return;
+      out.push({id:ghex(e.id+'.'+x[0]),body:{summary:x[2]+' · '+e.title,description:x[2]+' pour : '+e.title+(p?' ('+p.name+')':''),status:st,transparency:'transparent',start:{date:x[1]},end:{date:addDays(x[1],1)}}});
+    });
+  });
+  out.forEach(function(it){it.body.extendedProperties={private:{pc:'1',h:ghash(JSON.stringify(it.body))}}});
+  return out;
+}
+function viewGcal(){
+  if(!Gc.avail())return '';
+  var c=Gc.conf();
+  if(!c.on)return '<section class="card"><h2>Google Agenda en direct</h2><p class="muted">Envoie automatiquement vos dates dans un agenda Google dédié, « Planning intermittent », sans passer par un fichier. Vos autres agendas ne sont pas touchés.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-act="gc-connect">Connecter Google Agenda</button></div><p class="err" id="gc-msg">'+esc(Gc.msg)+'</p></section>';
+  return '<section class="card"><h2>Google Agenda en direct</h2><p class="muted">Connecté à l\'agenda « Planning intermittent ». Les ajouts, modifications et suppressions de vos dates y sont envoyés.</p><label class="chk" style="margin-top:10px"><input type="checkbox" id="gc-opt"'+(c.opts!==false?' checked':'')+'> Inclure les options et dates à confirmer</label><div class="row" style="margin-top:10px"><button class="btn" type="button" data-act="gc-sync">Synchroniser maintenant</button><button class="btn ghost" type="button" data-act="gc-off">Déconnecter</button></div><p class="hint" id="gc-msg">'+esc(Gc.msg||(Gc.valid()?'':'Autorisation Google à renouveler : touchez « Synchroniser maintenant ».'))+'</p><p class="hint">Les changements faits à la main dans Google Agenda sur ces événements sont écrasés à la synchro suivante. L\'autorisation Google dure environ une heure.</p></section>';
 }
 function saveFile(name,text,mime,onFail){
   var viaA=function(){var u=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)};
@@ -2054,6 +2172,9 @@ app.addEventListener('click',function(e){
   else if(a==='prof-edit')openProfEdit(t.dataset.k);
   else if(a==='prof-copy')copyMeas();
   else if(a==='sb-cfg')openSbCfg();
+  else if(a==='gc-connect')Gc.connect(false);
+  else if(a==='gc-sync'){if(Gc.valid())Gc.sync().catch(function(){});else Gc.connect(true)}
+  else if(a==='gc-off'){Gc.off();render()}
   else if(a==='sb-enable'){if(Sb.cfg()){Sb.setMode('sync');location.reload()}else openSbCfg()}
   else if(a==='sb-pw')openSbPw();
   else if(a==='sb-forgot')doSbForgot();
@@ -2132,6 +2253,7 @@ app.addEventListener('change',function(e){
   if(e.target.id==='showPast'){state.showPast=e.target.checked;render()}
   else if(e.target.id==='projPast'){state.projPast=e.target.checked;render()}
   else if(e.target.id==='x-opt'){state.incExport=e.target.checked;render()}
+  else if(e.target.id==='gc-opt'){Gc.set({opts:e.target.checked});if(Gc.valid())Gc.sync().catch(function(){})}
   else if(e.target.id==='b-file'){var f=e.target.files&&e.target.files[0];e.target.value='';readBackup(f)}
 });
 
@@ -2189,7 +2311,7 @@ render();
 setTimeout(function(){if(!loaded()&&!Store.needLogin){state.slow=true;render()}},10000);
 Store.init().then(function(){
   Store.listen({
-    events:function(a){state.events=a.map(normEvent);state.got.e=true;refresh()},
+    events:function(a){state.events=a.map(normEvent);state.got.e=true;refresh();Gc.auto()},
     projects:function(a){state.projects=a.map(normProject);state.got.p=true;refresh()},
     settings:function(o){if(settingsTimer===null)state.settings=o||{};state.got.s=true;refresh()},
     err:function(){refresh()}
