@@ -2310,6 +2310,7 @@ Files.init();
 render();
 setTimeout(function(){if(!loaded()&&!Store.needLogin){state.slow=true;render()}},10000);
 Store.init().then(function(){
+  if(Store.needLogin||Store.setPw)render();
   Store.listen({
     events:function(a){state.events=a.map(normEvent);state.got.e=true;refresh();Gc.auto()},
     projects:function(a){state.projects=a.map(normProject);state.got.p=true;refresh()},
