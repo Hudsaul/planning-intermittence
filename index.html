@@ -49,7 +49,7 @@ header.top .date::first-letter{text-transform:uppercase}
 
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
   padding:6px max(16px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 nav.tabs button{background:none;border:0;border-radius:10px;padding:10px 2px;font-size:13px;font-weight:500;color:var(--muted)}
 nav.tabs button[aria-current="page"]{background:var(--accent-soft);color:var(--fg);font-weight:600}
 
@@ -317,6 +317,13 @@ tr.now td{font-weight:600}
 .gcv:not(.open){transform:rotate(-90deg)}
 .gh>.kebab{position:absolute;top:4px;right:2px}
 .gh .menu{right:4px;top:46px}
+.ib{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font:italic 700 13px/1 var(--font-d);padding:0}
+.ib.on{background:var(--accent-soft);color:var(--fg);border-color:var(--accent)}
+.ph h3{margin:0}
+.ph .row{flex-wrap:nowrap}
+.sep{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.pop{position:fixed;z-index:60;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px 34px 12px 14px;box-shadow:0 8px 24px rgba(10,10,30,.28);font-size:13px;line-height:1.5}
+.pop .pclose{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px;line-height:1}
 .prow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .prow:last-child{border-bottom:0}
 .prow span{color:var(--muted);flex:none}
@@ -337,7 +344,6 @@ tr.now td{font-weight:600}
   <button data-v="planning" type="button">Planning</button>
   <button data-v="projets" type="button">Projets</button>
   <button data-v="droits" type="button">Droits</button>
-  <button data-v="export" type="button">Agenda</button>
   <button data-v="profil" type="button">Profil</button>
 </div></nav>
 
@@ -377,10 +383,35 @@ function psort(keys){return PPOOL.map(function(x){return x[0]}).filter(function(
 var PICONS=['🎭','🎬','🎥','📺','🎙️','🎧','🎤','🎓','📚','✏️','🎨','🎼','🎹','🎸','💃','🎪','🏛️','🌟','🔥','❤️','🌍','✈️','🚂','📷'];
 var PSTAT={prospect:'Piste',encours:'En cours',termine:'Terminé'};
 
-var state={events:[],projects:[],settings:{},got:{e:false,p:false,s:false},view:'planning',mode:'list',showPast:false,
+var state={info:{},events:[],projects:[],settings:{},got:{e:false,p:false,s:false},view:'planning',mode:'list',showPast:false,
   cursor:today().slice(0,7),sel:null,slow:false,err:'',incExport:true,sim:{n:5,date:addDays(today(),14)},projView:null,projPast:true,menu:null,multi:false,picks:[],flash:'',undo:null,delMode:false,delPicks:[],visibleIds:[]};
 
 /* ---------- stockage : db privé par personne, sinon localStorage ---------- */
+var INFO={};
+function infoBtn(k){return '<button class="ib" type="button" data-info="'+k+'" aria-label="Informations" aria-haspopup="dialog">i</button>'}
+function infoTxt(k,html){INFO[k]=html;return ''}
+function closeInfo(){var p=document.getElementById('infopop');if(p)p.remove()}
+function showInfo(btn,k){
+  var old=document.getElementById('infopop');
+  if(old){var same=old.dataset.k===k;old.remove();if(same)return}
+  if(!INFO[k])return;
+  var p=document.createElement('div');p.id='infopop';p.className='pop';p.dataset.k=k;p.setAttribute('role','dialog');p.setAttribute('aria-label','Informations');
+  p.innerHTML='<button class="pclose" type="button" aria-label="Fermer">×</button>'+INFO[k];
+  document.body.appendChild(p);
+  var r=btn.getBoundingClientRect(),w=Math.min(320,window.innerWidth-24);
+  p.style.width=w+'px';
+  p.style.left=Math.max(12,Math.min(r.right-w,window.innerWidth-w-12))+'px';
+  var h=p.offsetHeight,top=r.bottom+8;
+  if(top+h>window.innerHeight-80&&r.top-h-8>8)top=r.top-h-8;
+  p.style.top=Math.max(8,top)+'px';
+}
+document.addEventListener('click',function(e){
+  var p=document.getElementById('infopop');if(!p)return;
+  if(e.target.closest('.pclose')){p.remove();return}
+  if(!e.target.closest('#infopop')&&!e.target.closest('[data-info]'))p.remove();
+},true);
+window.addEventListener('scroll',closeInfo,{passive:true});
+window.addEventListener('resize',closeInfo);
 var Store={kind:'local',db:null,uid:null,mem:{events:[],projects:[],settings:{}},cbs:null,
   init:function(){
     var self=this;
@@ -564,11 +595,14 @@ function doSbLogin(){
 }
 function viewSync(){
   if(!Sb.avail())return '';
+  var head='<div class="ph"><h2>Synchronisation</h2>'+infoBtn('sy')+'</div>';
   if(Store.kind==='sb'&&Sb.uid){
     var ld=Sb.localData(),n=ld.events.length+ld.projects.length;
-    return '<section class="card"><h2>Synchronisation</h2><p class="muted">Mode synchro. Connecté : <b>'+esc(Sb.email)+'</b>. Vos données sont enregistrées dans votre compte et retrouvées sur vos autres appareils (mise à jour toutes les 45 secondes, ou à l\'ouverture de l\'appli).</p><div class="row" style="margin-top:10px">'+(n?'<button class="btn" type="button" data-act="sb-push">Envoyer mes données locales ('+n+')</button>':'')+'<button class="btn ghost" type="button" data-act="sb-pw">Changer mon mot de passe</button><button class="btn ghost" type="button" data-act="sb-logout">Se déconnecter</button><button class="btn ghost" type="button" data-act="sb-local">Revenir au mode local</button></div><p class="hint">Les fichiers joints en mode local restent sur l\'appareil où ils ont été ajoutés. Un enregistrement demande une connexion Internet.</p></section>';
+    return '<section class="card">'+head+'<p class="muted" style="margin:0">Connecté : <b>'+esc(Sb.email)+'</b></p>'
+      +infoTxt('sy','Vos données sont enregistrées dans votre compte et retrouvées sur vos autres appareils (mise à jour toutes les 45 secondes, ou à l\'ouverture de l\'appli). Les fichiers joints en mode local restent sur l\'appareil où ils ont été ajoutés. Un enregistrement demande une connexion Internet.')
+      +'<div class="row" style="margin-top:10px">'+(n?'<button class="btn sm" type="button" data-act="sb-push">Envoyer mes données locales ('+n+')</button>':'')+'<button class="btn ghost sm" type="button" data-act="sb-pw">Mot de passe</button><button class="btn ghost sm" type="button" data-act="sb-logout">Se déconnecter</button><button class="btn ghost sm" type="button" data-act="sb-local">Mode local</button></div></section>';
   }
-  return '<section class="card"><h2>Synchronisation</h2><p class="muted">Mode local : les données restent sur cet appareil. Le mode synchro les enregistre dans votre compte pour les retrouver sur tous vos appareils.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-act="sb-enable">Activer la synchro</button></div></section>';
+  return '<section class="card">'+head+'<p class="muted" style="margin:0">Mode local : données sur cet appareil.</p>'+infoTxt('sy','Le mode synchro enregistre vos données dans votre compte pour les retrouver sur tous vos appareils.')+'<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-act="sb-enable">Activer la synchro</button></div></section>';
 }
 function openSbCfg(){
   var c=Sb.cfg()||{url:'',key:''};
@@ -740,6 +774,13 @@ window.addEventListener('hashchange',function(){
     for(var j=nav.layers.length-1;j>=0;j--)if(nav.layers[j].h===h){idx=j;break}
     if(idx<0)return;
   }
+  var sh0=$('#sheet');
+  if(sh0&&sh0._dirty&&sh0._dirty()&&nav.layers.slice(idx+1).some(function(l){return l.k==='feuille'})){
+    var topH=nav.layers[nav.layers.length-1].h;
+    nav.skip++;clearTimeout(nav.t);nav.t=setTimeout(function(){nav.skip=0},800);
+    try{location.hash=topH}catch(x){}
+    tryCloseSheet(true);return;
+  }
   var gone=nav.layers.splice(idx+1);
   for(var q=gone.length-1;q>=0;q--)applyPop(gone[q].k);
   render();
@@ -751,7 +792,7 @@ function refresh(){
   if(!loaded()){render();return}
   if(state.detail){var dv=state.events.find(function(x){return x.id===state.detail});if(dv&&state.dsig===dsig(dv)&&state.dproj===state.projects.length)return}
   if(inField()&&state.view==='droits'){renderDroitsOut();return}
-  if(inField()&&state.view==='export')return;
+  if(inField()&&state.view==='profil')return;
   if(inField()&&state.detail)return;
   render();
 }
@@ -778,8 +819,7 @@ function render(){
   if(state.view==='planning')body=viewPlanning();
   else if(state.view==='projets')body=state.projView?viewProjetDetail():viewProjets();
   else if(state.view==='droits'){app.innerHTML=pre+viewDroits();bindDroits();renderDroitsOut();return}
-  else if(state.view==='profil')body=viewProfil();
-  else body=viewExport();
+  else body=viewProfil();
   app.innerHTML=pre+body;
 }
 
@@ -901,12 +941,12 @@ function viewProfil(){
   var md=P.mdate?parse(P.mdate).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
   return '<section class="card"><div class="ph"><h2>Mensurations</h2><div class="row"><button class="btn ghost sm" type="button" data-act="prof-copy">Copier</button><button class="btn ghost sm" type="button" data-act="prof-edit" data-k="meas">Modifier</button></div></div>'+rows(P.meas)+(md?'<p class="hint">Mises à jour le '+esc(md)+'.</p>':'')+'</section>'
    +'<section class="card"><div class="ph"><h2>Infos et contacts</h2><button class="btn ghost sm" type="button" data-act="prof-edit" data-k="info">Modifier</button></div>'+rows(P.info)+'</section>'
-   +'<section class="card"><h2>CV, book et documents</h2><div class="files" style="--c:var(--accent)">'+(P.files.map(fileRow).join('')||'<p class="muted">Aucun document joint.</p>')+'</div>'
+   +'<section class="card"><div class="ph"><h2>CV, book et documents</h2>'+infoBtn('pf')+'</div><div class="files" style="--c:var(--accent)">'+(P.files.map(fileRow).join('')||'<p class="muted">Aucun document joint.</p>')+'</div>'
    +'<label class="btn ghost addf" id="pf-lbl">+ Ajouter un fichier<input type="file" id="p-file" multiple hidden></label><p class="err" id="pf-err"></p>'
-   +'<p class="hint">'+((Files.assets||Store.kind==='sb')?'Les fichiers sont conservés avec votre planning.':'Les fichiers restent sur cet appareil (non synchronisés).')+'</p></section>'
-   +'<section class="card"><div class="ph"><h2>Modèles de mails</h2><button class="btn ghost sm" type="button" data-act="mail-new">Ajouter</button></div>'
+   +infoTxt('pf',(Files.assets||Store.kind==='sb')?'Les fichiers sont conservés avec votre planning.':'Les fichiers restent sur cet appareil (non synchronisés).')+'</section>'
+   +'<section class="card"><div class="ph"><h2>Modèles de mails</h2><div class="row"><button class="btn ghost sm" type="button" data-act="mail-new">Ajouter</button>'+infoBtn('pm')+'</div></div>'
    +(P.mails.length?'<div class="files">'+P.mails.map(function(m){return '<div class="file"><button class="fbtn" type="button" data-act="mail-use" data-mid="'+esc(m.id)+'"><span class="fn"><b>'+esc(m.name)+'</b><i>'+esc(m.subject||'Sans objet')+'</i></span></button><button class="pfx" type="button" data-act="mail-edit" data-mid="'+esc(m.id)+'" aria-label="Modifier '+esc(m.name)+'">✎</button></div>'}).join('')+'</div>':'<p class="muted">Aucun modèle. Ajoutez par exemple un mail de candidature pour une audition.</p>')
-   +'<p class="hint">Touchez un modèle pour l\'envoyer : destinataire, pièces et mensurations au choix.</p></section>';
+   +infoTxt('pm','Touchez un modèle pour l\'envoyer : destinataire, pièces et mensurations au choix.')+'</section>'+viewExport();
 }
 function copyMeas(){
   var txt=prof().meas.filter(function(r){return String(r.value||'').trim()}).map(function(r){return r.label+' : '+String(r.value).trim()}).join('\n');
@@ -1112,7 +1152,7 @@ function openBigNote(key,mode){
   var e2=state.events.find(function(x){return x.id===state.detail}),text=noteText(e2,key);
   var title=key==='main'?'Notes':'Note du '+parse(key).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
   openSheet(title,'<div class="bigwrap"><div class="seg full" role="group" aria-label="Mode"><button type="button" data-bm="edit" aria-pressed="true">Écrire</button><button type="button" data-bm="view" aria-pressed="false">Aperçu</button></div><div id="big-edit" class="bigwrap">'+mdBar()+'<textarea id="big-ta" class="dnotes" placeholder="Markdown accepté">'+esc(text)+'</textarea></div><div id="big-view" class="md" hidden></div><p class="hint" id="big-saved" style="min-height:1.2em"></p></div>',function(el){
-    el.classList.add('full');
+    el.classList.add('full');el._dirty=function(){return false};
     var ta=$('#big-ta',el),tm=null;
     function save(){clearTimeout(tm);tm=null;saveTarget(key,ta.value).then(function(){var s2=$('#big-saved');if(s2)s2.textContent='Enregistré'}).catch(function(){var s2=$('#big-saved');if(s2)s2.textContent='Enregistrement impossible'})}
     ta.addEventListener('input',function(){var s2=$('#big-saved',el);if(s2)s2.textContent='';clearTimeout(tm);tm=setTimeout(save,600)});
@@ -1387,16 +1427,61 @@ function openGroupDialog(ids,renameGid){
     });
   });
 }
+
+/* ---------- suppression sûre : fichiers, confirmations ---------- */
+var purgeQ=[],purgeTimer=null;
+function dropFile(f){
+  try{
+    if(f.store==='idb')return Files.del(f.id);
+    if(f.store==='asset'&&Files.assets)return Promise.resolve(Files.assets.delete(f.aid)).catch(function(){});
+    if(f.store==='sb'&&Sb.cli)return Promise.resolve(Sb.cli.storage.from('files').remove([f.path])).catch(function(){});
+  }catch(x){}
+  return Promise.resolve();
+}
+function fileInUse(f){
+  if(prof().files.some(function(x){return x.id===f.id}))return true;
+  return state.events.some(function(e){return (e.files||[]).some(function(x){return x.id===f.id})});
+}
+function runPurge(){
+  var now=Date.now(),keep=[];
+  purgeQ.forEach(function(q){if(now-q.t>8000)q.files.forEach(function(f){if(!fileInUse(f))dropFile(f)});else keep.push(q)});
+  purgeQ=keep;
+  if(purgeQ.length){clearTimeout(purgeTimer);purgeTimer=setTimeout(runPurge,2000)}
+}
+function queuePurge(evs){
+  var files=[];evs.forEach(function(e){(e.files||[]).forEach(function(f){files.push(f)})});
+  if(!files.length)return;
+  purgeQ.push({t:Date.now(),ids:evs.map(function(e){return e.id}),files:files});
+  clearTimeout(purgeTimer);purgeTimer=setTimeout(runPurge,8500);
+}
+function askConfirm(title,msg,label,fn){
+  openSheet(title,'<div class="stack"><p style="margin:0">'+msg+'</p><div class="row"><button class="btn del" id="ac-ok" type="button">'+esc(label)+'</button><button class="btn ghost" type="button" data-close>Annuler</button></div></div>',function(el){
+    $('#ac-ok',el).addEventListener('click',function(){closeSheet();fn()});
+  });
+}
+function tryCloseSheet(fromBack){
+  var sh=$('#sheet');
+  if(fromBack&&sh&&sh.querySelector('.discard')){try{sh.querySelector('.discard').scrollIntoView({block:'nearest'})}catch(x){}return}
+  if(sh&&sh._dirty&&sh._dirty()&&!sh.querySelector('.discard')){
+    var bar=document.createElement('div');bar.className='banner warn discard';bar.style.marginTop='0';
+    bar.innerHTML='<span>Abandonner les modifications ?</span><div class="row"><button class="btn sm del" type="button" data-discard>Abandonner</button><button class="btn sm ghost" type="button" data-keep>Continuer</button></div>';
+    var h=sh.querySelector('.sheet-h');h.parentNode.insertBefore(bar,h.nextSibling);
+    try{bar.scrollIntoView({block:'nearest'})}catch(x){}
+    return;
+  }
+  closeSheet();
+}
 function confirmDeleteEvents(ids){
   var evs=ids.map(function(id){return state.events.find(function(e){return e.id===id})}).filter(Boolean);
   if(!evs.length)return;
   var n=evs.length;
+  var nfl=evs.reduce(function(a,e){return a+(e.files||[]).length},0);
   var items=evs.slice(0,5).map(function(e){return '<li>'+esc(e.title)+' <span class="muted">('+esc(fmtShort(e.start))+')</span></li>'}).join('')+(n>5?'<li class="muted">et '+(n-5)+' autre'+(n-5>1?'s':'')+'</li>':'');
-  openSheet(n>1?'Supprimer '+n+' dates ?':'Supprimer cette date ?','<div class="stack"><ul class="dl">'+items+'</ul><p class="err" id="e-err"></p><div class="row"><button class="btn del" id="e-ok" type="button">Supprimer</button><button class="btn ghost" type="button" data-close>Annuler</button></div></div>',function(el){
+  openSheet(n>1?'Supprimer '+n+' dates ?':'Supprimer cette date ?','<div class="stack"><ul class="dl">'+items+'</ul>'+(nfl?'<p class="hint" style="margin:0">'+nfl+' fichier'+(nfl>1?'s joints seront supprimés':' joint sera supprimé')+' aussi.</p>':'')+'<p class="err" id="e-err"></p><div class="row"><button class="btn del" id="e-ok" type="button">Supprimer</button><button class="btn ghost" type="button" data-close>Annuler</button></div></div>',function(el){
     $('#e-ok',el).addEventListener('click',function(){
       $('#e-ok').disabled=true;
       Promise.all(evs.map(function(e){return Store.remove('events',e.id)})).then(function(){
-        resetDel();closeSheet();
+        queuePurge(evs);resetDel();closeSheet();
         flash(n+' date'+(n>1?'s':'')+' supprimée'+(n>1?'s':'')+'.',evs);
       }).catch(function(){$('#e-err').textContent='Suppression impossible, réessayez.';$('#e-ok').disabled=false});
     });
@@ -1536,7 +1621,7 @@ function confirmDeleteProject(id){
 }
 function viewDroits(){
   var s=state.settings;
-  return '<section class="card"><h2>Mes droits</h2><div class="grid2" style="align-items:end"><label>Date anniversaire<input type="date" id="s-anniv" value="'+esc(s.anniv||'')+'"></label><label>Taux journalier (€)<input type="number" id="s-aj" inputmode="decimal" step="0.01" min="0" value="'+esc(s.aj==null?'':s.aj)+'" placeholder="'+AJ_PLANCHER+'"></label></div><p class="hint">La date anniversaire et l\'allocation journalière figurent sur votre notification France Travail. Sans allocation saisie, le calcul utilise le plancher artistes de '+AJ_PLANCHER+' €.</p></section><div id="gaugeOut"></div><div id="fcOut"></div>';
+  return '<section class="card"><div class="ph"><h2>Mes droits</h2>'+infoBtn('dr')+'</div><div class="grid2" style="align-items:end"><label>Date anniversaire<input type="date" id="s-anniv" value="'+esc(s.anniv||'')+'"></label><label>Taux journalier (€)<input type="number" id="s-aj" inputmode="decimal" step="0.01" min="0" value="'+esc(s.aj==null?'':s.aj)+'" placeholder="'+AJ_PLANCHER+'"></label></div>'+infoTxt('dr','La date anniversaire et l\'allocation journalière figurent sur votre notification France Travail. Sans allocation saisie, le calcul utilise le plancher artistes de '+AJ_PLANCHER+' €.')+'</section><div id="gaugeOut"></div><div id="fcOut"></div>';
 }
 function bindDroits(){
   $('#s-anniv').addEventListener('input',function(e){state.settings=Object.assign({},state.settings,{anniv:e.target.value,demoAnniv:false});saveSettingsSoon();renderDroitsOut()});
@@ -1564,24 +1649,23 @@ function renderDroitsOut(){
       v='';
     }
     var dl=days>=0?'Anniversaire dans '+days+' jour'+(days>1?'s':''):'Date anniversaire dépassée : mettez-la à jour';
-    g.innerHTML='<section class="card"><h2>Compteur des 507 heures</h2><div class="seg full" role="group" aria-label="Options" id="s-optseg" style="margin-bottom:14px"><button type="button" data-oo="0" aria-pressed="'+(!s.incOptions)+'">Sans les options</button><button type="button" data-oo="1" aria-pressed="'+(!!s.incOptions)+'">Avec les options</button></div><div class="bigs"><div class="bg1"><div class="big tn">'+nf(r.acq)+' <small>h</small></div><span class="bgl">acquises</span></div><div class="bg1 fc"><div class="big tn">'+nf(r.prev)+' <small>h</small></div><span class="bgl">confirmées</span></div>'+(s.incOptions&&r.poss>r.prev?'<div class="bg1 fo"><div class="big tn">'+nf(r.poss)+' <small>h</small></div><span class="bgl">avec options</span></div>':'')+'</div><p class="hint" style="margin:6px 0 10px">Objectif : '+SEUIL+' h.</p><div class="meter" role="img" aria-label="'+nf(r.acq)+' heures acquises, '+nf(r.prev)+' avec les dates confirmées"><i class="m-a" style="width:'+a+'%"></i><i class="m-p" style="width:'+b+'%"></i><i class="m-o" style="width:'+c+'%"></i></div><div class="legend"><span style="--k:var(--accent)">Acquises</span><span style="--k:color-mix(in srgb,var(--accent) 55%,var(--surface))">Confirmées</span>'+(s.incOptions?'<span style="--k:color-mix(in srgb,var(--accent) 40%,var(--surface2))">Options</span>':'')+'</div>'+v+vo+'<p class="hint tn">Période : du '+esc(fmtShort(r.start))+' '+parse(r.start).getFullYear()+' au '+esc(fmtShort(r.end))+' '+parse(r.end).getFullYear()+'. '+esc(dl)+'.'+''+'</p></section>';
+    g.innerHTML='<section class="card"><div class="ph"><h2>Compteur des 507 heures</h2>'+infoBtn('dg')+'</div><div class="seg full" role="group" aria-label="Options" id="s-optseg" style="margin-bottom:14px"><button type="button" data-oo="0" aria-pressed="'+(!s.incOptions)+'">Sans les options</button><button type="button" data-oo="1" aria-pressed="'+(!!s.incOptions)+'">Avec les options</button></div><div class="bigs"><div class="bg1"><div class="big tn">'+nf(r.acq)+' <small>h</small></div><span class="bgl">acquises</span></div><div class="bg1 fc"><div class="big tn">'+nf(r.prev)+' <small>h</small></div><span class="bgl">confirmées</span></div>'+(s.incOptions&&r.poss>r.prev?'<div class="bg1 fo"><div class="big tn">'+nf(r.poss)+' <small>h</small></div><span class="bgl">avec options</span></div>':'')+'</div><div class="meter" role="img" aria-label="'+nf(r.acq)+' heures acquises, '+nf(r.prev)+' avec les dates confirmées"><i class="m-a" style="width:'+a+'%"></i><i class="m-p" style="width:'+b+'%"></i><i class="m-o" style="width:'+c+'%"></i></div><div class="legend"><span style="--k:var(--accent)">Acquises</span><span style="--k:color-mix(in srgb,var(--accent) 55%,var(--surface))">Confirmées</span>'+(s.incOptions?'<span style="--k:color-mix(in srgb,var(--accent) 40%,var(--surface2))">Options</span>':'')+'</div>'+v+vo+(days<0?'<p class="verdict warn">Date anniversaire dépassée : mettez-la à jour.</p>':'')+infoTxt('dg','Objectif : '+SEUIL+' h. Période : du '+esc(fmtShort(r.start))+' '+parse(r.start).getFullYear()+' au '+esc(fmtShort(r.end))+' '+parse(r.end).getFullYear()+(days>=0?'. '+esc(dl)+'.':'.'))+'</section>';
   }
   var rows=nextMonths(6).map(function(k,i){
     var m=monthCalc(k);
     return '<tr'+(i===0?' class="now"':'')+'><td>'+esc(monthLabel(k))+'</td><td class="tn">'+nf(m.cach,0)+'</td><td class="tn">'+nf(m.alloc,0)+' €</td><td class="tn">'+(m.brut?nf(m.brut,0)+' €':'–')+'</td><td class="tn"><b>'+nf(m.brut+m.alloc,0)+' €</b></td></tr>';
   }).join('');
-  fc.innerHTML='<section class="card"><h2>Prévisionnel d\'indemnisation</h2><div class="scroll"><table><thead><tr><th>Mois</th><th>Cachets</th><th>Allocation</th><th>Brut déclaré</th><th>Brut + allocation</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hint">Estimation indicative à '+nf(ajValue(),2)+' € par jour : l\'allocation dépend des jours indemnisables = jours du mois moins 1,3 fois les jours travaillés (cachets × 12 h ÷ 10), arrondis à l\'unité inférieure. Votre paiement réel dépend de France Travail.</p></section><section class="card"><h3>Règles utilisées</h3><p class="hint" style="margin:0">507 heures sur les 12 mois qui précèdent la date anniversaire. Un cachet compte pour 12 heures, dans la limite de 28 cachets par mois. Allocation plancher artistes : 44 € par jour.</p></section>';
+  fc.innerHTML='<section class="card"><div class="ph"><h2>Prévisionnel d\'indemnisation</h2>'+infoBtn('df')+'</div><div class="scroll"><table><thead><tr><th>Mois</th><th>Cachets</th><th>Allocation</th><th>Brut déclaré</th><th>Brut + allocation</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+infoTxt('df','Estimation indicative à '+nf(ajValue(),2)+' € par jour : l\'allocation dépend des jours indemnisables = jours du mois moins 1,3 fois les jours travaillés (cachets × 12 h ÷ 10), arrondis à l\'unité inférieure. Votre paiement réel dépend de France Travail. Règles utilisées : 507 heures sur les 12 mois qui précèdent la date anniversaire ; un cachet compte pour 12 heures, dans la limite de 28 cachets par mois ; allocation plancher artistes : 44 € par jour.')+'</section>';
 }
 
 function viewBackup(){
   var im=state.imp;
-  var h='<section class="card"><h2>Sauvegarde</h2><p class="muted">Pour retrouver vos données sur un autre appareil ou dans une autre version de l\'appli : exportez un fichier ici, puis importez-le là où vous voulez les retrouver. Les fichiers joints (feuilles de route…) ne sont pas inclus.</p><div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="backup">Exporter mes données</button><label class="btn ghost" style="cursor:pointer">Importer une sauvegarde<input type="file" id="b-file" accept=".json,application/json" hidden></label></div><p class="err" id="b-msg"></p><textarea id="b-text" readonly hidden aria-label="Contenu de la sauvegarde"></textarea>';
-  if(im)h+='<div class="stack" style="margin-top:12px"><p style="margin:0"><b>'+esc(im.name)+'</b> contient '+im.ne+' entrée'+(im.ne>1?'s':'')+' et '+im.np+' projet'+(im.np>1?'s':'')+'.</p><div class="row"><button class="btn" type="button" data-act="imp-merge">Ajouter à mes données</button><button class="btn ghost" type="button" data-act="imp-replace">Tout remplacer</button><button class="btn ghost" type="button" data-act="imp-cancel">Annuler</button></div><p class="hint" style="margin:0">« Ajouter » garde vos données actuelles et met à jour les entrées et projets de même identifiant. « Tout remplacer » supprime ce qui n\'est pas dans le fichier.</p></div>';
+  var h='<section class="card"><div class="ph"><h2>Sauvegarde</h2>'+infoBtn('bk')+'</div>'+infoTxt('bk','Pour retrouver vos données sur un autre appareil ou dans une autre version de l\'appli : exportez un fichier ici, puis importez-le là où vous voulez les retrouver. Les fichiers joints ne sont pas inclus. À l\'import, « Ajouter » garde vos données actuelles et met à jour les entrées et projets de même identifiant ; « Tout remplacer » supprime ce qui n\'est pas dans le fichier.')+'<div class="row"><button class="btn sm" type="button" data-act="backup">Exporter mes données</button><label class="btn ghost sm" style="cursor:pointer">Importer une sauvegarde<input type="file" id="b-file" accept=".json,application/json" hidden></label></div><p class="err" id="b-msg"></p><textarea id="b-text" readonly hidden aria-label="Contenu de la sauvegarde"></textarea>';
+  if(im)h+='<div class="stack sep"><p style="margin:0"><b>'+esc(im.name)+'</b> contient '+im.ne+' entrée'+(im.ne>1?'s':'')+' et '+im.np+' projet'+(im.np>1?'s':'')+'.</p><div class="row"><button class="btn sm" type="button" data-act="imp-merge">Ajouter à mes données</button><button class="btn ghost sm" type="button" data-act="imp-replace">Tout remplacer</button><button class="btn ghost sm" type="button" data-act="imp-cancel">Annuler</button></div></div>';
   return h+'</section>';
 }
 function viewExport(){
-  var n=state.events.filter(function(e){return state.incExport||e.status==='confirme'}).length;
-  return viewSync()+viewGcal()+'<section class="card"><h2>'+(Gc.avail()?'Fichier .ics (Google Agenda)':'Vers Google Agenda')+'</h2><p class="muted">Cette page ne peut pas se connecter à votre agenda. Elle produit un fichier .ics que Google Agenda sait importer, avec une date par événement.</p><label class="chk" style="margin-top:12px"><input type="checkbox" id="x-opt"'+(state.incExport?' checked':'')+'> Inclure les options et dates à confirmer (marquées « Option » dans le titre)</label><div class="row" style="margin-top:14px"><button class="btn" type="button" data-act="export">Télécharger le fichier ('+n+' date'+(n>1?'s':'')+')</button></div><p class="err" id="x-msg"></p><textarea id="x-text" readonly hidden aria-label="Contenu du fichier .ics"></textarea></section><section class="card"><h3>Importer dans Google Agenda</h3><div class="stack"><p class="muted" style="margin:0">1. Sur ordinateur, ouvrez Google Agenda, puis Paramètres, Importer et exporter.</p><p class="muted" style="margin:0">2. Choisissez le fichier et l\'agenda de destination.</p><p class="muted" style="margin:0">3. Après une modification ici, exportez de nouveau : chaque date garde le même identifiant, ce qui permet en général de la mettre à jour sans doublon.</p></div></section>'+viewBackup();
+  return viewSync()+(viewGcal()||'<section class="card">'+icsBlock('h2')+'</section>')+viewBackup();
 }
 function icsEscape(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
 function fold(line){var out=[],i=0;while(line.length-i>72){out.push(line.slice(i,i+72));i+=72}out.push(line.slice(i));return out.join('\r\n ')}
@@ -1728,11 +1812,17 @@ function gcalItems(list){
   out.forEach(function(it){it.body.extendedProperties={private:{pc:'1',h:ghash(JSON.stringify(it.body))}}});
   return out;
 }
+function icsBlock(tag){
+  var n=state.events.filter(function(e){return state.incExport||e.status==='confirme'}).length;
+  return '<div class="ph"><'+tag+'>Fichier Google Agenda</'+tag+'>'+infoBtn('ics')+'</div>'
+    +infoTxt('ics','Fichier à importer dans Google Agenda : sur ordinateur, ouvrez Google Agenda, puis Paramètres, Importer et exporter, choisissez le fichier et l\'agenda de destination. Après une modification ici, exportez de nouveau : chaque date garde le même identifiant, ce qui permet en général de la mettre à jour sans doublon.')
+    +'<label class="chk"><input type="checkbox" id="x-opt"'+(state.incExport?' checked':'')+'> Inclure les options et dates à confirmer</label><div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-act="export">Télécharger ('+n+' date'+(n>1?'s':'')+')</button></div><p class="err" id="x-msg"></p><textarea id="x-text" readonly hidden aria-label="Contenu du fichier .ics"></textarea>';
+}
 function viewGcal(){
   if(!Gc.avail())return '';
-  var c=Gc.conf();
-  if(!c.on)return '<section class="card"><h2>Google Agenda en direct</h2><p class="muted">Envoie automatiquement vos dates dans un agenda Google dédié, « Planning intermittent », sans passer par un fichier. Vos autres agendas ne sont pas touchés.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-act="gc-connect">Connecter Google Agenda</button></div><p class="err" id="gc-msg">'+esc(Gc.msg)+'</p></section>';
-  return '<section class="card"><h2>Google Agenda en direct</h2><p class="muted">Connecté à l\'agenda « Planning intermittent ». Les ajouts, modifications et suppressions de vos dates y sont envoyés.</p><label class="chk" style="margin-top:10px"><input type="checkbox" id="gc-opt"'+(c.opts!==false?' checked':'')+'> Inclure les options et dates à confirmer</label><div class="row" style="margin-top:10px"><button class="btn" type="button" data-act="gc-sync">Synchroniser maintenant</button><button class="btn ghost" type="button" data-act="gc-off">Déconnecter</button></div><p class="hint" id="gc-msg">'+esc(Gc.msg||(Gc.valid()?'':'Autorisation Google à renouveler : touchez « Synchroniser maintenant ».'))+'</p><p class="hint">Les changements faits à la main dans Google Agenda sur ces événements sont écrasés à la synchro suivante. L\'autorisation Google dure environ une heure.</p></section>';
+  var c=Gc.conf(),head='<div class="ph"><h2>Google Agenda</h2>'+infoBtn('ga')+'</div>';
+  if(!c.on)return '<section class="card">'+head+'<p class="muted" style="margin:0">Non connecté.</p>'+infoTxt('ga','Envoie automatiquement vos dates dans un agenda Google dédié, « Planning intermittent », sans passer par un fichier. Vos autres agendas ne sont pas touchés.')+'<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-act="gc-connect">Connecter Google Agenda</button></div><p class="err" id="gc-msg">'+esc(Gc.msg)+'</p><div class="sep">'+icsBlock('h3')+'</div></section>';
+  return '<section class="card">'+head+'<p class="muted" style="margin:0">Connecté à l\'agenda « Planning intermittent ».</p>'+infoTxt('ga','Les ajouts, modifications et suppressions de vos dates y sont envoyés. Les changements faits à la main dans Google Agenda sur ces événements sont écrasés à la synchro suivante. L\'autorisation Google dure environ une heure : touchez alors « Synchroniser maintenant ».')+'<label class="chk" style="margin-top:10px"><input type="checkbox" id="gc-opt"'+(c.opts!==false?' checked':'')+'> Inclure les options et dates à confirmer</label><div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-act="gc-sync">Synchroniser maintenant</button><button class="btn ghost sm" type="button" data-act="gc-off">Déconnecter</button></div><p class="hint" id="gc-msg">'+esc(Gc.msg||(Gc.valid()?'':'Autorisation à renouveler : touchez « Synchroniser maintenant ».'))+'</p><div class="sep">'+icsBlock('h3')+'</div></section>';
 }
 function saveFile(name,text,mime,onFail){
   var viaA=function(){var u=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)};
@@ -1768,7 +1858,8 @@ function applyImport(replace){
   d.projects.forEach(function(q){jobs.push(Store.save('projects',q))});
   if(replace){
     var ie={},ip={};d.events.forEach(function(e){ie[e.id]=1});d.projects.forEach(function(q){ip[q.id]=1});
-    state.events.forEach(function(e){if(!ie[e.id])jobs.push(Store.remove('events',e.id))});
+    var gone=state.events.filter(function(e){return !ie[e.id]});
+    gone.forEach(function(e){jobs.push(Store.remove('events',e.id))});queuePurge(gone);
     state.projects.forEach(function(q){if(!ip[q.id])jobs.push(Store.remove('projects',q.id))});
   }
   if(d.settings&&typeof d.settings==='object'&&Object.keys(d.settings).length){state.settings=Object.assign({},state.settings,d.settings);jobs.push(Store.saveSettings(state.settings))}
@@ -1793,10 +1884,15 @@ function openSheet(title,html,mount){
   el.innerHTML='<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="sheet-h"><h2>'+esc(title)+'</h2><button class="x" type="button" data-close aria-label="Fermer">×</button></div>'+html+'</div>';
   document.body.appendChild(el);
   navSync();
-  el.addEventListener('click',function(e){if(e.target.closest('[data-close]'))closeSheet()});
+  var dirty=false;el.addEventListener('input',function(){dirty=true});el.addEventListener('change',function(){dirty=true});el._dirty=function(){return dirty};
+  el.addEventListener('click',function(e){
+    if(e.target.closest('[data-discard]')){closeSheet();return}
+    if(e.target.closest('[data-keep]')){var d0=el.querySelector('.discard');if(d0)d0.remove();return}
+    if(e.target.closest('[data-close]'))tryCloseSheet();
+  });
   if(mount)mount(el);
 }
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeSheet();if(state.menu){state.menu=null;render()}}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(document.getElementById('infopop')){closeInfo();return}if($('#sheet'))tryCloseSheet();else closeSheet();if(state.menu){state.menu=null;render()}}});
 function opts(map,sel){return Object.keys(map).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(map[k])+'</option>'}).join('')}
 
 function openEvent(id,preDate,preProj,copyOf){
@@ -1904,9 +2000,7 @@ function openEvent(id,preDate,preProj,copyOf){
       pp.then(function(pid){o.projectId=pid||'';return Store.save('events',o)}).then(closeSheet).catch(function(){err.textContent='Enregistrement impossible, réessayez.';$('#f-save').disabled=false});
     });
     if(e)$('#f-del',el).addEventListener('click',function(){
-      var b=$('#f-del');
-      if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Confirmer la suppression';return}
-      Store.remove('events',e.id).then(closeSheet).catch(function(){$('#f-err').textContent='Suppression impossible, réessayez.'});
+      confirmDeleteEvents([e.id]);
     });
     (isNew?(preProj?typeEl:(pm==='new'?pnameEl:projEl)):titleEl).focus();
   });
@@ -2122,9 +2216,10 @@ function clearDemo(){
 $('#tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;state.detail=null;state.projView=null;state.sel=null;state.menu=null;resetPick();resetDel();state.view=b.dataset.v;render();window.scrollTo(0,0)});
 fab.addEventListener('click',function(){if(state.view==='projets'){if(state.projView)openEvent(null,null,state.projView);else openProject()}else openEvent()});
 app.addEventListener('click',function(e){
-  var t=e.target.closest('[data-edit],[data-proj],[data-day],[data-act],[data-mode],[data-menu],[data-gt],[data-gact],[data-pact],[data-eact],[data-del],[data-pickev]');
+  var t=e.target.closest('[data-info],[data-edit],[data-proj],[data-day],[data-act],[data-mode],[data-menu],[data-gt],[data-gact],[data-pact],[data-eact],[data-del],[data-pickev]');
   if(state.menu&&!(t&&(t.dataset.menu||t.dataset.pact||t.dataset.eact||t.dataset.gact))){state.menu=null;render()}
   if(!t)return;
+  if(t.dataset.info){showInfo(t,t.dataset.info);return}
   if(t.dataset.menu){var mid=t.dataset.menu;state.menu=state.menu===mid?null:mid;render();var mn=$('.menu',app);if(mn)mn.scrollIntoView({block:'nearest'});return}
   if(t.dataset.gt){var gi=state.gopen.indexOf(t.dataset.gt);if(gi>=0)state.gopen.splice(gi,1);else state.gopen.push(t.dataset.gt);render();return}
   if(t.dataset.gact){state.menu=null;render();if(t.dataset.gact==='rename')openGroupDialog(null,t.dataset.gid);else ungroup(t.dataset.gid);return}
@@ -2155,6 +2250,9 @@ app.addEventListener('click',function(e){
   else if(a==='dn-add')openDayPicker()
   else if(a==='dn-rm'){
     var dd2=t.dataset.d,ev3=state.events.find(function(x){return x.id===state.detail});
+    var dtx=((document.querySelector('[data-dn="'+dd2+'"]')||{}).value||'').trim()||((ev3&&ev3.dayNotes&&ev3.dayNotes[dd2])||'').trim();
+    if(dtx&&state.dnOk!==dd2){askConfirm('Supprimer la note de ce jour ?','Le texte de cette note sera effacé.','Supprimer',function(){state.dnOk=dd2;var bb=document.querySelector('[data-act="dn-rm"][data-d="'+dd2+'"]');if(bb)bb.click()});return}
+    state.dnOk=null;
     if(ev3){var nn=Object.assign({},ev3.dayNotes||{});delete nn[dd2];state.dnOpen=state.dnOpen.filter(function(x){return x!==dd2});
       var cur2={};document.querySelectorAll('[data-dn]').forEach(function(x){if(x.dataset.dn!==dd2&&x.value.trim())cur2[x.dataset.dn]=x.value.trim()});
       Store.save('events',Object.assign({},ev3,{dayNotes:Object.assign(nn,cur2)})).then(function(){state.dsig=null;render()})}
@@ -2168,7 +2266,7 @@ app.addEventListener('click',function(e){
     if(ev4){var k3=t.dataset.nt;saveTarget(k3,toggleTask(noteText(ev4,k3),+t.dataset.i)).then(function(){state.dsig=null;render()})}
   }
   else if(a==='file-open')openFile(t.dataset.fid);
-  else if(a==='file-rm')removeFile(t.dataset.fid);
+  else if(a==='file-rm'){var fr=findFile(t.dataset.fid);if(fr)askConfirm('Retirer ce fichier ?','« '+esc(fr.name)+' » sera supprimé définitivement.','Retirer',function(){removeFile(fr.id)})}
   else if(a==='prof-edit')openProfEdit(t.dataset.k);
   else if(a==='prof-copy')copyMeas();
   else if(a==='sb-cfg')openSbCfg();
@@ -2181,7 +2279,7 @@ app.addEventListener('click',function(e){
   else if(a==='sb-setpw')sbSetPassword(($('#sp-1')||{}).value||'',($('#sp-2')||{}).value||'',$('#sp-err'),function(){Store.setPw=false;render();flash('Mot de passe enregistré.')});
   else if(a==='sb-login')doSbLogin();
   else if(a==='sb-reload')location.reload();
-  else if(a==='sb-local'){Sb.setMode('local');location.reload()}
+  else if(a==='sb-local')askConfirm('Passer en mode local ?','Vos données en ligne restent dans votre compte, mais cet appareil n\'affichera plus que ses propres données locales, séparées de celles du compte. Vous pourrez revenir à la synchro à tout moment.','Mode local',function(){Sb.setMode('local');location.reload()})
   else if(a==='sb-logout')Sb.logout();
   else if(a==='sb-push')Sb.pushLocal().then(function(n){flash(n+' élément'+(n>1?'s':'')+' envoyé'+(n>1?'s':'')+' vers votre compte.')}).catch(function(e){flash('Envoi impossible : '+((e&&e.message)||'erreur'))});
   else if(a==='mail-new')openMailEdit(null);
@@ -2194,7 +2292,7 @@ app.addEventListener('click',function(e){
   else if(a==='grp-go')openGroupDialog(state.delPicks.slice());
   else if(a==='grp-leave'){var ev5=state.events.find(function(x){return x.id===state.detail});if(ev5)Store.save('events',Object.assign({},ev5,{groupId:'',groupName:''})).then(function(){state.dsig=null;render()})}
   else if(a==='del-go')confirmDeleteEvents(state.delPicks.slice())
-  else if(a==='undo-del'){var back=state.undo||[];state.undo=null;Promise.all(back.map(function(e){return Store.save('events',e)})).then(function(){flash(back.length+' date'+(back.length>1?'s':'')+' rétablie'+(back.length>1?'s':'')+'.')})}
+  else if(a==='undo-del'){var back=state.undo||[];state.undo=null;purgeQ=purgeQ.filter(function(q){return !q.ids.some(function(id){return back.some(function(b){return b.id===id})})});Promise.all(back.map(function(e){return Store.save('events',e)})).then(function(){flash(back.length+' date'+(back.length>1?'s':'')+' rétablie'+(back.length>1?'s':'')+'.')})}
   else if(a==='multi-on'){state.multi=true;state.picks=[];state.sel=null;render()}
   else if(a==='multi-start'){state.mode='month';state.multi=true;state.picks=[];state.sel=null;render()}
   else if(a==='multi-off'){resetPick();render()}
@@ -2205,7 +2303,7 @@ app.addEventListener('click',function(e){
   else if(a==='export')doExport();
   else if(a==='backup')doBackup();
   else if(a==='imp-merge')applyImport(false);
-  else if(a==='imp-replace')applyImport(true);
+  else if(a==='imp-replace'){var im0=state.imp;if(im0)askConfirm('Tout remplacer ?','Vos '+state.events.length+' date'+(state.events.length>1?'s':'')+' et vos '+state.projects.length+' projet'+(state.projects.length>1?'s':'')+' actuels seront supprimés et remplacés par le contenu de la sauvegarde ('+im0.ne+' date'+(im0.ne>1?'s':'')+', '+im0.np+' projet'+(im0.np>1?'s':'')+'). Cette action est irréversible : exportez d\'abord vos données actuelles si vous hésitez.','Tout remplacer',function(){applyImport(true)})}
   else if(a==='imp-cancel'){state.imp=null;render()}
 });
 /* ---------- appui long et glissé sur le calendrier d'un projet ---------- */
